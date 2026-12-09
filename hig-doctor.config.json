@@ -1,0 +1,6 @@
+{
+  "ignore": [
+    ".verify-artifacts/**",
+    "scripts/**"
+  ]
+}

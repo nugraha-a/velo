@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="av4-clip">
+      <circle cx="32" cy="32" r="32" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#av4-clip)">
+    <rect width="64" height="64" fill="#d1f4e5" />
+    <circle cx="16" cy="18" r="15" fill="#eefbf5" opacity="0.75" />
+    <!-- Layered waves back -->
+    <path d="M17 30c0-9.5 6.5-16.5 15-16.5s15 7 15 16.5c0 6-2 11-4.5 14H21.5C19 41 17 36 17 30z" fill="#035a3c" />
+    <!-- Soft lapel collar & shoulders -->
+    <path d="M10 64c2-11.5 10.5-18 22-18s20 6.5 22 18H10z" fill="#048c5f" />
+    <path d="M24 46l8 9 8-9" fill="#eefbf5" />
+    <!-- Neck & Face -->
+    <rect x="28" y="37" width="8" height="10" rx="4" fill="#eefbf5" />
+    <circle cx="32" cy="29.5" r="10.2" fill="#eefbf5" />
+    <!-- Parted wave front -->
+    <path d="M21.8 27.5c2.2-5.5 6.5-8.5 11.2-8.5 4.2 0 7.5 2.5 9.2 6.5-3.2-2.2-6.5-2.8-10.2-2.2-3.8.6-7 2-10.2 4.2z" fill="#035a3c" />
+  </g>
+</svg>

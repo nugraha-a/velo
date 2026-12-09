@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f9">
+  <meta name="color-scheme" content="light dark">
+  <title>System &amp; Error States | velo Admin UI Kit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script defer src="assets/js/velo.js"></script>
+</head>
+<body>
+  <div class="w-auth-page">
+    <header class="w-auth-topbar">
+      <a href="index.html" class="w-brand">
+        <span class="w-brand-mark" aria-hidden="true">
+          <svg class="w-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+            <rect x="14" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+            <rect x="4" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+            <rect x="14" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="w-brand-name">velo</span>
+      </a>
+
+      <div class="w-topbar-actions">
+        <a href="index.html" class="w-btn w-btn-secondary w-btn-sm">Back to Workspace</a>
+        <button type="button" class="w-icon-btn" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
+          <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="w-auth-main">
+      <div class="w-error-shell">
+        <div class="w-segmented" role="tablist" aria-label="System error templates">
+          <button type="button" class="w-segmented-btn" role="tab" data-error-tab="404" aria-selected="true">404 Not Found</button>
+          <button type="button" class="w-segmented-btn" role="tab" data-error-tab="403" aria-selected="false">403 Forbidden</button>
+          <button type="button" class="w-segmented-btn" role="tab" data-error-tab="500" aria-selected="false">500 Server Error</button>
+          <button type="button" class="w-segmented-btn" role="tab" data-error-tab="maintenance" aria-selected="false">Maintenance</button>
+        </div>
+
+        <section class="w-error-card" data-error-panel="404" aria-labelledby="err-404-title">
+          <span class="w-status-pill" data-tint="lilac"><span class="w-status-dot" aria-hidden="true"></span><span>Resource Missing</span></span>
+          <span class="w-error-code">404</span>
+          <h1 id="err-404-title" class="w-page-title">This workspace page could not be found</h1>
+          <p class="w-page-desc">The board card or directory record may have been archived, moved, or renamed.</p>
+          <div class="w-inline-row">
+            <a href="index.html" class="w-btn w-btn-primary">Return to Board</a>
+            <a href="records.html" class="w-btn w-btn-secondary">Open Directory</a>
+          </div>
+        </section>
+
+        <section class="w-error-card" data-error-panel="403" hidden aria-labelledby="err-403-title">
+          <span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Permission Required</span></span>
+          <span class="w-error-code">403</span>
+          <h2 id="err-403-title" class="w-page-title">Access restricted to workspace admins</h2>
+          <p class="w-page-desc">Your current RBAC role (<code>Editor</code>) lacks <code>billing:manage</code> permission for this module.</p>
+          <div class="w-inline-row">
+            <button type="button" class="w-btn w-btn-primary" data-demo-toast="Access request sent to Brooklyn Simmons">Request Admin Access</button>
+            <a href="settings.html#panel-rbac" class="w-btn w-btn-secondary">View Roles</a>
+          </div>
+        </section>
+
+        <section class="w-error-card" data-error-panel="500" hidden aria-labelledby="err-500-title">
+          <span class="w-status-pill" data-tint="rose"><span class="w-status-dot" aria-hidden="true"></span><span>Service Disruption</span></span>
+          <span class="w-error-code">500</span>
+          <h2 id="err-500-title" class="w-page-title">Unexpected upstream response</h2>
+          <p class="w-page-desc">Include the trace ID below if you contact studio engineering support.</p>
+          <div class="w-error-ref">
+            <span id="err-ref-id">ERR-WH-94821</span>
+            <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="err-ref-id">Copy ID</button>
+          </div>
+          <div class="w-inline-row">
+            <button type="button" class="w-btn w-btn-primary" data-demo-loading="Connection restored">Retry Connection</button>
+            <a href="index.html" class="w-btn w-btn-secondary">Go Home</a>
+          </div>
+        </section>
+
+        <section class="w-error-card" data-error-panel="maintenance" hidden aria-labelledby="err-maint-title">
+          <span class="w-status-pill" data-tint="sky"><span class="w-status-dot" aria-hidden="true"></span><span>Scheduled Window</span></span>
+          <span class="w-error-code">503</span>
+          <h2 id="err-maint-title" class="w-page-title">Database upgrade in progress</h2>
+          <p class="w-page-desc">Estimated completion in 12 minutes. Active sprint data remains safely persisted.</p>
+          <div class="w-progress-block" style="inline-size: 100%;" data-tint="sky">
+            <div class="w-progress-meta"><span>Migration progress</span><span class="w-progress-pct">70%</span></div>
+            <div class="w-progress-capsule" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Maintenance progress">
+              <div class="w-progress-capsule-fill" style="inline-size: 70%;"></div>
+            </div>
+          </div>
+          <button type="button" class="w-btn w-btn-secondary" data-demo-loading="Status: 85% complete">Check Status</button>
+        </section>
+      </div>
+
+      <p class="w-auth-foot-note">velo Admin UI Kit &middot; Accessible system &amp; fallback templates</p>
+    </main>
+  </div>
+</body>
+</html>

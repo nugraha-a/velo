@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f9">
+  <meta name="color-scheme" content="light dark">
+  <title>Sign In | velo Admin UI Kit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script defer src="assets/js/velo.js"></script>
+</head>
+<body>
+  <div class="w-auth-page">
+    <header class="w-auth-topbar">
+      <a href="index.html" class="w-brand">
+        <span class="w-brand-mark" aria-hidden="true">
+          <svg class="w-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+            <rect x="14" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+            <rect x="4" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+            <rect x="14" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="w-brand-name">velo</span>
+      </a>
+
+      <div class="w-topbar-actions">
+        <a href="index.html" class="w-btn w-btn-secondary w-btn-sm">Back to Workspace</a>
+        <button type="button" class="w-icon-btn" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
+          <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="w-auth-main">
+      <div class="w-auth-shell">
+        <div class="w-auth-panel">
+          <!-- Sign In Card -->
+          <section class="w-auth-card" data-auth-view="login" aria-labelledby="auth-login-title">
+            <div>
+              <div class="w-auth-badge-row">
+                <span class="w-status-pill" data-tint="lilac"><span class="w-status-dot" aria-hidden="true"></span><span>velo Workspace</span></span>
+              </div>
+              <h1 id="auth-login-title" class="w-page-title">Sign in to velo</h1>
+              <p class="w-card-sub w-page-sub">Sign in to manage sprints, deliverables, and team records.</p>
+            </div>
+            <form action="index.html" method="get" class="w-auth-form">
+              <div class="w-field">
+                <label for="login-email" class="w-label">Email address</label>
+                <input id="login-email" class="w-input" type="email" dir="ltr" value="simmons@velo.dev" autocomplete="email" required spellcheck="false">
+              </div>
+              <div class="w-field">
+                <div class="w-field-head">
+                  <label for="login-pass" class="w-label">Password</label>
+                  <button type="button" class="w-auth-inline-link" data-auth-switch="forgot">Forgot password?</button>
+                </div>
+                <div class="w-input-group">
+                  <input id="login-pass" class="w-input" type="password" value="••••••••••••" autocomplete="current-password" required>
+                  <button type="button" class="w-input-action" data-password-toggle="login-pass" aria-pressed="false" aria-label="Show password">Show</button>
+                </div>
+              </div>
+              <label class="w-auth-check">
+                <input id="login-remember" type="checkbox" class="w-check-input" checked>
+                <span>Remember this device for 30 days</span>
+              </label>
+              <button type="submit" class="w-btn w-btn-primary">Sign in to workspace</button>
+            </form>
+            <div class="w-auth-divider" role="separator"><span>or continue with</span></div>
+            <button type="button" class="w-btn w-btn-secondary" data-auth-switch="otp">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span>Sign in with 6-digit OTP</span>
+            </button>
+          </section>
+
+          <!-- Forgot Password Card -->
+          <section class="w-auth-card" data-auth-view="forgot" aria-labelledby="auth-forgot-title" hidden>
+            <div>
+              <div class="w-auth-badge-row">
+                <span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Account recovery</span></span>
+              </div>
+              <h2 id="auth-forgot-title" class="w-page-title">Reset password</h2>
+              <p class="w-card-sub w-page-sub">We will send a 6-digit verification code to your work email.</p>
+            </div>
+            <div class="w-field">
+              <label for="forgot-email" class="w-label">Work email</label>
+              <input id="forgot-email" class="w-input" type="email" dir="ltr" value="simmons@velo.dev" autocomplete="email" aria-describedby="forgot-email-error" spellcheck="false">
+              <span id="forgot-email-error" class="w-field-error" role="alert" hidden>Please enter a valid work email address.</span>
+            </div>
+            <button type="button" class="w-btn w-btn-primary" data-auth-switch="otp">Send verification code</button>
+            <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-auth-switch="login">Back to Sign in</button>
+          </section>
+
+          <!-- OTP Verification Card -->
+          <section class="w-auth-card" data-auth-view="otp" aria-labelledby="auth-otp-title" hidden>
+            <div>
+              <div class="w-auth-badge-row">
+                <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Two-step verification</span></span>
+              </div>
+              <h2 id="auth-otp-title" class="w-page-title">Enter verification code</h2>
+              <p class="w-card-sub w-page-sub">6-digit code sent to <bdi id="auth-otp-email" dir="ltr">simmons@velo.dev</bdi></p>
+            </div>
+            <div class="w-otp-row" dir="ltr" role="group" aria-label="6-digit verification code">
+              <input class="w-input w-otp-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1" value="4">
+              <input class="w-input w-otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" value="8">
+              <input class="w-input w-otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3">
+              <input class="w-input w-otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4">
+              <input class="w-input w-otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5">
+              <input class="w-input w-otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 6">
+            </div>
+            <a href="index.html" class="w-btn w-btn-primary">Verify &amp; continue</a>
+            <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-auth-switch="login">Back to Sign in</button>
+          </section>
+        </div>
+
+        <aside class="w-auth-showcase" aria-label="Workspace preview">
+          <div class="w-auth-showcase-head">
+            <p class="w-auth-eyebrow">Calm workspace architecture</p>
+            <p class="w-auth-hero-title">One quiet board for daily sprints, reviews, and team velocity.</p>
+          </div>
+
+          <div class="w-auth-bento">
+            <article class="w-task-card w-card-static" data-tint="lilac">
+              <div class="w-task-card-top">
+                <div class="w-tag-row">
+                  <span class="w-tag">#mobile app</span>
+                  <span class="w-tag">#sprint-05</span>
+                </div>
+              </div>
+              <p class="w-task-title">Ginko mobile app design</p>
+              <div class="w-auth-milestones" aria-hidden="true">
+                <div class="w-auth-milestone">
+                  <span class="w-auth-check-badge" aria-hidden="true"><svg class="w-icon w-icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                  <span>User flow &amp; onboarding architecture approved</span>
+                </div>
+                <div class="w-auth-milestone">
+                  <span class="w-auth-check-badge" aria-hidden="true"><svg class="w-icon w-icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                  <span>Interactive prototype ready for client review</span>
+                </div>
+              </div>
+              <div class="w-progress-block">
+                <div class="w-progress-meta"><span>Sprint Readiness</span><span class="w-progress-pct">68%</span></div>
+                <div class="w-progress-capsule" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Sprint readiness">
+                  <div class="w-progress-capsule-fill" style="inline-size: 68%;"></div>
+                </div>
+              </div>
+              <footer class="w-task-footer">
+                <div class="w-avatar-stack">
+                  <img class="w-avatar w-avatar-sm" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="24" height="24">
+                  <img class="w-avatar w-avatar-sm" src="assets/img/avatar-2.svg" alt="Arjun Mehta" width="24" height="24">
+                  <img class="w-avatar w-avatar-sm" src="assets/img/avatar-3.svg" alt="Sora Takahashi" width="24" height="24">
+                </div>
+                <div class="w-task-stats">
+                  <span class="w-stat-pill"><svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 7</span>
+                  <span class="w-stat-pill"><svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> 2</span>
+                </div>
+              </footer>
+            </article>
+
+            <div class="w-auth-bento-row">
+              <article class="w-metric-tile w-card-static" data-tint="mint">
+                <div class="w-metric-tile-top">
+                  <span class="w-metric-tile-label">On-Time Rate</span>
+                  <span class="w-tag">#delivery</span>
+                </div>
+                <strong class="w-metric-tile-value">94%</strong>
+                <div class="w-progress-block">
+                  <div class="w-progress-meta"><span>SLA Target</span><span class="w-progress-pct">94%</span></div>
+                  <div class="w-progress-capsule" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" aria-label="On-time rate">
+                    <div class="w-progress-capsule-fill" style="inline-size: 94%;"></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="w-metric-tile w-card-static" data-tint="amber">
+                <div class="w-metric-tile-top">
+                  <span class="w-metric-tile-label">Avg Review Cycle</span>
+                  <span class="w-tag">#reviews</span>
+                </div>
+                <strong class="w-metric-tile-value">14.2h</strong>
+                <div class="w-progress-block">
+                  <div class="w-progress-meta"><span>Turnaround</span><span class="w-progress-pct">72%</span></div>
+                  <div class="w-progress-capsule" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Review turnaround">
+                    <div class="w-progress-capsule-fill" style="inline-size: 72%;"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="w-auth-trust">
+            <div class="w-avatar-stack">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="24" height="24">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-2.svg" alt="Arjun Mehta" width="24" height="24">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-3.svg" alt="Sora Takahashi" width="24" height="24">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-4.svg" alt="Nadia Putri" width="24" height="24">
+            </div>
+            <p class="w-auth-trust-text"><strong>May Sprint active</strong> &middot; 5 studio members &middot; 11 deliverables tracked</p>
+          </div>
+        </aside>
+      </div>
+
+      <p class="w-auth-foot-note">velo Admin UI Kit &middot; Framework-agnostic HTML5 &amp; CSS3 workspace system</p>
+    </main>
+  </div>
+</body>
+</html>

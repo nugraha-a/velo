@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f9">
+  <meta name="color-scheme" content="light dark">
+  <title>Accounting &amp; Ledger | velo Admin UI Kit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/modules.css">
+  <script defer src="assets/js/velo-i18n.js"></script>
+  <script defer src="assets/js/velo.js"></script>
+  <script defer src="assets/js/velo-enterprise.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="w-app" data-sidebar-collapsed="false">
+    <div class="w-sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+
+    <aside class="w-sidebar" aria-label="Workspace sidebar">
+      <div class="w-brand-row">
+        <a href="index.html" class="w-brand">
+          <span class="w-brand-mark" aria-hidden="true">
+            <svg class="w-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+              <rect x="14" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+              <rect x="4" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+              <rect x="14" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="w-brand-copy">
+            <span class="w-brand-name">velo</span>
+            <span class="w-brand-sub">Workspace UI Kit</span>
+          </span>
+        </a>
+      </div>
+
+      <button type="button" class="w-ws-btn" popovertarget="ws-switcher-popover" aria-label="Switch workspace">
+        <span class="w-ws-badge" data-ws-badge>VS</span>
+        <span class="w-ws-btn-meta">
+          <span class="w-ws-btn-name" data-ws-name>velo Studio</span>
+          <span class="w-ws-btn-plan" data-ws-plan>Pro &middot; 11 seats</span>
+        </span>
+        <svg class="w-icon w-icon-xs w-ws-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+      </button>
+
+      <nav class="w-nav-scroll" aria-label="Primary">
+        <div class="w-nav-group">
+          <ul class="w-nav-list">
+            <li>
+              <a href="index.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="w-nav-label" data-i18n="nav.tasks">Tasks</span>
+                <span class="w-nav-badge" data-tasks-count>11</span>
+              </a>
+            </li>
+            <li>
+              <a href="activities.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.activities">Activities</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.main">Main</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="overview.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.dashboard">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="calendar.html" class="w-nav-link" data-tooltip="Schedule">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                <span class="w-nav-label" data-i18n="nav.schedule">Schedule</span>
+              </a>
+            </li>
+            <li>
+              <a href="records.html#products" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                <span class="w-nav-label" data-i18n="nav.products">Products</span>
+              </a>
+            </li>
+            <li>
+              <a href="overview.html#velocity" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="w-nav-label" data-i18n="nav.reports">Report</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.finance">Finance &amp; Tax</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="accounting.html" class="w-nav-link" aria-current="page">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>
+                <span class="w-nav-label" data-i18n="nav.accounting">Accounting</span>
+              </a>
+            </li>
+            <li>
+              <a href="tax.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span class="w-nav-label" data-i18n="nav.tax">Tax &amp; e-Faktur</span>
+              </a>
+            </li>
+            <li>
+              <a href="expense.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                <span class="w-nav-label" data-i18n="nav.expense">Expense &amp; Cards</span>
+              </a>
+            </li>
+            <li>
+              <a href="pay.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M15 15h2M2 10h20"/></svg>
+                <span class="w-nav-label" data-i18n="nav.pay">Payments (Pay)</span>
+              </a>
+            </li>
+            <li>
+              <a href="capital.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M4 18h16M6 14v4M10 14v4M14 14v4M18 14v4M12 3l9 7H3l9-7z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.capital">Financing (Capital)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.people">People &amp; Sales</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="hr.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="w-nav-label" data-i18n="nav.hr">HR &amp; Payroll</span>
+              </a>
+            </li>
+            <li>
+              <a href="flex.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span class="w-nav-label" data-i18n="nav.flex">Flex Benefits</span>
+              </a>
+            </li>
+            <li>
+              <a href="university.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.university">University LMS</span>
+              </a>
+            </li>
+            <li>
+              <a href="crm.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.crm">CRM &amp; Chat</span>
+              </a>
+            </li>
+            <li>
+              <a href="commerce.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="w-nav-label" data-i18n="nav.commerce">POS Terminal</span>
+              </a>
+            </li>
+            <li>
+              <a href="omnichannel.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.omni">Omnichannel OMS</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.ops">Operations</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="sign.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.sign">Digital Sign</span>
+              </a>
+            </li>
+            <li>
+              <a href="workplace.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+                <span class="w-nav-label" data-i18n="nav.workplace">Workplace &amp; Forms</span>
+              </a>
+            </li>
+            <li>
+              <a href="erp.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.erp">ERP Control Tower</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.records">Records</p>
+          <ul class="w-nav-list">
+            <li>
+              <button type="button" class="w-nav-link w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-team-sub">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="w-nav-label" data-i18n="nav.team">Team</span>
+                <svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul id="nav-team-sub" class="w-nav-sublist" hidden>
+                <li><a href="records.html" class="w-nav-sublink" data-i18n="nav.directory">Directory</a></li>
+                <li>
+                  <button type="button" class="w-nav-sublink w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-roles-sub">
+                    <span data-i18n="nav.rolesAccess">Roles &amp; Access</span>
+                    <svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <ul id="nav-roles-sub" class="w-nav-sublist" hidden>
+                    <li><a href="records.html#roles" class="w-nav-sublink" data-i18n="nav.roleMatrix">Role Matrix</a></li>
+                    <li><a href="settings.html#panel-rbac" class="w-nav-sublink" data-i18n="nav.rbac">RBAC &amp; Permissions</a></li>
+                    <li><a href="settings.html#panel-audit" class="w-nav-sublink" data-i18n="nav.audit">Audit Trail</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="records.html#clients" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                <span class="w-nav-label" data-i18n="nav.clients">Clients</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.kit">UI Kit</p>
+          <ul class="w-nav-list">
+            <li>
+              <button type="button" class="w-nav-link w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-kit-sub">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.uikit">UI Kit &amp; Elements</span>
+                <svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul id="nav-kit-sub" class="w-nav-sublist" hidden>
+                <li><a href="components.html" class="w-nav-sublink" data-i18n="nav.uikit.foundations">Overview &amp; Tokens</a></li>
+                <li><a href="components.html#sec-forms" class="w-nav-sublink" data-i18n="nav.uikit.forms">Actions &amp; Forms</a></li>
+                <li><a href="components.html#sec-data" class="w-nav-sublink" data-i18n="nav.uikit.data">Data &amp; Charts</a></li>
+                <li><a href="components.html#sec-patterns" class="w-nav-sublink" data-i18n="nav.uikit.patterns">App Patterns</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="w-nav-footer">
+          <ul class="w-nav-list">
+            <li>
+              <a href="settings.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                <span class="w-nav-label">Settings</span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html#panel-states" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                <span class="w-nav-label">Support &amp; States</span>
+              </a>
+            </li>
+          </ul>
+
+          <hr class="w-nav-divider" aria-hidden="true">
+
+          <button type="button" class="w-profile-card" popovertarget="user-menu-popover" aria-label="Account menu">
+            <span class="w-avatar-presence">
+              <img class="w-avatar" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="32" height="32">
+              <span class="w-presence-dot" aria-hidden="true"></span>
+              <span class="w-sr-only">Online</span>
+            </span>
+            <span class="w-profile-meta">
+              <span class="w-profile-name">Brooklyn Simmons</span>
+              <span class="w-profile-email">simmons@velo.dev</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-profile-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="w-workspace">
+      <header class="w-topbar">
+        <div class="w-topbar-left">
+          <button type="button" class="w-mobile-menu-btn" data-mobile-menu aria-label="Open navigation menu" aria-expanded="false">
+            <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <button type="button" class="w-sidebar-toggle" data-sidebar-collapse aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M9 4v16"/>
+              <path d="m15 10-2 2 2 2"/>
+            </svg>
+          </button>
+          <span class="w-topbar-divider" aria-hidden="true"></span>
+          <div class="w-topbar-shortcuts" aria-label="Quick shortcuts">
+            <a href="index.html" class="w-topbar-shortcut" aria-label="Tasks Board" title="Tasks Board">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            </a>
+            <a href="calendar.html" class="w-topbar-shortcut" aria-label="Schedule" title="Schedule">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </a>
+            <a href="records.html" class="w-topbar-shortcut" aria-label="Directory" title="Directory">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </a>
+          </div>
+          <span class="w-topbar-divider" aria-hidden="true"></span>
+          <nav class="w-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" class="w-breadcrumb-root">Workspace</a>
+            <span class="w-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="w-breadcrumb-current" aria-current="location">Accounting</span>
+          </nav>
+        </div>
+
+        <div class="w-topbar-actions">
+          <button type="button" class="w-cmd-trigger" data-open-cmdk aria-label="Search or run command">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="w-cmd-trigger-text" data-i18n="topbar.search">Search&hellip;</span>
+            <kbd class="w-kbd">&#8984; K</kbd>
+          </button>
+          <button type="button" class="w-icon-btn w-lang-btn" data-lang-toggle aria-label="Language: English (click for Indonesia)" title="Switch Language (EN / ID)">
+            <span data-lang-code>EN</span>
+          </button>
+          <button type="button" class="w-icon-btn" data-density-toggle aria-label="Toggle compact density" aria-pressed="false" title="Toggle density">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <button type="button" class="w-icon-btn" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false" title="Toggle Light/Dark theme">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="w-icon-btn" data-dialog-open="dialog-theme-customizer" aria-label="Open theme settings" title="Theme settings">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button type="button" class="w-icon-btn" data-fullscreen-toggle aria-label="Toggle fullscreen" aria-pressed="false" title="Toggle fullscreen">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <a href="components.html" class="w-icon-btn" aria-label="Open UI Kit documentation" title="UI Kit documentation">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </a>
+          <button type="button" class="w-icon-btn" popovertarget="notif-popover" aria-label="Notifications (2 unread)" title="Notifications">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="w-notif-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+            <main class="w-main">
+        <header class="w-page-header">
+          <div>
+            <h1 class="w-page-title" id="main-content" tabindex="-1" data-i18n="acc.title">Accounting &amp; Ledger</h1>
+            <p class="w-page-desc" data-i18n="acc.desc">Cashflow, double-entry journals, P&amp;L tree-table, AR aging, and bank reconciliation.</p>
+          </div>
+          <div class="w-board-bar-right">
+            <button type="button" class="w-btn w-btn-secondary" data-demo-toast="Trial balance &amp; reports exported (CSV)">Export</button>
+            <button type="button" class="w-btn w-btn-secondary" data-dialog-open="dialog-invoice">+ New Invoice</button>
+            <button type="button" class="w-btn w-btn-primary" data-dialog-open="dialog-journal">+ New Journal</button>
+          </div>
+        </header>
+
+        <section class="w-table-toolbar" aria-label="Accounting sections and period">
+          <div class="w-filter-chips w-acc-tab-rail" role="tablist" aria-label="Accounting sections">
+            <button type="button" class="w-chip" role="tab" aria-selected="true" aria-controls="acc-panel-overview" data-mod-tab>Overview &amp; Cashflow</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="acc-panel-pnl" data-mod-tab>Financial Reports</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="acc-panel-invoices" data-mod-tab>Sales &amp; Invoices</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="acc-panel-purchases" data-mod-tab>Purchases &amp; Bills</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="acc-panel-bank" data-mod-tab>Bank Reconciliation</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="acc-panel-assets" data-mod-tab>Fixed Assets</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="acc-panel-coa" data-mod-tab>Chart of Accounts</button>
+          </div>
+          <div class="w-toolbar-group w-acc-ctx-controls">
+            <label for="acc-period-select" class="w-sr-only">Accounting period</label>
+            <select id="acc-period-select" class="w-select w-feed-select">
+              <option value="dec-2026" selected>Dec 2026 (Current)</option>
+              <option value="nov-2026">Nov 2026 (Closed)</option>
+              <option value="q4-2026">Q4 2026</option>
+              <option value="fy-2026">FY 2026 (YTD)</option>
+            </select>
+            <span id="acc-book-status" class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Book Open</span></span>
+            <div class="w-segmented" role="group" aria-label="Display currency">
+              <button type="button" class="w-segmented-btn" data-acc-currency="USD" aria-pressed="true">USD ($)</button>
+              <button type="button" class="w-segmented-btn" data-acc-currency="IDR" aria-pressed="false">IDR (Rp)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 1: Overview & Cashflow -->
+        <section id="acc-panel-overview" class="w-mod-panel" data-mod-panel>
+          <div class="w-mod-stack">
+            <div class="w-overview-grid">
+              <div class="w-overview-left">
+                <div class="w-highlight-strip">
+                  <article class="w-metric-tile" data-tint="mint">
+                    <div class="w-metric-tile-top">
+                      <span class="w-metric-tile-label">Cash &amp; Bank</span>
+                      <span class="w-tag">#cash</span>
+                    </div>
+                    <strong class="w-metric-tile-value w-tabular" data-usd="482650">$482,650</strong>
+                    <div class="w-progress-block">
+                      <div class="w-progress-meta"><span>Liquidity Target</span><span class="w-progress-pct">84%</span></div>
+                      <div class="w-progress-capsule" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Cash liquidity target">
+                        <div class="w-progress-capsule-fill" style="inline-size: 84%;"></div>
+                      </div>
+                    </div>
+                    <span class="w-metric-tile-delta">+14.2% vs Nov &middot; 3 synced accounts</span>
+                  </article>
+                  <article class="w-metric-tile" data-tint="blue">
+                    <div class="w-metric-tile-top">
+                      <span class="w-metric-tile-label">Accounts Receivable</span>
+                      <span class="w-tag">#ar</span>
+                    </div>
+                    <strong id="acc-kpi-ar" class="w-metric-tile-value w-tabular" data-usd="94200">$94,200</strong>
+                    <div class="w-progress-block">
+                      <div class="w-progress-meta"><span>Collected</span><span class="w-progress-pct">64%</span></div>
+                      <div class="w-progress-capsule" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Accounts receivable collection rate">
+                        <div class="w-progress-capsule-fill" style="inline-size: 64%;"></div>
+                      </div>
+                    </div>
+                    <span class="w-metric-tile-delta">5 open &middot; 3 overdue</span>
+                  </article>
+                  <article class="w-metric-tile" data-tint="amber">
+                    <div class="w-metric-tile-top">
+                      <span class="w-metric-tile-label">Accounts Payable</span>
+                      <span class="w-tag">#ap</span>
+                    </div>
+                    <strong id="acc-kpi-ap" class="w-metric-tile-value w-tabular" data-usd="38750">$38,750</strong>
+                    <div class="w-progress-block">
+                      <div class="w-progress-meta"><span>Scheduled</span><span class="w-progress-pct">70%</span></div>
+                      <div class="w-progress-capsule" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Accounts payable scheduled">
+                        <div class="w-progress-capsule-fill" style="inline-size: 70%;"></div>
+                      </div>
+                    </div>
+                    <span class="w-metric-tile-delta">4 bills &middot; 1 overdue</span>
+                  </article>
+                </div>
+
+                <article class="w-card">
+                  <header class="w-card-header">
+                    <div>
+                      <h2 class="w-card-title">6-Month Cashflow Trend</h2>
+                      <p class="w-card-sub">Operating &amp; net cash movement (Jul &ndash; Dec 2026)</p>
+                    </div>
+                    <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>YTD <bdi dir="ltr" data-usd="91800">+$91,800</bdi></span></span>
+                  </header>
+                  <div class="w-acc-cf-chart" role="img" aria-label="Monthly cash inflow versus outflow from July to December 2026">
+                    <div class="w-acc-cf-group">
+                      <div class="w-acc-cf-bars">
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="in" style="block-size: 62%;" title="Jul Inflow $74,000"></span></div>
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="out" style="block-size: 48%;" title="Jul Outflow $58,000"></span></div>
+                      </div>
+                      <span class="w-acc-cf-month">Jul</span>
+                    </div>
+                    <div class="w-acc-cf-group">
+                      <div class="w-acc-cf-bars">
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="in" style="block-size: 68%;" title="Aug Inflow $82,000"></span></div>
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="out" style="block-size: 52%;" title="Aug Outflow $63,000"></span></div>
+                      </div>
+                      <span class="w-acc-cf-month">Aug</span>
+                    </div>
+                    <div class="w-acc-cf-group">
+                      <div class="w-acc-cf-bars">
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="in" style="block-size: 74%;" title="Sep Inflow $89,000"></span></div>
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="out" style="block-size: 60%;" title="Sep Outflow $72,000"></span></div>
+                      </div>
+                      <span class="w-acc-cf-month">Sep</span>
+                    </div>
+                    <div class="w-acc-cf-group">
+                      <div class="w-acc-cf-bars">
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="in" style="block-size: 78%;" title="Oct Inflow $94,000"></span></div>
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="out" style="block-size: 56%;" title="Oct Outflow $67,000"></span></div>
+                      </div>
+                      <span class="w-acc-cf-month">Oct</span>
+                    </div>
+                    <div class="w-acc-cf-group">
+                      <div class="w-acc-cf-bars">
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="in" style="block-size: 84%;" title="Nov Inflow $101,000"></span></div>
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="out" style="block-size: 64%;" title="Nov Outflow $76,000"></span></div>
+                      </div>
+                      <span class="w-acc-cf-month">Nov</span>
+                    </div>
+                    <div class="w-acc-cf-group">
+                      <div class="w-acc-cf-bars">
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="in" style="block-size: 94%;" title="Dec Inflow $112,000"></span></div>
+                        <div class="w-acc-cf-track"><span class="w-acc-cf-bar" data-series="out" style="block-size: 68%;" title="Dec Outflow $81,200"></span></div>
+                      </div>
+                      <span class="w-acc-cf-month">Dec</span>
+                    </div>
+                  </div>
+                  <div class="w-balance-bar" style="margin-block-start: 0.75rem;">
+                    <div class="w-balance-metric">
+                      <span class="w-label">Trial Balance Debit</span>
+                      <strong class="w-tabular" data-usd="1115600">$1,115,600.00</strong>
+                    </div>
+                    <div class="w-balance-metric">
+                      <span class="w-label">Trial Balance Credit</span>
+                      <strong class="w-tabular" data-usd="1115600">$1,115,600.00</strong>
+                    </div>
+                    <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Balanced</span></span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="w-overview-right">
+                <div class="w-feed-stats">
+                  <article class="w-metric-tile" data-tint="lilac">
+                    <span class="w-metric-tile-label">Net Profit (YTD)</span>
+                    <strong class="w-metric-tile-value w-tabular" data-usd="128400">$128,400</strong>
+                    <span class="w-metric-tile-delta">23.4% net margin</span>
+                  </article>
+                  <article class="w-metric-tile" data-tint="sky">
+                    <span class="w-metric-tile-label">Gross Margin</span>
+                    <strong class="w-metric-tile-value w-tabular">78.4%</strong>
+                    <span class="w-metric-tile-delta">$429.6k on $548k rev</span>
+                  </article>
+                </div>
+
+                <article class="w-card">
+                  <header class="w-card-header">
+                    <div>
+                      <h2 class="w-card-title">Month-End Close</h2>
+                      <p class="w-card-sub">Dec 2026 closing checklist</p>
+                    </div>
+                    <span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>2 / 6 done</span></span>
+                  </header>
+                  <div class="w-activity-list">
+                    <div class="w-activity-row">
+                      <span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>3 items</span></span>
+                      <div class="w-activity-body">
+                        <p class="w-card-title w-text-sm">Reconcile BCA Operational</p>
+                        <p class="w-card-sub"><span data-usd="7100">$7,100</span> unreconciled diff</p>
+                      </div>
+                      <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-acc-jump="acc-panel-bank">Review</button>
+                    </div>
+                    <div class="w-activity-row">
+                      <span class="w-status-pill" data-tint="rose"><span class="w-status-dot" aria-hidden="true"></span><span>Overdue</span></span>
+                      <div class="w-activity-body">
+                        <p class="w-card-title w-text-sm">Follow up 3 overdue AR</p>
+                        <p class="w-card-sub">Ginko, Affitto, Moli (<span data-usd="43200">$43,200</span>)</p>
+                      </div>
+                      <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-acc-jump="acc-panel-invoices">Open AR</button>
+                    </div>
+                    <div class="w-activity-row">
+                      <span class="w-status-pill" data-tint="blue"><span class="w-status-dot" aria-hidden="true"></span><span>Pending</span></span>
+                      <div class="w-activity-body">
+                        <p class="w-card-title w-text-sm">Run Dec Depreciation</p>
+                        <p class="w-card-sub">4 assets &middot; <span data-usd="1783.34">$1,783.34</span></p>
+                      </div>
+                      <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-acc-jump="acc-panel-assets">Run</button>
+                    </div>
+                    <div class="w-activity-row">
+                      <span class="w-status-pill" data-tint="lilac"><span class="w-status-dot" aria-hidden="true"></span><span>1 PO</span></span>
+                      <div class="w-activity-body">
+                        <p class="w-card-title w-text-sm">Approve Pending PO</p>
+                        <p class="w-card-sub">PO-2026-112 &middot; AWS Indonesia</p>
+                      </div>
+                      <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-acc-jump="acc-panel-purchases">Review</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="w-table-card">
+              <section class="w-table-card-head" aria-label="Journal filters">
+                <div class="w-table-tabs" role="group" aria-label="Filter journals">
+                  <button type="button" class="w-table-tab" data-acc-filter="all" aria-pressed="true">All (6)</button>
+                  <button type="button" class="w-table-tab" data-acc-filter="posted" aria-pressed="false"><span>Posted</span><span class="w-table-tab-count">5</span></button>
+                  <button type="button" class="w-table-tab" data-acc-filter="draft" aria-pressed="false"><span>Draft</span><span class="w-table-tab-count">1</span></button>
+                </div>
+                <div class="w-toolbar-group">
+                  <label for="acc-jnl-search" class="w-sr-only">Search journals</label>
+                  <div class="w-search-wrap">
+                    <svg class="w-icon w-icon-xs w-search-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="acc-jnl-search" class="w-input w-search-input" type="search" placeholder="Search ref or memo…" aria-label="Search journals">
+                  </div>
+                </div>
+              </section>
+              <div class="w-table-wrapper">
+                <table class="w-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Ref</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Description</th>
+                      <th scope="col">Accounts</th>
+                      <th scope="col" class="w-col-num">Amount</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="acc-journal-body">
+                    <tr data-acc-status="posted" data-jnl-ref="JNL-2026-084" data-jnl-date="2026-12-08" data-jnl-desc="Enterprise SaaS Subscription" data-jnl-legs='[{"code":"1101 BCA Operational","dr":24000,"cr":0},{"code":"4100 SaaS Subscriptions","dr":0,"cr":24000}]'>
+                      <td class="w-tabular">JNL-2026-084</td>
+                      <td class="w-tabular">2026-12-08</td>
+                      <th scope="row">Enterprise SaaS Subscription</th>
+                      <td>Dr 1101 / Cr 4100 (2 lines)</td>
+                      <td class="w-col-num w-tabular" data-usd="24000">$24,000.00</td>
+                      <td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Posted</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-jnl>Inspect</button></td>
+                    </tr>
+                    <tr data-acc-status="posted" data-jnl-ref="JNL-2026-083" data-jnl-date="2026-12-07" data-jnl-desc="Cloud Infrastructure Settlement" data-jnl-legs='[{"code":"5010 Cloud Hosting COGS","dr":4250,"cr":0},{"code":"1101 BCA Operational","dr":0,"cr":4250}]'>
+                      <td class="w-tabular">JNL-2026-083</td>
+                      <td class="w-tabular">2026-12-07</td>
+                      <th scope="row">Cloud Infrastructure Settlement</th>
+                      <td>Dr 5010 / Cr 1101 (2 lines)</td>
+                      <td class="w-col-num w-tabular" data-usd="4250">$4,250.00</td>
+                      <td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Posted</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-jnl>Inspect</button></td>
+                    </tr>
+                    <tr data-acc-status="draft" data-jnl-ref="JNL-2026-082" data-jnl-date="2026-12-06" data-jnl-desc="Accrued Q4 Audit Fee" data-jnl-legs='[{"code":"6300 Legal &amp; Audit","dr":6500,"cr":0},{"code":"2105 Accrued Expenses","dr":0,"cr":6500}]'>
+                      <td class="w-tabular">JNL-2026-082</td>
+                      <td class="w-tabular">2026-12-06</td>
+                      <th scope="row">Accrued Q4 Audit Fee</th>
+                      <td>Dr 6300 / Cr 2105 (2 lines)</td>
+                      <td class="w-col-num w-tabular" data-usd="6500">$6,500.00</td>
+                      <td><span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Draft</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-jnl>Inspect</button></td>
+                    </tr>
+                    <tr data-acc-status="posted" data-jnl-ref="JNL-2026-081" data-jnl-date="2026-12-05" data-jnl-desc="Monthly Payroll Allocation" data-jnl-legs='[{"code":"6100 Payroll &amp; Benefits","dr":18500,"cr":0},{"code":"1102 Mandiri Treasury","dr":0,"cr":18500}]'>
+                      <td class="w-tabular">JNL-2026-081</td>
+                      <td class="w-tabular">2026-12-05</td>
+                      <th scope="row">Monthly Payroll Allocation</th>
+                      <td>Dr 6100 / Cr 1102 (2 lines)</td>
+                      <td class="w-col-num w-tabular" data-usd="18500">$18,500.00</td>
+                      <td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Posted</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-jnl>Inspect</button></td>
+                    </tr>
+                    <tr data-acc-status="posted" data-jnl-ref="JNL-2026-080" data-jnl-date="2026-12-04" data-jnl-desc="PPN Output Settlement" data-jnl-legs='[{"code":"2200 VAT Payable","dr":9400,"cr":0},{"code":"1102 Mandiri Treasury","dr":0,"cr":9400}]'>
+                      <td class="w-tabular">JNL-2026-080</td>
+                      <td class="w-tabular">2026-12-04</td>
+                      <th scope="row">PPN Output Settlement</th>
+                      <td>Dr 2200 / Cr 1102 (2 lines)</td>
+                      <td class="w-col-num w-tabular" data-usd="9400">$9,400.00</td>
+                      <td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Posted</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-jnl>Inspect</button></td>
+                    </tr>
+                    <tr data-acc-status="posted" data-jnl-ref="JNL-2026-079" data-jnl-date="2026-12-01" data-jnl-desc="Jakarta HQ Office Lease" data-jnl-legs='[{"code":"6200 Office &amp; Software","dr":3100,"cr":0},{"code":"1101 BCA Operational","dr":0,"cr":3100}]'>
+                      <td class="w-tabular">JNL-2026-079</td>
+                      <td class="w-tabular">2026-12-01</td>
+                      <th scope="row">Jakarta HQ Office Lease</th>
+                      <td>Dr 6200 / Cr 1101 (2 lines)</td>
+                      <td class="w-col-num w-tabular" data-usd="3100">$3,100.00</td>
+                      <td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Posted</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-jnl>Inspect</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 2: Financial Reports (P&L, Balance Sheet, Cash Flow, Trial Balance) -->
+        <section id="acc-panel-pnl" class="w-mod-panel" data-mod-panel hidden>
+          <div class="w-mod-stack">
+            <div class="w-entity-bar">
+              <div class="w-table-tabs" role="group" aria-label="Report type">
+                <button type="button" class="w-table-tab" data-report-switch="pnl" aria-pressed="true">Profit &amp; Loss</button>
+                <button type="button" class="w-table-tab" data-report-switch="bs" aria-pressed="false">Balance Sheet</button>
+                <button type="button" class="w-table-tab" data-report-switch="cf" aria-pressed="false">Cash Flow</button>
+                <button type="button" class="w-table-tab" data-report-switch="tb" aria-pressed="false">Trial Balance</button>
+              </div>
+              <div class="w-acc-toolbar-end">
+                <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-acc-tree-all="expand">Expand All</button>
+                <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-acc-tree-all="collapse">Collapse All</button>
+                <span class="w-card-sub" id="acc-report-period-lbl">FY 2026 (YTD)</span>
+              </div>
+            </div>
+
+            <div data-report-view="pnl">
+              <div class="w-table-card">
+                <section class="w-table-card-head">
+                  <div>
+                    <h2 class="w-card-title">Profit &amp; Loss Statement (Laba Rugi)</h2>
+                    <p class="w-card-sub">Revenue, COGS, Gross Profit, Operating Expenses &amp; Net Income</p>
+                  </div>
+                  <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Net Margin 23.4%</span></span>
+                </section>
+                <div class="w-table-wrapper">
+                  <table class="w-table w-tree-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Account</th>
+                        <th scope="col">Code</th>
+                        <th scope="col" class="w-col-num">FY 2026 (YTD)</th>
+                        <th scope="col" class="w-col-num">Prior YTD</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">
+                          <button type="button" class="w-tree-toggle" data-tree-toggle="acc-rev" aria-expanded="true">
+                            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                            <span>4000 Operating Revenue</span>
+                          </button>
+                        </th>
+                        <td class="w-tabular">4000</td>
+                        <td class="w-col-num w-tabular"><strong data-usd="548000">$548,000.00</strong></td>
+                        <td class="w-col-num w-tabular" data-usd="462000">$462,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-rev" class="w-tree-row-child">
+                        <td>SaaS Subscriptions</td>
+                        <td class="w-tabular">4100</td>
+                        <td class="w-col-num w-tabular" data-usd="436000">$436,000.00</td>
+                        <td class="w-col-num w-tabular" data-usd="368000">$368,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-rev" class="w-tree-row-child">
+                        <td>Implementation Services</td>
+                        <td class="w-tabular">4200</td>
+                        <td class="w-col-num w-tabular" data-usd="84000">$84,000.00</td>
+                        <td class="w-col-num w-tabular" data-usd="72000">$72,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-rev" class="w-tree-row-child">
+                        <td>Enterprise Support</td>
+                        <td class="w-tabular">4300</td>
+                        <td class="w-col-num w-tabular" data-usd="28000">$28,000.00</td>
+                        <td class="w-col-num w-tabular" data-usd="22000">$22,000.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <button type="button" class="w-tree-toggle" data-tree-toggle="acc-cogs" aria-expanded="true">
+                            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                            <span>5000 Cost of Goods Sold (COGS)</span>
+                          </button>
+                        </th>
+                        <td class="w-tabular">5000</td>
+                        <td class="w-col-num w-tabular"><strong data-usd="118400">$118,400.00</strong></td>
+                        <td class="w-col-num w-tabular" data-usd="104000">$104,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-cogs" class="w-tree-row-child">
+                        <td>Cloud Hosting &amp; Compute</td>
+                        <td class="w-tabular">5010</td>
+                        <td class="w-col-num w-tabular" data-usd="74200">$74,200.00</td>
+                        <td class="w-col-num w-tabular" data-usd="65000">$65,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-cogs" class="w-tree-row-child">
+                        <td>Payment Gateway MDR</td>
+                        <td class="w-tabular">5020</td>
+                        <td class="w-col-num w-tabular" data-usd="24600">$24,600.00</td>
+                        <td class="w-col-num w-tabular" data-usd="21000">$21,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-cogs" class="w-tree-row-child">
+                        <td>Onboarding Delivery</td>
+                        <td class="w-tabular">5030</td>
+                        <td class="w-col-num w-tabular" data-usd="19600">$19,600.00</td>
+                        <td class="w-col-num w-tabular" data-usd="18000">$18,000.00</td>
+                      </tr>
+                      <tr class="w-acc-report-summary-row">
+                        <th scope="row">Gross Profit (78.4%)</th>
+                        <td class="w-tabular">&mdash;</td>
+                        <td class="w-col-num w-tabular" data-usd="429600">$429,600.00</td>
+                        <td class="w-col-num w-tabular" data-usd="358000">$358,000.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <button type="button" class="w-tree-toggle" data-tree-toggle="acc-exp" aria-expanded="false">
+                            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                            <span>6000 Operating Expenses</span>
+                          </button>
+                        </th>
+                        <td class="w-tabular">6000</td>
+                        <td class="w-col-num w-tabular"><strong data-usd="282400">$282,400.00</strong></td>
+                        <td class="w-col-num w-tabular" data-usd="249000">$249,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-exp" class="w-tree-row-child" hidden>
+                        <td>Payroll &amp; Benefits</td>
+                        <td class="w-tabular">6100</td>
+                        <td class="w-col-num w-tabular" data-usd="210000">$210,000.00</td>
+                        <td class="w-col-num w-tabular" data-usd="186000">$186,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-exp" class="w-tree-row-child" hidden>
+                        <td>Office &amp; Software</td>
+                        <td class="w-tabular">6200</td>
+                        <td class="w-col-num w-tabular" data-usd="36800">$36,800.00</td>
+                        <td class="w-col-num w-tabular" data-usd="32000">$32,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-exp" class="w-tree-row-child" hidden>
+                        <td>Legal &amp; Audit</td>
+                        <td class="w-tabular">6300</td>
+                        <td class="w-col-num w-tabular" data-usd="19200">$19,200.00</td>
+                        <td class="w-col-num w-tabular" data-usd="16000">$16,000.00</td>
+                      </tr>
+                      <tr data-tree-parent="acc-exp" class="w-tree-row-child" hidden>
+                        <td>Depreciation Expense</td>
+                        <td class="w-tabular">6400</td>
+                        <td class="w-col-num w-tabular" data-usd="16400">$16,400.00</td>
+                        <td class="w-col-num w-tabular" data-usd="15000">$15,000.00</td>
+                      </tr>
+                      <tr class="w-acc-report-summary-row">
+                        <th scope="row">Operating Income (EBIT)</th>
+                        <td class="w-tabular">&mdash;</td>
+                        <td class="w-col-num w-tabular" data-usd="147200">$147,200.00</td>
+                        <td class="w-col-num w-tabular" data-usd="109000">$109,000.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">7000 Interest &amp; Corporate Tax (Net)</th>
+                        <td class="w-tabular">7000</td>
+                        <td class="w-col-num w-tabular" data-usd="-18800">-$18,800.00</td>
+                        <td class="w-col-num w-tabular" data-usd="-15200">-$15,200.00</td>
+                      </tr>
+                      <tr class="w-acc-report-total-row">
+                        <th scope="row">Net Profit (23.4%)</th>
+                        <td class="w-tabular">&mdash;</td>
+                        <td class="w-col-num w-tabular" data-usd="128400">$128,400.00</td>
+                        <td class="w-col-num w-tabular" data-usd="93800">$93,800.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div data-report-view="bs" hidden>
+              <div class="w-table-card">
+                <section class="w-table-card-head">
+                  <div>
+                    <h2 class="w-card-title">Balance Sheet (Neraca)</h2>
+                    <p class="w-card-sub">Assets = Liabilities + Equity &middot; Tied to Ledger</p>
+                  </div>
+                  <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Balanced ($0.00 diff)</span></span>
+                </section>
+                <div class="w-table-wrapper">
+                  <table class="w-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Account</th>
+                        <th scope="col">Category</th>
+                        <th scope="col" class="w-col-num">Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">1100 Cash &amp; Bank (3 Accounts)</th><td>Current Asset</td><td class="w-col-num w-tabular" data-usd="482650">$482,650.00</td></tr>
+                      <tr><th scope="row">1200 Accounts Receivable</th><td>Current Asset</td><td class="w-col-num w-tabular" data-usd="94200">$94,200.00</td></tr>
+                      <tr><th scope="row">1300 Prepaid &amp; Deposits</th><td>Current Asset</td><td class="w-col-num w-tabular" data-usd="18950">$18,950.00</td></tr>
+                      <tr><th scope="row">1500 Fixed Assets (Net Book Value)</th><td>Non-Current Asset</td><td class="w-col-num w-tabular" data-usd="68400">$68,400.00</td></tr>
+                      <tr class="w-acc-report-total-row"><th scope="row">Total Assets</th><td>&mdash;</td><td class="w-col-num w-tabular" data-usd="664200">$664,200.00</td></tr>
+                      <tr><th scope="row">2100 Accounts Payable</th><td>Current Liability</td><td class="w-col-num w-tabular" data-usd="38750">$38,750.00</td></tr>
+                      <tr><th scope="row">2105 Accrued &amp; 2200 VAT Payable</th><td>Current Liability</td><td class="w-col-num w-tabular" data-usd="35450">$35,450.00</td></tr>
+                      <tr><th scope="row">2300 Deferred Revenue</th><td>Current Liability</td><td class="w-col-num w-tabular" data-usd="38200">$38,200.00</td></tr>
+                      <tr><th scope="row">2500 Working Capital Facility</th><td>Non-Current Liability</td><td class="w-col-num w-tabular" data-usd="60000">$60,000.00</td></tr>
+                      <tr class="w-acc-report-summary-row"><th scope="row">Total Liabilities</th><td>&mdash;</td><td class="w-col-num w-tabular" data-usd="172400">$172,400.00</td></tr>
+                      <tr><th scope="row">3100 Paid-in Capital &amp; 3200 Retained</th><td>Equity</td><td class="w-col-num w-tabular" data-usd="363400">$363,400.00</td></tr>
+                      <tr><th scope="row">3300 Current Year Net Profit</th><td>Equity</td><td class="w-col-num w-tabular" data-usd="128400">$128,400.00</td></tr>
+                      <tr class="w-acc-report-total-row"><th scope="row">Total Liabilities &amp; Equity</th><td>&mdash;</td><td class="w-col-num w-tabular" data-usd="664200">$664,200.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div data-report-view="cf" hidden>
+              <div class="w-table-card">
+                <section class="w-table-card-head">
+                  <div>
+                    <h2 class="w-card-title">Statement of Cash Flows</h2>
+                    <p class="w-card-sub">Operating, Investing &amp; Financing activities (FY 2026 YTD)</p>
+                  </div>
+                  <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Ending Cash <span data-usd="482650">$482,650.00</span></span></span>
+                </section>
+                <div class="w-table-wrapper">
+                  <table class="w-table">
+                    <thead><tr><th scope="col">Cash Flow Activity</th><th scope="col" class="w-col-num">Amount</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Cash Flows from Operating Activities</th><td class="w-col-num w-tabular" data-usd="142800">+$142,800.00</td></tr>
+                      <tr><th scope="row">Cash Flows from Investing Activities (CapEx)</th><td class="w-col-num w-tabular" data-usd="-36000">-$36,000.00</td></tr>
+                      <tr><th scope="row">Cash Flows from Financing Activities</th><td class="w-col-num w-tabular" data-usd="-15000">-$15,000.00</td></tr>
+                      <tr class="w-acc-report-summary-row"><th scope="row">Net Increase in Cash</th><td class="w-col-num w-tabular" data-usd="91800">+$91,800.00</td></tr>
+                      <tr><th scope="row">Beginning Cash Balance (Jan 1, 2026)</th><td class="w-col-num w-tabular" data-usd="390850">$390,850.00</td></tr>
+                      <tr class="w-acc-report-total-row"><th scope="row">Ending Cash Balance</th><td class="w-col-num w-tabular" data-usd="482650">$482,650.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div data-report-view="tb" hidden>
+              <div class="w-table-card">
+                <section class="w-table-card-head">
+                  <div>
+                    <h2 class="w-card-title">Trial Balance (Neraca Saldo)</h2>
+                    <p class="w-card-sub">All active ledger accounts &middot; Sum of Debits = Sum of Credits</p>
+                  </div>
+                  <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Balanced</span></span>
+                </section>
+                <div class="w-table-wrapper">
+                  <table class="w-table">
+                    <thead><tr><th scope="col">Code</th><th scope="col">Account Name</th><th scope="col" class="w-col-num">Debit</th><th scope="col" class="w-col-num">Credit</th></tr></thead>
+                    <tbody>
+                      <tr><td class="w-tabular">1100</td><th scope="row">Cash &amp; Bank</th><td class="w-col-num w-tabular" data-usd="482650">$482,650.00</td><td class="w-col-num w-tabular">$0.00</td></tr>
+                      <tr><td class="w-tabular">1200</td><th scope="row">Accounts Receivable</th><td class="w-col-num w-tabular" data-usd="94200">$94,200.00</td><td class="w-col-num w-tabular">$0.00</td></tr>
+                      <tr><td class="w-tabular">1300</td><th scope="row">Prepaid &amp; Deposits</th><td class="w-col-num w-tabular" data-usd="18950">$18,950.00</td><td class="w-col-num w-tabular">$0.00</td></tr>
+                      <tr><td class="w-tabular">1500</td><th scope="row">Fixed Assets (Gross)</th><td class="w-col-num w-tabular" data-usd="96000">$96,000.00</td><td class="w-col-num w-tabular">$0.00</td></tr>
+                      <tr><td class="w-tabular">1590</td><th scope="row">Accumulated Depreciation</th><td class="w-col-num w-tabular">$0.00</td><td class="w-col-num w-tabular" data-usd="27600">$27,600.00</td></tr>
+                      <tr><td class="w-tabular">2100</td><th scope="row">Accounts Payable &amp; Accrued</th><td class="w-col-num w-tabular">$0.00</td><td class="w-col-num w-tabular" data-usd="172400">$172,400.00</td></tr>
+                      <tr><td class="w-tabular">3100</td><th scope="row">Paid-in Capital &amp; Retained Earnings</th><td class="w-col-num w-tabular">$0.00</td><td class="w-col-num w-tabular" data-usd="363400">$363,400.00</td></tr>
+                      <tr><td class="w-tabular">4000</td><th scope="row">Operating Revenue &amp; Interest</th><td class="w-col-num w-tabular">$0.00</td><td class="w-col-num w-tabular" data-usd="552200">$552,200.00</td></tr>
+                      <tr><td class="w-tabular">5000</td><th scope="row">COGS, OpEx &amp; Tax</th><td class="w-col-num w-tabular" data-usd="423800">$423,800.00</td><td class="w-col-num w-tabular">$0.00</td></tr>
+                      <tr class="w-acc-report-total-row"><td class="w-tabular">&mdash;</td><th scope="row">Total Trial Balance</th><td class="w-col-num w-tabular" data-usd="1115600">$1,115,600.00</td><td class="w-col-num w-tabular" data-usd="1115600">$1,115,600.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 3: Sales & Invoices (List-First + Aging + Drawer Composer) -->
+        <section id="acc-panel-invoices" class="w-mod-panel" data-mod-panel hidden>
+          <div class="w-mod-stack">
+            <div class="w-acc-aging-grid" aria-label="Accounts receivable aging">
+              <article class="w-acc-aging-card">
+                <span class="w-label">Current (Not Due)</span>
+                <strong data-usd="51000">$51,000.00</strong>
+                <span class="w-card-sub">2 invoices</span>
+              </article>
+              <article class="w-acc-aging-card">
+                <span class="w-label">1 &ndash; 30 Days Overdue</span>
+                <strong data-usd="26400">$26,400.00</strong>
+                <span class="w-card-sub">2 invoices</span>
+              </article>
+              <article class="w-acc-aging-card">
+                <span class="w-label">31 &ndash; 60 Days Overdue</span>
+                <strong data-usd="16800">$16,800.00</strong>
+                <span class="w-card-sub">1 invoice</span>
+              </article>
+              <article class="w-acc-aging-card">
+                <span class="w-label">61+ Days Overdue</span>
+                <strong data-usd="0">$0.00</strong>
+                <span class="w-card-sub">0 invoices</span>
+              </article>
+            </div>
+
+            <div class="w-table-card">
+              <section class="w-table-card-head w-acc-toolbar" aria-label="Sales invoice filters">
+                <div class="w-table-tabs" role="group" aria-label="Filter invoices by status">
+                  <button type="button" class="w-table-tab" data-acc-inv-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="w-table-tab" data-acc-inv-filter="open" aria-pressed="false">Open</button>
+                  <button type="button" class="w-table-tab" data-acc-inv-filter="overdue" aria-pressed="false">Overdue</button>
+                  <button type="button" class="w-table-tab" data-acc-inv-filter="partial" aria-pressed="false">Partial</button>
+                  <button type="button" class="w-table-tab" data-acc-inv-filter="paid" aria-pressed="false">Paid</button>
+                  <button type="button" class="w-table-tab" data-acc-inv-filter="draft" aria-pressed="false">Draft</button>
+                </div>
+                <div class="w-acc-toolbar-end">
+                  <input id="acc-inv-search" class="w-input" type="search" placeholder="Search invoice or customer…" aria-label="Search invoices">
+                  <button type="button" class="w-btn w-btn-primary w-btn-sm" data-dialog-open="dialog-invoice">+ New Invoice</button>
+                </div>
+              </section>
+              <div class="w-table-wrapper">
+                <table class="w-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Invoice</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Due Date</th>
+                      <th scope="col" class="w-col-num">Total</th>
+                      <th scope="col" class="w-col-num">Balance Due</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="acc-sales-body">
+                    <tr data-inv-status="open" data-inv-no="INV-2026-412" data-inv-cust="PT Sinar Digital" data-inv-due="2026-12-28" data-inv-amt="33000" data-inv-bal="33000">
+                      <td class="w-tabular">INV-2026-412</td>
+                      <th scope="row">PT Sinar Digital</th>
+                      <td class="w-tabular">2026-12-28</td>
+                      <td class="w-col-num w-tabular" data-usd="33000">$33,000.00</td>
+                      <td class="w-col-num w-tabular" data-inv-bal-cell data-usd="33000">$33,000.00</td>
+                      <td><span class="w-status-pill" data-tint="blue"><span class="w-status-dot" aria-hidden="true"></span><span>Sent</span></span></td>
+                      <td><div class="w-inline-row"><button type="button" class="w-row-action" data-acc-inspect-inv>Inspect</button><button type="button" class="w-row-action" data-acc-inv-pay>Pay</button></div></td>
+                    </tr>
+                    <tr data-inv-status="open" data-inv-no="INV-2026-410" data-inv-cust="PT Natverk Teknologi" data-inv-due="2026-12-20" data-inv-amt="18000" data-inv-bal="18000">
+                      <td class="w-tabular">INV-2026-410</td>
+                      <th scope="row">PT Natverk Teknologi</th>
+                      <td class="w-tabular">2026-12-20</td>
+                      <td class="w-col-num w-tabular" data-usd="18000">$18,000.00</td>
+                      <td class="w-col-num w-tabular" data-inv-bal-cell data-usd="18000">$18,000.00</td>
+                      <td><span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Open</span></span></td>
+                      <td><div class="w-inline-row"><button type="button" class="w-row-action" data-acc-inspect-inv>Inspect</button><button type="button" class="w-row-action" data-acc-inv-pay>Pay</button></div></td>
+                    </tr>
+                    <tr data-inv-status="overdue" data-inv-no="INV-2026-406" data-inv-cust="Ginko Commerce" data-inv-due="2026-11-28" data-inv-amt="16400" data-inv-bal="16400">
+                      <td class="w-tabular">INV-2026-406</td>
+                      <th scope="row">Ginko Commerce</th>
+                      <td class="w-tabular">2026-11-28</td>
+                      <td class="w-col-num w-tabular" data-usd="16400">$16,400.00</td>
+                      <td class="w-col-num w-tabular" data-inv-bal-cell data-usd="16400">$16,400.00</td>
+                      <td><span class="w-status-pill" data-tint="rose"><span class="w-status-dot" aria-hidden="true"></span><span>Overdue</span></span></td>
+                      <td><div class="w-inline-row"><button type="button" class="w-row-action" data-acc-inspect-inv>Inspect</button><button type="button" class="w-row-action" data-acc-inv-pay>Pay</button></div></td>
+                    </tr>
+                    <tr data-inv-status="partial" data-inv-no="INV-2026-404" data-inv-cust="Affitto Hospitality" data-inv-due="2026-11-22" data-inv-amt="15000" data-inv-bal="10000">
+                      <td class="w-tabular">INV-2026-404</td>
+                      <th scope="row">Affitto Hospitality</th>
+                      <td class="w-tabular">2026-11-22</td>
+                      <td class="w-col-num w-tabular" data-usd="15000">$15,000.00</td>
+                      <td class="w-col-num w-tabular" data-inv-bal-cell data-usd="10000">$10,000.00</td>
+                      <td><span class="w-status-pill" data-tint="lilac"><span class="w-status-dot" aria-hidden="true"></span><span>Partial</span></span></td>
+                      <td><div class="w-inline-row"><button type="button" class="w-row-action" data-acc-inspect-inv>Inspect</button><button type="button" class="w-row-action" data-acc-inv-pay>Pay</button></div></td>
+                    </tr>
+                    <tr data-inv-status="overdue" data-inv-no="INV-2026-399" data-inv-cust="Moli Retail Group" data-inv-due="2026-11-02" data-inv-amt="16800" data-inv-bal="16800">
+                      <td class="w-tabular">INV-2026-399</td>
+                      <th scope="row">Moli Retail Group</th>
+                      <td class="w-tabular">2026-11-02</td>
+                      <td class="w-col-num w-tabular" data-usd="16800">$16,800.00</td>
+                      <td class="w-col-num w-tabular" data-inv-bal-cell data-usd="16800">$16,800.00</td>
+                      <td><span class="w-status-pill" data-tint="rose"><span class="w-status-dot" aria-hidden="true"></span><span>Overdue</span></span></td>
+                      <td><div class="w-inline-row"><button type="button" class="w-row-action" data-acc-inspect-inv>Inspect</button><button type="button" class="w-row-action" data-acc-inv-pay>Pay</button></div></td>
+                    </tr>
+                    <tr data-inv-status="paid" data-inv-no="INV-2026-408" data-inv-cust="Grab Studio" data-inv-due="2026-12-05" data-inv-amt="24000" data-inv-bal="0">
+                      <td class="w-tabular">INV-2026-408</td>
+                      <th scope="row">Grab Studio</th>
+                      <td class="w-tabular">2026-12-05</td>
+                      <td class="w-col-num w-tabular" data-usd="24000">$24,000.00</td>
+                      <td class="w-col-num w-tabular" data-inv-bal-cell data-usd="0">$0.00</td>
+                      <td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Paid</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-inv>Inspect</button></td>
+                    </tr>
+                    <tr data-inv-status="draft" data-inv-no="INV-2026-413" data-inv-cust="Nusantara Cloud" data-inv-due="2027-01-05" data-inv-amt="14800" data-inv-bal="14800">
+                      <td class="w-tabular">INV-2026-413</td>
+                      <th scope="row">Nusantara Cloud</th>
+                      <td class="w-tabular">2027-01-05</td>
+                      <td class="w-col-num w-tabular" data-usd="14800">$14,800.00</td>
+                      <td class="w-col-num w-tabular" data-inv-bal-cell data-usd="14800">$14,800.00</td>
+                      <td><span class="w-status-pill" data-tint="sky"><span class="w-status-dot" aria-hidden="true"></span><span>Draft</span></span></td>
+                      <td><button type="button" class="w-row-action" data-acc-inspect-inv>Inspect</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 4: Purchases & Bills -->
+        <section id="acc-panel-purchases" class="w-mod-panel" data-mod-panel hidden>
+          <div class="w-mod-stack">
+            <div class="w-kpi-grid-3">
+              <article class="w-acc-aging-card">
+                <span class="w-label">Total Accounts Payable</span>
+                <strong data-usd="38750">$38,750.00</strong>
+                <span class="w-card-sub">4 unpaid vendor bills</span>
+              </article>
+              <article class="w-acc-aging-card">
+                <span class="w-label">Overdue Bills</span>
+                <strong data-usd="11500">$11,500.00</strong>
+                <span class="w-card-sub">1 bill past due</span>
+              </article>
+              <article class="w-acc-aging-card">
+                <span class="w-label">Open Purchase Orders</span>
+                <strong data-usd="12000">$12,000.00</strong>
+                <span class="w-card-sub">2 POs in pipeline</span>
+              </article>
+            </div>
+
+            <div class="w-table-card">
+              <section class="w-table-card-head w-acc-toolbar" aria-label="Purchases and bills filters">
+                <div class="w-table-tabs" role="group" aria-label="Filter purchases">
+                  <button type="button" class="w-table-tab" data-acc-po-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="w-table-tab" data-acc-po-filter="po" aria-pressed="false">Purchase Orders</button>
+                  <button type="button" class="w-table-tab" data-acc-po-filter="unpaid" aria-pressed="false">Unpaid Bills</button>
+                  <button type="button" class="w-table-tab" data-acc-po-filter="overdue" aria-pressed="false">Overdue</button>
+                  <button type="button" class="w-table-tab" data-acc-po-filter="paid" aria-pressed="false">Paid</button>
+                </div>
+                <div class="w-acc-toolbar-end">
+                  <button type="button" class="w-btn w-btn-primary w-btn-sm" data-dialog-open="dialog-bill">+ New Bill</button>
+                </div>
+              </section>
+              <div class="w-table-wrapper">
+                <table class="w-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Doc #</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Vendor</th>
+                      <th scope="col">Due Date</th>
+                      <th scope="col" class="w-col-num">Amount</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="acc-purchases-body">
+                    <tr data-po-cat="po">
+                      <td class="w-tabular">PO-2026-112</td>
+                      <td><span class="w-tag">PO</span></td>
+                      <th scope="row">AWS Indonesia</th>
+                      <td class="w-tabular">2026-12-18</td>
+                      <td class="w-col-num w-tabular" data-usd="4200">$4,200.00</td>
+                      <td><span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Pending</span></span></td>
+                      <td><button type="button" class="w-btn w-btn-primary w-btn-sm" data-po-approve>Approve PO</button></td>
+                    </tr>
+                    <tr data-po-cat="po">
+                      <td class="w-tabular">PO-2026-111</td>
+                      <td><span class="w-tag">PO</span></td>
+                      <th scope="row">Apple Authorized Reseller</th>
+                      <td class="w-tabular">2026-12-22</td>
+                      <td class="w-col-num w-tabular" data-usd="7800">$7,800.00</td>
+                      <td><span class="w-status-pill" data-tint="blue"><span class="w-status-dot" aria-hidden="true"></span><span>Approved</span></span></td>
+                      <td><button type="button" class="w-btn w-btn-secondary w-btn-sm" data-acc-po-bill>Convert to Bill</button></td>
+                    </tr>
+                    <tr data-po-cat="unpaid">
+                      <td class="w-tabular">BILL-2026-209</td>
+                      <td><span class="w-tag">Bill</span></td>
+                      <th scope="row">AWS Indonesia</th>
+                      <td class="w-tabular">2026-12-13</td>
+                      <td class="w-col-num w-tabular" data-usd="12400">$12,400.00</td>
+                      <td><span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Unpaid</span></span></td>
+                      <td><button type="button" class="w-btn w-btn-secondary w-btn-sm" data-acc-bill-pay>Pay Bill</button></td>
+                    </tr>
+                    <tr data-po-cat="unpaid">
+                      <td class="w-tabular">BILL-2026-207</td>
+                      <td><span class="w-tag">Bill</span></td>
+                      <th scope="row">Telkom Enterprise Fiber</th>
+                      <td class="w-tabular">2026-12-20</td>
+                      <td class="w-col-num w-tabular" data-usd="6350">$6,350.00</td>
+                      <td><span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Unpaid</span></span></td>
+                      <td><button type="button" class="w-btn w-btn-secondary w-btn-sm" data-acc-bill-pay>Pay Bill</button></td>
+                    </tr>
+                    <tr data-po-cat="overdue">
+                      <td class="w-tabular">BILL-2026-204</td>
+                      <td><span class="w-tag">Bill</span></td>
+                      <th scope="row">Kantor Hukum Pratama</th>
+                      <td class="w-tabular">2026-12-03</td>
+                      <td class="w-col-num w-tabular" data-usd="11500">$11,500.00</td>
+                      <td><span class="w-status-pill" data-tint="rose"><span class="w-status-dot" aria-hidden="true"></span><span>Overdue</span></span></td>
+                      <td><button type="button" class="w-btn w-btn-primary w-btn-sm" data-acc-bill-pay>Pay Bill</button></td>
+                    </tr>
+                    <tr data-po-cat="unpaid">
+                      <td class="w-tabular">BILL-2026-201</td>
+                      <td><span class="w-tag">Bill</span></td>
+                      <th scope="row">Figma &amp; SaaS Annual</th>
+                      <td class="w-tabular">2026-12-24</td>
+                      <td class="w-col-num w-tabular" data-usd="8500">$8,500.00</td>
+                      <td><span class="w-status-pill" data-tint="blue"><span class="w-status-dot" aria-hidden="true"></span><span>Scheduled</span></span></td>
+                      <td><button type="button" class="w-btn w-btn-secondary w-btn-sm" data-acc-bill-pay>Pay Bill</button></td>
+                    </tr>
+                    <tr data-po-cat="paid">
+                      <td class="w-tabular">BILL-2026-198</td>
+                      <td><span class="w-tag">Bill</span></td>
+                      <th scope="row">WeWork Jakarta HQ</th>
+                      <td class="w-tabular">2026-12-01</td>
+                      <td class="w-col-num w-tabular" data-usd="9200">$9,200.00</td>
+                      <td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Paid</span></span></td>
+                      <td><span class="w-card-sub">Settled</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 5: Bank Reconciliation -->
+        <section id="acc-panel-bank" class="w-mod-panel" data-mod-panel hidden>
+          <div class="w-mod-stack">
+            <div class="w-acc-bank-grid" role="group" aria-label="Select bank account">
+              <button type="button" class="w-acc-bank-card" data-acc-bank-pick="bca" aria-pressed="true">
+                <div class="w-acc-bank-head">
+                  <strong>1101 BCA Operational</strong>
+                  <span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>3 unmatched</span></span>
+                </div>
+                <span class="w-card-sub">Acct ***4821 &middot; Book <span data-usd="294400">$294,400.00</span></span>
+              </button>
+              <button type="button" class="w-acc-bank-card" data-acc-bank-pick="mandiri" aria-pressed="false">
+                <div class="w-acc-bank-head">
+                  <strong>1102 Mandiri Treasury</strong>
+                  <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Reconciled</span></span>
+                </div>
+                <span class="w-card-sub">Acct ***9104 &middot; Book <span data-usd="146250">$146,250.00</span></span>
+              </button>
+              <button type="button" class="w-acc-bank-card" data-acc-bank-pick="stripe" aria-pressed="false">
+                <div class="w-acc-bank-head">
+                  <strong>1103 Stripe Clearing</strong>
+                  <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Reconciled</span></span>
+                </div>
+                <span class="w-card-sub">Merchant &middot; Book <span data-usd="42000">$42,000.00</span></span>
+              </button>
+            </div>
+
+            <div class="w-acc-recon-summary">
+              <div class="w-balance-metric">
+                <span class="w-label">Statement Balance</span>
+                <strong id="acc-recon-stmt" data-usd="301500">$301,500.00</strong>
+              </div>
+              <div class="w-balance-metric">
+                <span class="w-label">Reconciled Book Balance</span>
+                <strong id="acc-recon-book" data-usd="294400">$294,400.00</strong>
+              </div>
+              <div class="w-balance-metric">
+                <span class="w-label">Difference</span>
+                <strong id="acc-recon-diff" data-usd="7100">$7,100.00</strong>
+              </div>
+              <span class="w-status-pill" data-tint="blue"><span class="w-status-dot" aria-hidden="true"></span><span><strong id="acc-reconcile-count">1</strong> / 4 matched</span></span>
+            </div>
+
+            <article class="w-card">
+              <header class="w-card-header">
+                <div>
+                  <h2 class="w-card-title">Bank Feed Matching (BCA Operational)</h2>
+                  <p class="w-card-sub">Bank statement lines (left) matched against ledger entries (right)</p>
+                </div>
+              </header>
+              <div class="w-acc-recon-grid">
+                <div class="w-acc-recon-pair" data-matched="true" data-recon-amt="24000">
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>Stripe Payout #ST-9941</strong>
+                      <p class="w-card-sub">2026-12-08 &middot; <span data-usd="24000">+$24,000.00</span></p>
+                    </div>
+                    <span class="w-tag">Bank Feed</span>
+                  </div>
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>JNL-2026-084 &middot; Grab Studio</strong>
+                      <p class="w-card-sub">Exact Match (100%)</p>
+                    </div>
+                    <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-reconcile-match>Matched</button>
+                  </div>
+                </div>
+
+                <div class="w-acc-recon-pair" data-matched="false" data-recon-amt="-4250">
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>AWS Singapore Billing</strong>
+                      <p class="w-card-sub">2026-12-07 &middot; <span data-usd="-4250">-$4,250.00</span></p>
+                    </div>
+                    <span class="w-tag">Bank Feed</span>
+                  </div>
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>JNL-2026-083 &middot; Cloud Settlement</strong>
+                      <p class="w-card-sub">Suggested Match (98%)</p>
+                    </div>
+                    <button type="button" class="w-btn w-btn-primary w-btn-sm" data-reconcile-match>Match Entry</button>
+                  </div>
+                </div>
+
+                <div class="w-acc-recon-pair" data-matched="false" data-recon-amt="12800">
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>PT Natverk Teknologi Wire</strong>
+                      <p class="w-card-sub">2026-12-06 &middot; <span data-usd="12800">+$12,800.00</span></p>
+                    </div>
+                    <span class="w-tag">Bank Feed</span>
+                  </div>
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>INV-2026-410 &middot; Partial Receipt</strong>
+                      <p class="w-card-sub">Suggested Match (94%)</p>
+                    </div>
+                    <button type="button" class="w-btn w-btn-primary w-btn-sm" data-reconcile-match>Match Entry</button>
+                  </div>
+                </div>
+
+                <div class="w-acc-recon-pair" data-matched="false" data-recon-amt="-1450">
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>Bank Wire &amp; FX Fee</strong>
+                      <p class="w-card-sub">2026-12-05 &middot; <span data-usd="-1450">-$1,450.00</span></p>
+                    </div>
+                    <span class="w-tag">Bank Feed</span>
+                  </div>
+                  <div class="w-acc-recon-pane">
+                    <div>
+                      <strong>No Ledger Entry Found</strong>
+                      <p class="w-card-sub">Categorize to 5305 Bank Charges</p>
+                    </div>
+                    <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-acc-reconcile-create>Create &amp; Match</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Panel 6: Fixed Assets -->
+        <section id="acc-panel-assets" class="w-mod-panel" data-mod-panel hidden>
+          <div class="w-mod-stack">
+            <div class="w-kpi-grid-3">
+              <article class="w-acc-aging-card">
+                <span class="w-label">Gross Acquisition Cost</span>
+                <strong data-usd="96000">$96,000.00</strong>
+                <span class="w-card-sub">4 active fixed assets</span>
+              </article>
+              <article class="w-acc-aging-card">
+                <span class="w-label">Accumulated Depreciation</span>
+                <strong id="acc-asset-accum-total" data-usd="27600">$27,600.00</strong>
+                <span class="w-card-sub">Straight-line YTD</span>
+              </article>
+              <article class="w-acc-aging-card">
+                <span class="w-label">Net Book Value (NBV)</span>
+                <strong id="acc-asset-nbv-total" data-usd="68400">$68,400.00</strong>
+                <span class="w-card-sub">Monthly dep: <span data-usd="1783.34">$1,783.34</span></span>
+              </article>
+            </div>
+
+            <div class="w-table-card">
+              <section class="w-table-card-head w-acc-toolbar">
+                <div>
+                  <h2 class="w-card-title">Fixed Asset Register</h2>
+                  <p class="w-card-sub">Straight-line monthly schedule tied to CoA 1500 &amp; 1590</p>
+                </div>
+                <div class="w-acc-toolbar-end">
+                  <span id="acc-dep-status" class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Dec 2026 Pending</span></span>
+                  <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-dialog-open="dialog-asset">+ Register Asset</button>
+                  <button type="button" class="w-btn w-btn-primary w-btn-sm" data-run-depreciation>Run Depreciation</button>
+                </div>
+              </section>
+              <div class="w-table-wrapper">
+                <table class="w-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Asset ID</th>
+                      <th scope="col">Asset Name</th>
+                      <th scope="col">Acq. Date</th>
+                      <th scope="col">Method</th>
+                      <th scope="col" class="w-col-num">Cost</th>
+                      <th scope="col" class="w-col-num">Accum. Dep</th>
+                      <th scope="col" class="w-col-num">Book Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="acc-assets-body">
+                    <tr data-monthly-dep="750" data-accum="14400" data-nbv="21600">
+                      <td class="w-tabular">FA-001</td>
+                      <th scope="row">MacBook Pro Fleet (12x)</th>
+                      <td class="w-tabular">2024-06-01</td>
+                      <td>SL 4yr</td>
+                      <td class="w-col-num w-tabular" data-usd="36000">$36,000.00</td>
+                      <td class="w-col-num w-tabular" data-asset-accum data-usd="14400">$14,400.00</td>
+                      <td class="w-col-num w-tabular" data-asset-nbv data-usd="21600">$21,600.00</td>
+                    </tr>
+                    <tr data-monthly-dep="400" data-accum="9800" data-nbv="14200">
+                      <td class="w-tabular">FA-002</td>
+                      <th scope="row">Jakarta HQ Server Rack</th>
+                      <td class="w-tabular">2024-01-15</td>
+                      <td>SL 5yr</td>
+                      <td class="w-col-num w-tabular" data-usd="24000">$24,000.00</td>
+                      <td class="w-col-num w-tabular" data-asset-accum data-usd="9800">$9,800.00</td>
+                      <td class="w-col-num w-tabular" data-asset-nbv data-usd="14200">$14,200.00</td>
+                    </tr>
+                    <tr data-monthly-dep="466.67" data-accum="2600" data-nbv="25400">
+                      <td class="w-tabular">FA-003</td>
+                      <th scope="row">Studio Office Fit-out &amp; Desks</th>
+                      <td class="w-tabular">2025-03-01</td>
+                      <td>SL 5yr</td>
+                      <td class="w-col-num w-tabular" data-usd="28000">$28,000.00</td>
+                      <td class="w-col-num w-tabular" data-asset-accum data-usd="2600">$2,600.00</td>
+                      <td class="w-col-num w-tabular" data-asset-nbv data-usd="25400">$25,400.00</td>
+                    </tr>
+                    <tr data-monthly-dep="166.67" data-accum="800" data-nbv="7200">
+                      <td class="w-tabular">FA-004</td>
+                      <th scope="row">Conference AV &amp; Studio Display</th>
+                      <td class="w-tabular">2025-07-01</td>
+                      <td>SL 4yr</td>
+                      <td class="w-col-num w-tabular" data-usd="8000">$8,000.00</td>
+                      <td class="w-col-num w-tabular" data-asset-accum data-usd="800">$800.00</td>
+                      <td class="w-col-num w-tabular" data-asset-nbv data-usd="7200">$7,200.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 7: Chart of Accounts -->
+        <section id="acc-panel-coa" class="w-mod-panel" data-mod-panel hidden>
+          <div class="w-table-card">
+            <section class="w-table-card-head w-acc-toolbar" aria-label="Chart of Accounts filters">
+              <div class="w-table-tabs" role="group" aria-label="Filter accounts by category">
+                <button type="button" class="w-table-tab" data-acc-coa-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="w-table-tab" data-acc-coa-filter="asset" aria-pressed="false">Asset</button>
+                <button type="button" class="w-table-tab" data-acc-coa-filter="liability" aria-pressed="false">Liability</button>
+                <button type="button" class="w-table-tab" data-acc-coa-filter="equity" aria-pressed="false">Equity</button>
+                <button type="button" class="w-table-tab" data-acc-coa-filter="revenue" aria-pressed="false">Revenue</button>
+                <button type="button" class="w-table-tab" data-acc-coa-filter="expense" aria-pressed="false">Expense</button>
+              </div>
+              <div class="w-acc-toolbar-end">
+                <input id="acc-coa-search" class="w-input" type="search" placeholder="Search code or account…" aria-label="Search chart of accounts">
+                <button type="button" class="w-btn w-btn-primary w-btn-sm" data-dialog-open="dialog-coa">+ Add Account</button>
+              </div>
+            </section>
+            <div class="w-table-wrapper">
+              <table class="w-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Account Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Normal</th>
+                    <th scope="col" class="w-col-num">YTD Balance</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="acc-coa-body">
+                  <tr data-coa-type="asset"><td class="w-tabular">1101</td><th scope="row">BCA Operational</th><td>Asset</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="294400">$294,400.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="asset"><td class="w-tabular">1102</td><th scope="row">Mandiri Treasury</th><td>Asset</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="146250">$146,250.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="asset"><td class="w-tabular">1103</td><th scope="row">Stripe Clearing</th><td>Asset</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="42000">$42,000.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="asset"><td class="w-tabular">1200</td><th scope="row">Accounts Receivable</th><td>Asset</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="94200">$94,200.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="asset"><td class="w-tabular">1500</td><th scope="row">Fixed Assets (Gross)</th><td>Asset</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="96000">$96,000.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="liability"><td class="w-tabular">2100</td><th scope="row">Accounts Payable</th><td>Liability</td><td>Credit</td><td class="w-col-num w-tabular" data-usd="38750">$38,750.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="liability"><td class="w-tabular">2200</td><th scope="row">VAT / PPN Payable</th><td>Liability</td><td>Credit</td><td class="w-col-num w-tabular" data-usd="18950">$18,950.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="equity"><td class="w-tabular">3100</td><th scope="row">Paid-in Capital</th><td>Equity</td><td>Credit</td><td class="w-col-num w-tabular" data-usd="250000">$250,000.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="revenue"><td class="w-tabular">4100</td><th scope="row">SaaS Subscriptions</th><td>Revenue</td><td>Credit</td><td class="w-col-num w-tabular" data-usd="436000">$436,000.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="expense"><td class="w-tabular">5010</td><th scope="row">Cloud Hosting COGS</th><td>Expense</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="74200">$74,200.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="expense"><td class="w-tabular">6100</td><th scope="row">Payroll &amp; Benefits</th><td>Expense</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="210000">$210,000.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                  <tr data-coa-type="expense"><td class="w-tabular">6400</td><th scope="row">Depreciation Expense</th><td>Expense</td><td>Debit</td><td class="w-col-num w-tabular" data-usd="16400">$16,400.00</td><td><span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Active</span></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="w-app-footer" aria-label="Workspace footer">
+        <span class="w-footer-copy">velo Admin UI Kit &middot; Zero-Build HTML5 + CSS3</span>
+        <nav class="w-footer-links" aria-label="Footer links">
+          <a href="components.html">UI Kit</a>
+          <a href="settings.html">Settings</a>
+          <a href="errors.html">System Status</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+    <!-- Multi-Line Double-Entry Journal Modal -->
+  <dialog id="dialog-journal" class="w-dialog" closedby="any" aria-labelledby="dialog-journal-title">
+    <header class="w-dialog-head">
+      <h2 id="dialog-journal-title" class="w-dialog-title">New Journal Entry</h2>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <form id="form-journal">
+      <div class="w-dialog-body">
+        <div class="w-split-2">
+          <div class="w-field">
+            <label for="jnl-date" class="w-label">Entry Date</label>
+            <input id="jnl-date" class="w-input w-tabular" type="date" value="2026-12-09" required>
+          </div>
+          <div class="w-field">
+            <label for="jnl-ref" class="w-label">Reference</label>
+            <input id="jnl-ref" class="w-input w-tabular" type="text" value="JNL-2026-085" required>
+          </div>
+        </div>
+        <div class="w-field">
+          <label for="jnl-desc" class="w-label">Description / Memo</label>
+          <input id="jnl-desc" class="w-input" type="text" placeholder="e.g. Cloud Backup" required>
+        </div>
+        <div class="w-acc-line-grid">
+          <table class="w-table">
+            <thead>
+              <tr>
+                <th scope="col">Account</th>
+                <th scope="col">Debit ($)</th>
+                <th scope="col">Credit ($)</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="jnl-lines-body">
+              <tr>
+                <td>
+                  <select class="w-select" data-jnl-acct aria-label="Debit account">
+                    <option value="5010 Cloud Hosting COGS" selected>5010 Cloud Hosting COGS</option>
+                    <option value="6200 Office &amp; Software">6200 Office &amp; Software</option>
+                    <option value="1101 BCA Operational">1101 BCA Operational</option>
+                    <option value="1200 Accounts Receivable">1200 Accounts Receivable</option>
+                  </select>
+                </td>
+                <td><input id="jnl-debit" class="w-input w-tabular" type="number" min="0" step="0.01" value="1250.00" data-jnl-debit aria-label="Debit amount"></td>
+                <td><input class="w-input w-tabular" type="number" min="0" step="0.01" value="0.00" data-jnl-credit aria-label="Credit amount"></td>
+                <td><button type="button" class="w-row-action" data-acc-jnl-remove-line>Remove</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <select class="w-select" data-jnl-acct aria-label="Credit account">
+                    <option value="1101 BCA Operational" selected>1101 BCA Operational</option>
+                    <option value="1102 Mandiri Treasury">1102 Mandiri Treasury</option>
+                    <option value="2100 Accounts Payable">2100 Accounts Payable</option>
+                    <option value="4100 SaaS Subscriptions">4100 SaaS Subscriptions</option>
+                  </select>
+                </td>
+                <td><input class="w-input w-tabular" type="number" min="0" step="0.01" value="0.00" data-jnl-debit aria-label="Debit amount"></td>
+                <td><input id="jnl-credit" class="w-input w-tabular" type="number" min="0" step="0.01" value="1250.00" data-jnl-credit aria-label="Credit amount"></td>
+                <td><button type="button" class="w-row-action" data-acc-jnl-remove-line>Remove</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="w-inline-row" style="justify-content: space-between;">
+          <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-acc-jnl-add-line>+ Add Line</button>
+          <span id="jnl-balance-status" class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Balanced</span></span>
+        </div>
+      </div>
+      <footer class="w-dialog-foot">
+        <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+        <button type="submit" class="w-btn w-btn-primary">Post Journal</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Line-Item Invoice Composer Drawer -->
+  <dialog id="dialog-invoice" class="w-drawer" closedby="any" aria-labelledby="dialog-invoice-title">
+    <header class="w-dialog-head">
+      <div>
+        <span class="w-card-sub">Sales &amp; AR</span>
+        <h2 id="dialog-invoice-title" class="w-dialog-title">New Sales Invoice</h2>
+      </div>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close invoice composer">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <form id="form-acc-invoice" class="w-line-editor">
+      <div class="w-dialog-body">
+        <div class="w-field">
+          <label for="inv-customer" class="w-label">Customer</label>
+          <input id="inv-customer" class="w-input" type="text" placeholder="e.g. PT Natverk Teknologi" required>
+        </div>
+        <div class="w-split-2">
+          <div class="w-field">
+            <label for="inv-due" class="w-label">Due Date</label>
+            <input id="inv-due" class="w-input w-tabular" type="date" value="2026-12-23" required>
+          </div>
+          <div class="w-field">
+            <label for="inv-terms" class="w-label">Terms</label>
+            <select id="inv-terms" class="w-select">
+              <option value="Net 14" selected>Net 14</option>
+              <option value="Net 30">Net 30</option>
+              <option value="Due on Receipt">Due on Receipt</option>
+            </select>
+          </div>
+        </div>
+        <div class="w-inline-row" style="justify-content: space-between;">
+          <span class="w-label">Line Items</span>
+          <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-line-add>+ Add Line</button>
+        </div>
+        <div class="w-acc-line-grid">
+          <table class="w-table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price ($)</th><th scope="col">Disc %</th><th scope="col" class="w-col-num">Total</th><th scope="col">Action</th></tr></thead>
+            <tbody id="acc-invoice-lines">
+              <tr>
+                <td><input class="w-input" type="text" value="Enterprise SaaS License" aria-label="Item description"></td>
+                <td><input class="w-input w-tabular" type="number" min="1" value="2" data-line-qty aria-label="Quantity"></td>
+                <td><input class="w-input w-tabular" type="number" min="0" value="500" data-line-price aria-label="Unit price"></td>
+                <td><input class="w-input w-tabular" type="number" min="0" max="100" value="10" data-line-disc aria-label="Discount percent"></td>
+                <td class="w-col-num w-tabular" data-line-total>$900.00</td>
+                <td><button type="button" class="w-row-action" data-line-remove>Remove</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="w-totals-box">
+          <div class="w-totals-row"><span>Subtotal</span><strong id="inv-sub">$1,000.00</strong></div>
+          <div class="w-totals-row"><span>Discount</span><strong id="inv-disc">-$100.00</strong></div>
+          <div class="w-totals-row"><span>VAT (11%)</span><strong id="inv-vat">$99.00</strong></div>
+          <div class="w-totals-row w-totals-grand"><span>Grand Total</span><strong id="inv-grand">$999.00</strong></div>
+        </div>
+      </div>
+      <footer class="w-dialog-foot">
+        <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+        <button type="submit" class="w-btn w-btn-primary">Create Sales Invoice</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Journal Detail Drawer -->
+  <dialog id="drawer-journal-detail" class="w-drawer" closedby="any" aria-labelledby="drawer-jnl-title">
+    <header class="w-dialog-head">
+      <div>
+        <span class="w-card-sub" id="drawer-jnl-ref">JNL-2026-084</span>
+        <h2 id="drawer-jnl-title" class="w-dialog-title">Journal Entry Detail</h2>
+      </div>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close journal detail">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body w-acc-drawer-legs">
+      <div class="w-soft-panel">
+        <p class="w-card-title" id="drawer-jnl-desc">Enterprise SaaS Subscription</p>
+        <p class="w-card-sub" id="drawer-jnl-meta">2026-12-08 &middot; Posted</p>
+      </div>
+      <div class="w-table-wrapper">
+        <table class="w-table">
+          <thead><tr><th scope="col">Account</th><th scope="col" class="w-col-num">Debit</th><th scope="col" class="w-col-num">Credit</th></tr></thead>
+          <tbody id="drawer-jnl-legs"></tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-acc-jnl-reverse>Reverse Entry</button>
+      <button type="button" class="w-btn w-btn-primary" data-acc-jnl-post>Post Draft</button>
+    </footer>
+  </dialog>
+
+  <!-- Invoice Detail Drawer -->
+  <dialog id="drawer-invoice-detail" class="w-drawer" closedby="any" aria-labelledby="drawer-inv-title">
+    <header class="w-dialog-head">
+      <div>
+        <span class="w-card-sub" id="drawer-inv-no">INV-2026-412</span>
+        <h2 id="drawer-inv-title" class="w-dialog-title">Invoice Detail</h2>
+      </div>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close invoice detail">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body w-acc-drawer-legs">
+      <div class="w-soft-panel">
+        <p class="w-card-title" id="drawer-inv-cust">PT Sinar Digital</p>
+        <p class="w-card-sub" id="drawer-inv-due">Due 2026-12-28</p>
+      </div>
+      <dl class="w-dl">
+        <div class="w-dl-row"><dt class="w-dl-term">Invoice Total</dt><dd class="w-dl-val w-tabular" id="drawer-inv-amt">$33,000.00</dd></div>
+        <div class="w-dl-row"><dt class="w-dl-term">Balance Due</dt><dd class="w-dl-val w-tabular" id="drawer-inv-bal">$33,000.00</dd></div>
+      </dl>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-demo-toast="Payment reminder sent to customer">Send Reminder</button>
+      <button type="button" class="w-btn w-btn-primary" data-acc-inv-pay>Record Full Payment</button>
+    </footer>
+  </dialog>
+
+  <!-- New Vendor Bill Modal -->
+  <dialog id="dialog-bill" class="w-dialog" closedby="any" aria-labelledby="dialog-bill-title">
+    <header class="w-dialog-head">
+      <h2 id="dialog-bill-title" class="w-dialog-title">New Vendor Bill</h2>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close bill modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <form id="form-acc-bill">
+      <div class="w-dialog-body">
+        <div class="w-field">
+          <label for="bill-vendor" class="w-label">Vendor</label>
+          <input id="bill-vendor" class="w-input" type="text" placeholder="e.g. Google Cloud APAC" required>
+        </div>
+        <div class="w-split-2">
+          <div class="w-field">
+            <label for="bill-due" class="w-label">Due Date</label>
+            <input id="bill-due" class="w-input w-tabular" type="date" value="2026-12-25" required>
+          </div>
+          <div class="w-field">
+            <label for="bill-amt" class="w-label">Amount ($)</label>
+            <input id="bill-amt" class="w-input w-tabular" type="number" min="1" step="0.01" value="3200.00" required>
+          </div>
+        </div>
+      </div>
+      <footer class="w-dialog-foot">
+        <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+        <button type="submit" class="w-btn w-btn-primary">Save Vendor Bill</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Register Fixed Asset Modal -->
+  <dialog id="dialog-asset" class="w-dialog" closedby="any" aria-labelledby="dialog-asset-title">
+    <header class="w-dialog-head">
+      <h2 id="dialog-asset-title" class="w-dialog-title">Register Fixed Asset</h2>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close asset modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <form id="form-acc-asset">
+      <div class="w-dialog-body">
+        <div class="w-field">
+          <label for="asset-name" class="w-label">Asset Name</label>
+          <input id="asset-name" class="w-input" type="text" placeholder="e.g. Studio Camera Rig" required>
+        </div>
+        <div class="w-split-2">
+          <div class="w-field">
+            <label for="asset-cost" class="w-label">Acquisition Cost ($)</label>
+            <input id="asset-cost" class="w-input w-tabular" type="number" min="1" step="0.01" value="4800.00" required>
+          </div>
+          <div class="w-field">
+            <label for="asset-years" class="w-label">Useful Life (Years)</label>
+            <input id="asset-years" class="w-input w-tabular" type="number" min="1" max="20" value="4" required>
+          </div>
+        </div>
+      </div>
+      <footer class="w-dialog-foot">
+        <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+        <button type="submit" class="w-btn w-btn-primary">Register Asset</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Add Chart of Accounts Modal -->
+  <dialog id="dialog-coa" class="w-dialog" closedby="any" aria-labelledby="dialog-coa-title">
+    <header class="w-dialog-head">
+      <h2 id="dialog-coa-title" class="w-dialog-title">Add Ledger Account</h2>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close account modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <form id="form-acc-coa">
+      <div class="w-dialog-body">
+        <div class="w-split-2">
+          <div class="w-field">
+            <label for="coa-code" class="w-label">Account Code</label>
+            <input id="coa-code" class="w-input w-tabular" type="text" placeholder="5305" required>
+          </div>
+          <div class="w-field">
+            <label for="coa-type" class="w-label">Category</label>
+            <select id="coa-type" class="w-select">
+              <option value="asset">Asset</option>
+              <option value="liability">Liability</option>
+              <option value="equity">Equity</option>
+              <option value="revenue">Revenue</option>
+              <option value="expense" selected>Expense</option>
+            </select>
+          </div>
+        </div>
+        <div class="w-field">
+          <label for="coa-name" class="w-label">Account Name</label>
+          <input id="coa-name" class="w-input" type="text" placeholder="e.g. Bank Wire &amp; FX Charges" required>
+        </div>
+      </div>
+      <footer class="w-dialog-foot">
+        <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+        <button type="submit" class="w-btn w-btn-primary">Add Account</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="notif-popover" popover="auto" class="w-popover w-popover-anchored">
+    <div class="w-notif-head">
+      <p class="w-label" data-notif-title>Notifications (2)</p>
+      <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-notif-clear>Mark All Read</button>
+    </div>
+    <p class="w-card-sub" data-notif-empty hidden>All caught up.</p>
+    <div class="w-activity-list">
+      <div class="w-activity-row"><img class="w-avatar w-avatar-sm" src="assets/img/avatar-2.svg" alt="Arjun" width="24" height="24"><div><p class="w-card-title w-text-xs">Journal JNL-2026-084 posted</p><p class="w-card-sub">2m ago</p></div></div>
+    </div>
+  </div>
+
+  <div id="ws-switcher-popover" popover="auto" class="w-popover w-popover-anchored">
+    <p class="w-label">Switch workspace</p>
+    <div class="w-ws-list">
+      <button type="button" class="w-ws-item" data-ws-select="velo Studio" data-ws-code="VS" data-ws-plan="Pro · 11 seats" aria-current="true"><span class="w-ws-badge" aria-hidden="true">VS</span><span class="w-ws-item-meta"><span class="w-ws-item-name">velo Studio</span><span class="w-ws-item-sub">Pro &middot; 11 seats</span></span><svg class="w-icon w-icon-xs w-ws-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="w-ws-item" data-ws-select="Natverk Ops" data-ws-code="NO" data-ws-plan="Team · 6 seats"><span class="w-ws-badge" aria-hidden="true">NO</span><span class="w-ws-item-meta"><span class="w-ws-item-name">Natverk Ops</span><span class="w-ws-item-sub">Team &middot; 6 seats</span></span><svg class="w-icon w-icon-xs w-ws-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+
+  <div id="user-menu-popover" popover="auto" class="w-popover w-popover-anchored">
+    <div class="w-user-pop-head">
+      <span class="w-avatar-presence"><img class="w-avatar" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="32" height="32"><span class="w-presence-dot" aria-hidden="true"></span></span>
+      <span class="w-user-pop-meta"><span class="w-user-pop-name" data-profile-name>Brooklyn Simmons</span><span class="w-user-pop-email" data-profile-email>simmons@velo.dev</span></span>
+    </div>
+    <hr class="w-menu-sep">
+    <a href="settings.html" class="w-menu-item">Account Settings</a>
+    <a href="auth.html" class="w-menu-item">Sign out</a>
+  </div>
+
+  <dialog id="velo-cmdk" class="w-cmdk" closedby="any" aria-label="Command palette">
+    <div class="w-cmdk-search-row">
+      <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="velo-cmdk-input" class="w-cmdk-input" type="text" placeholder="Jump to page or run action…" autocomplete="off">
+      <kbd class="w-kbd">Esc</kbd>
+    </div>
+    <div class="w-cmdk-list">
+      <button type="button" class="w-cmdk-item" data-cmd-action="create-task"><span>+ Create new task on board</span><span class="w-kbd">Action</span></button>
+      <button type="button" class="w-cmdk-item" data-cmd-action="toggle-theme"><span>Switch Light / Dark theme</span><span class="w-kbd">Theme</span></button>
+      <button type="button" class="w-cmdk-item" data-cmd-action="toggle-density"><span>Toggle Comfortable / Compact density</span><span class="w-kbd">Density</span></button>
+      <button type="button" class="w-cmdk-item" data-href="index.html"><span>Go to Tasks Board</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="activities.html"><span>Go to Workspace Activities</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="overview.html"><span>Go to Dashboard Overview</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="accounting.html"><span>Go to Accounting &amp; Ledger</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="tax.html"><span>Go to Tax &amp; e-Faktur</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="expense.html"><span>Go to Expense &amp; Corporate Cards</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="pay.html"><span>Go to Payments &amp; Disbursement (Pay)</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="capital.html"><span>Go to Working Capital &amp; Financing</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="hr.html"><span>Go to HR &amp; Payroll</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="flex.html"><span>Go to Flex Benefits &amp; EWA</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="university.html"><span>Go to Academy &amp; LMS</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="crm.html"><span>Go to CRM &amp; Omnichannel</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="commerce.html"><span>Go to POS &amp; Commerce</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="omnichannel.html"><span>Go to Omnichannel Store &amp; OMS</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="sign.html"><span>Go to Digital Sign &amp; e-Meterai</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="workplace.html"><span>Go to Workplace &amp; Workflow Builder</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="erp.html"><span>Go to Enterprise ERP Control Tower</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="calendar.html"><span>Go to Calendar &amp; Schedule</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="records.html"><span>Go to Team &amp; Clients Table</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="settings.html"><span>Go to Settings &amp; States</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="components.html"><span>Go to UI Kit &amp; Token Catalog</span><span class="w-kbd">Docs</span></button>
+      <button type="button" class="w-cmdk-item" data-href="auth.html"><span>Go to Auth Views</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="errors.html"><span>Go to System &amp; Error Pages</span><span class="w-kbd">Page</span></button>
+      <p id="velo-cmdk-empty" class="w-card-sub" style="padding: 1rem;" hidden>No matching pages or actions.</p>
+    </div>
+  </dialog>
+
+  <!-- ── Floating Theme Settings Trigger & Offcanvas Drawer ── -->
+  <dialog id="dialog-theme-customizer" class="w-drawer" closedby="any" aria-labelledby="theme-customizer-title">
+    <header class="w-dialog-head">
+      <div>
+        <span class="w-card-sub">Appearance</span>
+        <h2 id="theme-customizer-title" class="w-dialog-title">Theme Settings</h2>
+      </div>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close theme settings">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <section class="w-theme-section" aria-label="Surface style">
+        <span class="w-label">Surface Style</span>
+        <div class="w-theme-option-list">
+          <button type="button" class="w-theme-option" data-surface-pick="default" aria-pressed="true">
+            <span class="w-theme-thumb w-theme-thumb-default" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Default</span>
+              <span class="w-theme-option-sub">Clean solid neutral</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="w-theme-option" data-surface-pick="glass" aria-pressed="false">
+            <span class="w-theme-thumb w-theme-thumb-glass" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Aura Glass</span>
+              <span class="w-theme-option-sub">Seamless frosted pastel glow</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="w-theme-option" data-surface-pick="apple" aria-pressed="false">
+            <span class="w-theme-thumb w-theme-thumb-apple" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Apple HIG</span>
+              <span class="w-theme-option-sub">macOS vibrancy, SF type &amp; System Blue</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="w-theme-option" data-surface-pick="brutal" aria-pressed="false">
+            <span class="w-theme-thumb w-theme-thumb-brutal" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Neo-Brutalism</span>
+              <span class="w-theme-option-sub">Bold 2px ink, hard shadow &amp; pop yellow</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="w-theme-section" aria-label="Color mode">
+        <span class="w-label">Color Mode</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-theme-pick="system" aria-pressed="true">
+            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>Auto</span>
+          </button>
+          <button type="button" class="w-theme-choice" data-theme-pick="light" aria-pressed="false">
+            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="w-theme-choice" data-theme-pick="dark" aria-pressed="false">
+            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Dark</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="w-theme-section" aria-label="Layout density">
+        <span class="w-label">Layout Density</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-density-pick="comfortable" aria-pressed="true">Comfortable</button>
+          <button type="button" class="w-theme-choice" data-density-pick="compact" aria-pressed="false">Compact</button>
+        </div>
+      </section>
+      <section class="w-theme-section" aria-label="Language">
+        <span class="w-label" data-i18n="theme.language">Language / Bahasa</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-lang-pick="en" aria-pressed="true">English</button>
+          <button type="button" class="w-theme-choice" data-lang-pick="id" aria-pressed="false">Indonesia</button>
+        </div>
+      </section>
+
+      <section class="w-theme-section" aria-label="Layout settings">
+        <span class="w-label" data-i18n="theme.width">Content Width</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-layout-width-pick="fullwidth" aria-pressed="true" data-i18n="theme.width.full">Full</button>
+          <button type="button" class="w-theme-choice" data-layout-width-pick="container" aria-pressed="false" data-i18n="theme.width.container">Container</button>
+          <button type="button" class="w-theme-choice" data-layout-width-pick="boxed" aria-pressed="false" data-i18n="theme.width.boxed">Boxed</button>
+        </div>
+
+        <span class="w-label" data-i18n="theme.navPos">Sidebar Side</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-nav-pos-pick="left" aria-pressed="true" data-i18n="theme.navPos.left">Left</button>
+          <button type="button" class="w-theme-choice" data-nav-pos-pick="right" aria-pressed="false" data-i18n="theme.navPos.right">Right</button>
+        </div>
+
+        <span class="w-label" data-i18n="theme.footer">Footer Bar</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-footer-pick="visible" aria-pressed="true" data-i18n="theme.footer.show">Shown</button>
+          <button type="button" class="w-theme-choice" data-footer-pick="hidden" aria-pressed="false" data-i18n="theme.footer.hide">Hidden</button>
+        </div>
+      </section>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-theme-reset data-i18n="theme.reset">Reset to Default</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close>Done</button>
+    </footer>
+  </dialog>
+</body>
+</html>

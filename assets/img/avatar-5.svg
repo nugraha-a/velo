@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="av5-clip">
+      <circle cx="32" cy="32" r="32" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#av5-clip)">
+    <rect width="64" height="64" fill="#fbd8d8" />
+    <circle cx="48" cy="14" r="15" fill="#fef1f1" opacity="0.75" />
+    <!-- Jacket collar & shoulders -->
+    <path d="M10 64c2-11.5 10.5-18 22-18s20 6.5 22 18H10z" fill="#c93c4c" />
+    <path d="M24 46l4 7h8l4-7" fill="#fef1f1" />
+    <!-- Neck & Face -->
+    <rect x="28" y="37" width="8" height="10" rx="4" fill="#fef1f1" />
+    <circle cx="32" cy="29.5" r="10.5" fill="#fef1f1" />
+    <!-- Textured crop -->
+    <path d="M21 28.5c0-7.5 4.8-13 11-13s11 5.5 11 13c0 1-.2 2-.5 2.8-1.8-4.5-5.2-6.8-10.5-6.8s-8.7 2.3-10.5 6.8c-.3-.8-.5-1.8-.5-2.8z" fill="#881e2e" />
+  </g>
+</svg>

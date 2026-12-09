@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="av1-clip">
+      <circle cx="32" cy="32" r="32" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#av1-clip)">
+    <rect width="64" height="64" fill="#dcd7fc" />
+    <circle cx="48" cy="14" r="16" fill="#f3f1fe" opacity="0.7" />
+    <!-- Editorial bob hair back -->
+    <path d="M18 29c0-9.5 6.3-16 14-16s14 6.5 14 16v9c0 3-2 5-4 5H22c-2 0-4-2-4-5v-9z" fill="#423494" />
+    <!-- Shoulders & warm collar -->
+    <path d="M10 64c2-11.5 10.5-18 22-18s20 6.5 22 18H10z" fill="#6859de" />
+    <path d="M24 46l8 8 8-8" fill="#f3f1fe" />
+    <!-- Neck & Face -->
+    <rect x="28" y="37" width="8" height="10" rx="4" fill="#f3f1fe" />
+    <circle cx="32" cy="29" r="10.5" fill="#f3f1fe" />
+    <!-- Hair bangs -->
+    <path d="M21.5 27c2-6 7.5-9.5 13.5-8.5 4.2.7 7 3.5 7.5 7.5-3.2-2.2-6.8-3-10.5-2.6-3.8.4-7.2 1.8-10.5 3.6z" fill="#423494" />
+  </g>
+</svg>

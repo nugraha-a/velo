@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f9">
+  <meta name="color-scheme" content="light dark">
+  <title>UI Kit &amp; Token Catalog | velo Admin UI Kit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/modules.css">
+  <script defer src="assets/js/velo-i18n.js"></script>
+  <script defer src="assets/js/velo.js"></script>
+  <script defer src="assets/js/velo-enterprise.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="w-app" data-sidebar-collapsed="false">
+    <div class="w-sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+
+    <aside class="w-sidebar" aria-label="Workspace sidebar">
+      <div class="w-brand-row">
+        <a href="index.html" class="w-brand">
+          <span class="w-brand-mark" aria-hidden="true">
+            <svg class="w-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+              <rect x="14" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+              <rect x="4" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" opacity="0.72"/>
+              <rect x="14" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="w-brand-copy">
+            <span class="w-brand-name">velo</span>
+            <span class="w-brand-sub">Workspace UI Kit</span>
+          </span>
+        </a>
+      </div>
+
+      <button type="button" class="w-ws-btn" popovertarget="ws-switcher-popover" aria-label="Switch workspace">
+        <span class="w-ws-badge" data-ws-badge>VS</span>
+        <span class="w-ws-btn-meta">
+          <span class="w-ws-btn-name" data-ws-name>velo Studio</span>
+          <span class="w-ws-btn-plan" data-ws-plan>Pro &middot; 11 seats</span>
+        </span>
+        <svg class="w-icon w-icon-xs w-ws-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+      </button>
+
+      <nav class="w-nav-scroll" aria-label="Primary">
+        <div class="w-nav-group">
+          <ul class="w-nav-list">
+            <li>
+              <a href="index.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="w-nav-label" data-i18n="nav.tasks">Tasks</span>
+                <span class="w-nav-badge" data-tasks-count>11</span>
+              </a>
+            </li>
+            <li>
+              <a href="activities.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.activities">Activities</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.main">Main</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="overview.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.dashboard">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="calendar.html" class="w-nav-link" data-tooltip="Schedule">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                <span class="w-nav-label" data-i18n="nav.schedule">Schedule</span>
+              </a>
+            </li>
+            <li>
+              <a href="records.html#products" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                <span class="w-nav-label" data-i18n="nav.products">Products</span>
+              </a>
+            </li>
+            <li>
+              <a href="overview.html#velocity" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="w-nav-label" data-i18n="nav.reports">Report</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.finance">Finance &amp; Tax</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="accounting.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>
+                <span class="w-nav-label" data-i18n="nav.accounting">Accounting</span>
+              </a>
+            </li>
+            <li>
+              <a href="tax.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span class="w-nav-label" data-i18n="nav.tax">Tax &amp; e-Faktur</span>
+              </a>
+            </li>
+            <li>
+              <a href="expense.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                <span class="w-nav-label" data-i18n="nav.expense">Expense &amp; Cards</span>
+              </a>
+            </li>
+            <li>
+              <a href="pay.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M15 15h2M2 10h20"/></svg>
+                <span class="w-nav-label" data-i18n="nav.pay">Payments (Pay)</span>
+              </a>
+            </li>
+            <li>
+              <a href="capital.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M4 18h16M6 14v4M10 14v4M14 14v4M18 14v4M12 3l9 7H3l9-7z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.capital">Financing (Capital)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.people">People &amp; Sales</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="hr.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="w-nav-label" data-i18n="nav.hr">HR &amp; Payroll</span>
+              </a>
+            </li>
+            <li>
+              <a href="flex.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span class="w-nav-label" data-i18n="nav.flex">Flex Benefits</span>
+              </a>
+            </li>
+            <li>
+              <a href="university.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.university">University LMS</span>
+              </a>
+            </li>
+            <li>
+              <a href="crm.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.crm">CRM &amp; Chat</span>
+              </a>
+            </li>
+            <li>
+              <a href="commerce.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="w-nav-label" data-i18n="nav.commerce">POS Terminal</span>
+              </a>
+            </li>
+            <li>
+              <a href="omnichannel.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.omni">Omnichannel OMS</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.ops">Operations</p>
+          <ul class="w-nav-list">
+            <li>
+              <a href="sign.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="w-nav-label" data-i18n="nav.sign">Digital Sign</span>
+              </a>
+            </li>
+            <li>
+              <a href="workplace.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+                <span class="w-nav-label" data-i18n="nav.workplace">Workplace &amp; Forms</span>
+              </a>
+            </li>
+            <li>
+              <a href="erp.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.erp">ERP Control Tower</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.records">Records</p>
+          <ul class="w-nav-list">
+            <li>
+              <button type="button" class="w-nav-link w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-team-sub">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="w-nav-label" data-i18n="nav.team">Team</span>
+                <svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul id="nav-team-sub" class="w-nav-sublist" hidden>
+                <li><a href="records.html" class="w-nav-sublink" data-i18n="nav.directory">Directory</a></li>
+                <li>
+                  <button type="button" class="w-nav-sublink w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-roles-sub">
+                    <span data-i18n="nav.rolesAccess">Roles &amp; Access</span>
+                    <svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <ul id="nav-roles-sub" class="w-nav-sublist" hidden>
+                    <li><a href="records.html#roles" class="w-nav-sublink" data-i18n="nav.roleMatrix">Role Matrix</a></li>
+                    <li><a href="settings.html#panel-rbac" class="w-nav-sublink" data-i18n="nav.rbac">RBAC &amp; Permissions</a></li>
+                    <li><a href="settings.html#panel-audit" class="w-nav-sublink" data-i18n="nav.audit">Audit Trail</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="records.html#clients" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                <span class="w-nav-label" data-i18n="nav.clients">Clients</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <hr class="w-nav-divider" aria-hidden="true">
+
+        <div class="w-nav-group">
+          <p class="w-nav-heading" data-i18n="nav.group.kit">UI Kit</p>
+          <ul class="w-nav-list">
+            <li>
+              <button type="button" class="w-nav-link w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-kit-sub">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span class="w-nav-label" data-i18n="nav.uikit">UI Kit &amp; Elements</span>
+                <svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul id="nav-kit-sub" class="w-nav-sublist" hidden>
+                <li><a href="components.html" class="w-nav-sublink" aria-current="page" data-i18n="nav.uikit.foundations">Overview &amp; Tokens</a></li>
+                <li><a href="components.html#sec-forms" class="w-nav-sublink" data-i18n="nav.uikit.forms">Actions &amp; Forms</a></li>
+                <li><a href="components.html#sec-data" class="w-nav-sublink" data-i18n="nav.uikit.data">Data &amp; Charts</a></li>
+                <li><a href="components.html#sec-patterns" class="w-nav-sublink" data-i18n="nav.uikit.patterns">App Patterns</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="w-nav-footer">
+          <ul class="w-nav-list">
+            <li>
+              <a href="settings.html" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                <span class="w-nav-label">Settings</span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html#panel-states" class="w-nav-link">
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                <span class="w-nav-label">Support &amp; States</span>
+              </a>
+            </li>
+          </ul>
+
+          <hr class="w-nav-divider" aria-hidden="true">
+
+          <button type="button" class="w-profile-card" popovertarget="user-menu-popover" aria-label="Account menu">
+            <span class="w-avatar-presence">
+              <img class="w-avatar" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="32" height="32">
+              <span class="w-presence-dot" aria-hidden="true"></span>
+              <span class="w-sr-only">Online</span>
+            </span>
+            <span class="w-profile-meta">
+              <span class="w-profile-name">Brooklyn Simmons</span>
+              <span class="w-profile-email">simmons@velo.dev</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-profile-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="w-workspace">
+      <header class="w-topbar">
+        <div class="w-topbar-left">
+          <button type="button" class="w-mobile-menu-btn" data-mobile-menu aria-label="Open navigation menu" aria-expanded="false">
+            <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <button type="button" class="w-sidebar-toggle" data-sidebar-collapse aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M9 4v16"/>
+              <path d="m15 10-2 2 2 2"/>
+            </svg>
+          </button>
+          <span class="w-topbar-divider" aria-hidden="true"></span>
+          <div class="w-topbar-shortcuts" aria-label="Quick shortcuts">
+            <a href="index.html" class="w-topbar-shortcut" aria-label="Tasks Board" title="Tasks Board">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            </a>
+            <a href="calendar.html" class="w-topbar-shortcut" aria-label="Schedule" title="Schedule">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </a>
+            <a href="records.html" class="w-topbar-shortcut" aria-label="Directory" title="Directory">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </a>
+          </div>
+          <span class="w-topbar-divider" aria-hidden="true"></span>
+          <nav class="w-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" class="w-breadcrumb-root">Workspace</a>
+            <span class="w-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="w-breadcrumb-current" aria-current="location">UI Kit &amp; Elements</span>
+          </nav>
+        </div>
+
+        <div class="w-topbar-actions">
+          <button type="button" class="w-cmd-trigger" data-open-cmdk aria-label="Search or run command">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="w-cmd-trigger-text" data-i18n="topbar.search">Search&hellip;</span>
+            <kbd class="w-kbd">&#8984; K</kbd>
+          </button>
+          <button type="button" class="w-icon-btn w-lang-btn" data-lang-toggle aria-label="Language: English (click for Indonesia)" title="Switch Language (EN / ID)">
+            <span data-lang-code>EN</span>
+          </button>
+          <button type="button" class="w-icon-btn" data-density-toggle aria-label="Toggle compact density" aria-pressed="false" title="Toggle density">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <button type="button" class="w-icon-btn" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false" title="Toggle Light/Dark theme">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="w-icon-btn" data-dialog-open="dialog-theme-customizer" aria-label="Open theme settings" title="Theme settings">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button type="button" class="w-icon-btn" data-fullscreen-toggle aria-label="Toggle fullscreen" aria-pressed="false" title="Toggle fullscreen">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <a href="components.html" class="w-icon-btn" aria-label="Open UI Kit documentation" title="UI Kit documentation">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </a>
+          <button type="button" class="w-icon-btn" popovertarget="notif-popover" aria-label="Notifications (2 unread)" title="Notifications">
+            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="w-notif-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="w-main">
+        <header class="w-page-header">
+          <div>
+            <h1 class="w-page-title" id="main-content" tabindex="-1">Component &amp; Token Catalog</h1>
+            <p class="w-page-desc">Copy-paste HTML primitives and calibrated pastel tokens for any stack.</p>
+          </div>
+        </header>
+
+        <nav class="w-kit-nav" aria-label="Kit categories">
+          <button type="button" class="w-kit-nav-btn" data-kit-filter="all" aria-pressed="true" data-i18n="kit.tab.all">All Sections</button>
+          <button type="button" class="w-kit-nav-btn" data-kit-filter="forms" aria-pressed="false" data-i18n="kit.tab.forms">Actions &amp; Forms</button>
+          <button type="button" class="w-kit-nav-btn" data-kit-filter="data" aria-pressed="false" data-i18n="kit.tab.data">Data &amp; Charts</button>
+          <button type="button" class="w-kit-nav-btn" data-kit-filter="patterns" aria-pressed="false" data-i18n="kit.tab.patterns">App Patterns</button>
+        </nav>
+        <!-- 7 Calibrated Silk-Gradient Cards -->
+        <section class="w-card">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">1. Calibrated Silk-Gradient Cards (<code>data-tint</code>)</h2>
+              <p class="w-card-sub">Multi-stop silk pastel gradients (<code>--card-bg</code> &rarr; <code>--card-bg-soft</code>) solved for >= 7.0:1 primary ink and >= 5.0:1 muted ink across Light &amp; Dark themes.</p>
+            </div>
+          </header>
+          <div class="w-swatch-grid">
+            <div class="w-swatch" data-tint="blue"><span class="w-tag">#blue</span><strong>Periwinkle Blue</strong><span class="w-task-note">Heading &amp; muted ink verified</span><div class="w-progress-capsule" aria-hidden="true"><div class="w-progress-capsule-fill" style="inline-size: 65%;"></div></div></div>
+            <div class="w-swatch" data-tint="lilac"><span class="w-tag">#lilac</span><strong>Soft Lilac</strong><span class="w-task-note">Heading &amp; muted ink verified</span><div class="w-progress-capsule" aria-hidden="true"><div class="w-progress-capsule-fill" style="inline-size: 65%;"></div></div></div>
+            <div class="w-swatch" data-tint="rose"><span class="w-tag">#rose</span><strong>Blush Rose</strong><span class="w-task-note">Heading &amp; muted ink verified</span><div class="w-progress-capsule" aria-hidden="true"><div class="w-progress-capsule-fill" style="inline-size: 65%;"></div></div></div>
+            <div class="w-swatch" data-tint="amber"><span class="w-tag">#amber</span><strong>Warm Apricot</strong><span class="w-task-note">Heading &amp; muted ink verified</span><div class="w-progress-capsule" aria-hidden="true"><div class="w-progress-capsule-fill" style="inline-size: 65%;"></div></div></div>
+            <div class="w-swatch" data-tint="mint"><span class="w-tag">#mint</span><strong>Sage Mint</strong><span class="w-task-note">Heading &amp; muted ink verified</span><div class="w-progress-capsule" aria-hidden="true"><div class="w-progress-capsule-fill" style="inline-size: 65%;"></div></div></div>
+            <div class="w-swatch" data-tint="pink"><span class="w-tag">#pink</span><strong>Soft Pink</strong><span class="w-task-note">Heading &amp; muted ink verified</span><div class="w-progress-capsule" aria-hidden="true"><div class="w-progress-capsule-fill" style="inline-size: 65%;"></div></div></div>
+            <div class="w-swatch" data-tint="sky"><span class="w-tag">#sky</span><strong>Cyan Sky</strong><span class="w-task-note">Heading &amp; muted ink verified</span><div class="w-progress-capsule" aria-hidden="true"><div class="w-progress-capsule-fill" style="inline-size: 65%;"></div></div></div>
+          </div>
+        </section>
+
+        <!-- Buttons & Pills -->
+        <section class="w-card">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">2. Buttons, Status Pills &amp; Copy-Ready Card Snippet</h2>
+              <p class="w-card-sub">Drop-in markup compatible with HTML, Laravel Blade, Next.js, Vue, or HTMX.</p>
+            </div>
+            <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snippet-card">Copy Card HTML</button>
+          </header>
+<div class="w-inline-row">
+            <button type="button" class="w-btn w-btn-primary" data-demo-toast="Primary CTA triggered">Primary CTA</button>
+            <button type="button" class="w-btn w-btn-brand" data-demo-toast="Brand Accent triggered">Brand Accent</button>
+            <button type="button" class="w-btn w-btn-secondary" data-demo-toast="Secondary action triggered">Secondary</button>
+            <button type="button" class="w-btn w-btn-ghost" data-demo-toast="Ghost action triggered">Ghost</button>
+            <button type="button" class="w-btn w-btn-danger" data-demo-toast="Danger action previewed">Danger</button>
+            <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Approved</span></span>
+            <span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Pending</span></span>
+          </div>
+          <p id="btn-demo-status" class="w-card-sub" role="status" aria-live="polite">Click any button above to test live feedback.</p>
+          <pre class="w-code-block"><code id="snippet-card">&lt;article class="w-task-card" data-tint="blue"&gt;
+  &lt;div class="w-task-card-top"&gt;
+    &lt;div class="w-tag-row"&gt;&lt;span class="w-tag"&gt;#website&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;h3 class="w-task-title"&gt;Search inspirations for upcoming project&lt;/h3&gt;
+  &lt;div class="w-progress-block"&gt;
+    &lt;div class="w-progress-meta"&gt;&lt;span&gt;Progress&lt;/span&gt;&lt;span class="w-progress-pct"&gt;40%&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="w-progress-capsule" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"&gt;
+      &lt;div class="w-progress-capsule-fill" style="inline-size: 40%;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        </section>
+        <!-- 3. Card Progress Patterns Explorer -->
+        <section class="w-card">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">3. Card Progress Patterns (Interactive &amp; Soft Surfaces)</h2>
+              <p class="w-card-sub">Three cohesive progress primitives using milky translucent tracks and silk pastel gradients. Click any progress bar or use Arrow keys to adjust live.</p>
+            </div>
+            <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snippet-progress">Copy Capsule HTML</button>
+          </header>
+          <div class="w-playground-grid">
+            <article class="w-task-card w-card-static" data-tint="blue">
+              <div class="w-tag-row"><span class="w-tag">Variant A</span><span class="w-tag">Standard Pill</span></div>
+              <h3 class="w-task-title">Labeled Pill Percent</h3>
+              <p class="w-task-note">Clean progress label paired with a soft percentage pill and frosted capsule track.</p>
+              <div class="w-progress-block">
+                <div class="w-progress-meta"><span>Progress</span><span class="w-progress-pct">60%</span></div>
+                <div class="w-progress-capsule" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Sample progress" data-interactive="true" tabindex="0">
+                  <div class="w-progress-capsule-fill" style="inline-size: 60%;"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="w-task-card w-card-static" data-tint="pink">
+              <div class="w-tag-row"><span class="w-tag">Variant B</span><span class="w-tag">Inline Compact</span></div>
+              <h3 class="w-task-title">Compact Inline Pill Bar</h3>
+              <p class="w-task-note">Single-row capsule track beside a pill percentage badge for tight cards or table cells.</p>
+              <div class="w-progress-inline">
+                <div class="w-progress-capsule" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Sample compact progress" data-interactive="true" tabindex="0">
+                  <div class="w-progress-capsule-fill" style="inline-size: 80%;"></div>
+                </div>
+                <span class="w-progress-pct">80%</span>
+              </div>
+            </article>
+
+            <article class="w-task-card w-card-static" data-tint="mint">
+              <div class="w-tag-row"><span class="w-tag">Variant C</span><span class="w-tag">Completed State</span></div>
+              <h3 class="w-task-title">Full 100% Milestone Pill</h3>
+              <p class="w-task-note">Full-span silk capsule fill indicating verified delivery or 100% checklist completion.</p>
+              <div class="w-progress-block">
+                <div class="w-progress-meta"><span>Delivered</span><span class="w-progress-pct">100%</span></div>
+                <div class="w-progress-capsule" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Completed progress" data-interactive="true" tabindex="0">
+                  <div class="w-progress-capsule-fill" style="inline-size: 100%;"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <pre class="w-code-block" tabindex="0"><code id="snippet-progress">&lt;div class="w-progress-block"&gt;
+  &lt;div class="w-progress-meta"&gt;&lt;span&gt;Progress&lt;/span&gt;&lt;span class="w-progress-pct"&gt;80%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="w-progress-capsule" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"&gt;
+    &lt;div class="w-progress-capsule-fill" style="inline-size: 80%;"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- 4. Interactive Primitives Playground -->
+        <section class="w-card">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">4. Interactive Primitives Playground</h2>
+              <p class="w-card-sub">Live native <code>&lt;dialog&gt;</code>, <code>[popover]</code>, toast feedback, form validation, and compact table preview.</p>
+            </div>
+          </header>
+          <div class="w-inline-row">
+            <button type="button" class="w-btn w-btn-primary" data-dialog-open="dialog-playground-demo">Open Sample Modal</button>
+            <button type="button" class="w-btn w-btn-secondary" popovertarget="popover-playground-demo">Open Sample Popover</button>
+            <button type="button" class="w-btn w-btn-secondary" data-demo-toast="Saved changes to velo workspace" data-toast-variant="normal">Normal Toast</button>
+            <button type="button" class="w-btn w-btn-secondary" data-demo-toast="Sync scheduled for 14:30 UTC" data-toast-variant="info">Info Toast</button>
+            <button type="button" class="w-btn w-btn-brand" data-demo-toast="Deployment checks passed (100%)" data-toast-variant="success">Success Toast</button>
+            <button type="button" class="w-btn w-btn-secondary" data-demo-toast="Workspace storage at 88% quota" data-toast-variant="warning">Warning Toast</button>
+            <button type="button" class="w-btn w-btn-danger" data-demo-toast="Webhook delivery failed (HTTP 502)" data-toast-variant="danger">Danger Toast</button>
+          </div>
+
+          <div class="w-stack" aria-label="Semantic inline alerts">
+            <div class="w-alert" data-variant="normal" role="status">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/><rect x="14" y="4" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/><rect x="4" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/><rect x="14" y="14" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg>
+              <div><strong>Normal notice:</strong> Workspace theme tokens updated locally across all pages.</div>
+            </div>
+            <div class="w-alert" data-variant="info" role="status">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg>
+              <div><strong>Info:</strong> Automated sprint snapshot runs every Friday at 17:00 UTC.</div>
+            </div>
+            <div class="w-alert" data-variant="success" role="status">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              <div><strong>Success:</strong> All 11 active deliverables cleared contrast and layout verification.</div>
+            </div>
+            <div class="w-alert" data-variant="warning" role="alert">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+              <div><strong>Warning:</strong> Staging API key rotates in 48 hours. Update your webhook secret before expiry.</div>
+            </div>
+            <div class="w-alert" data-variant="danger" role="alert">
+              <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>
+              <div><strong>Danger:</strong> Payment webhook returned HTTP 502. Billing retries paused until endpoint recovers.</div>
+            </div>
+          </div>
+
+          <form id="form-playground-demo" class="w-soft-panel">
+            <div class="w-field">
+              <label for="pg-project-name" class="w-label">Project Name (min. 3 characters)</label>
+<div class="w-inline-row">
+                <input id="pg-project-name" class="w-input w-search-input" type="text" placeholder="e.g. Natverk Web App" required aria-describedby="pg-project-name-err">
+                <button type="submit" class="w-btn w-btn-primary">Validate field</button>
+              </div>
+              <span id="pg-project-name-err" class="w-field-error" role="alert" hidden>Project name must be at least 3 characters.</span>
+            </div>
+          </form>
+
+          <div class="w-table-wrapper">
+            <table class="w-table">
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Progress</th>
+                  <th scope="col" class="w-tabular">Tokens</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Component">Native Modal</td>
+                  <td data-label="Status"><span class="w-status-pill" data-tint="mint">Ready</span></td>
+                  <td data-label="Progress">
+                    <div class="w-progress-inline" data-tint="mint">
+                      <div class="w-progress-capsule" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Native Modal readiness">
+                        <div class="w-progress-capsule-fill" style="inline-size: 100%;"></div>
+                      </div>
+                      <span class="w-progress-pct">100%</span>
+                    </div>
+                  </td>
+                  <td data-label="Tokens" class="w-tabular">14</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Top-Layer Popover</td>
+                  <td data-label="Status"><span class="w-status-pill" data-tint="blue">Active</span></td>
+                  <td data-label="Progress">
+                    <div class="w-progress-inline" data-tint="blue">
+                      <div class="w-progress-capsule" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Popover readiness">
+                        <div class="w-progress-capsule-fill" style="inline-size: 80%;"></div>
+                      </div>
+                      <span class="w-progress-pct">80%</span>
+                    </div>
+                  </td>
+                  <td data-label="Tokens" class="w-tabular">9</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Form Validation</td>
+                  <td data-label="Status"><span class="w-status-pill" data-tint="amber">Verified</span></td>
+                  <td data-label="Progress">
+                    <div class="w-progress-inline" data-tint="amber">
+                      <div class="w-progress-capsule" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Validation readiness">
+                        <div class="w-progress-capsule-fill" style="inline-size: 90%;"></div>
+                      </div>
+                      <span class="w-progress-pct">90%</span>
+                    </div>
+                  </td>
+                  <td data-label="Tokens" class="w-tabular">11</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Copy-Paste Kit Snippets -->
+        <section class="w-card">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">5. Copy-Paste Kit Snippets</h2>
+              <p class="w-card-sub">Minimal, zero-build markup ready for Laravel Blade, PHP, Next.js, Vue, or HTMX.</p>
+            </div>
+          </header>
+
+          <div class="w-snippet-tabs" role="tablist" aria-label="Kit snippet categories">
+            <button type="button" class="w-chip" role="tab" aria-selected="true" aria-controls="panel-snip-shell" data-snippet-tab="snip-shell">Shell Layout</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="panel-snip-table" data-snippet-tab="snip-table">Data Table</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="panel-snip-dialog" data-snippet-tab="snip-dialog">Native Dialog</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="panel-snip-alert" data-snippet-tab="snip-alert">Status &amp; Pill Bar</button>
+            <button type="button" class="w-chip" role="tab" aria-selected="false" aria-controls="panel-snip-multinav" data-snippet-tab="snip-multinav">Multi-Level Sidebar</button>
+          </div>
+
+          <div id="panel-snip-shell" data-snippet-panel="snip-shell">
+            <div class="w-code-window">
+              <div class="w-code-head">
+                <span class="w-code-lang">shell-layout.html</span>
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snip-shell">Copy Shell HTML</button>
+              </div>
+              <pre class="w-code-block" tabindex="0"><code id="snip-shell">&lt;div class="w-app"&gt;
+  &lt;aside class="w-sidebar" aria-label="Workspace sidebar"&gt;
+    &lt;div class="w-brand-row"&gt;
+      &lt;a href="index.html" class="w-brand"&gt;
+        &lt;span class="w-brand-mark" aria-hidden="true"&gt;...&lt;/span&gt;
+        &lt;span class="w-brand-copy"&gt;
+          &lt;span class="w-brand-name"&gt;velo&lt;/span&gt;
+          &lt;span class="w-brand-sub"&gt;Workspace UI Kit&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/a&gt;
+      &lt;button type="button" class="w-sidebar-toggle" data-sidebar-collapse aria-label="Collapse sidebar" aria-expanded="true"&gt;...&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button type="button" class="w-ws-btn" popovertarget="ws-switcher-popover"&gt;...&lt;/button&gt;
+    &lt;nav class="w-nav-scroll" aria-label="Primary"&gt;...&lt;/nav&gt;
+  &lt;/aside&gt;
+  &lt;div class="w-workspace"&gt;
+    &lt;header class="w-topbar"&gt;...&lt;/header&gt;
+    &lt;main class="w-main"&gt;...&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div id="panel-snip-table" data-snippet-panel="snip-table" hidden>
+            <div class="w-code-window">
+              <div class="w-code-head">
+                <span class="w-code-lang">data-table.html</span>
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snip-table">Copy Table HTML</button>
+              </div>
+              <pre class="w-code-block" tabindex="0"><code id="snip-table">&lt;div class="w-table-card"&gt;
+  &lt;div class="w-table-wrapper"&gt;
+    &lt;table class="w-table"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Name&lt;/th&gt;&lt;th scope="col"&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;&lt;tr&gt;&lt;td data-label="Name"&gt;Natverk&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="w-status-pill" data-tint="mint"&gt;Active&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div id="panel-snip-dialog" data-snippet-panel="snip-dialog" hidden>
+            <div class="w-code-window">
+              <div class="w-code-head">
+                <span class="w-code-lang">native-dialog.html</span>
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snip-dialog">Copy Dialog HTML</button>
+              </div>
+              <pre class="w-code-block" tabindex="0"><code id="snip-dialog">&lt;!-- Sizes: .w-dialog-sm | .w-dialog (normal) | .w-dialog-md | .w-dialog-lg | .w-dialog-full | .w-drawer --&gt;
+&lt;button type="button" class="w-btn w-btn-primary" data-dialog-open="my-dialog"&gt;Open&lt;/button&gt;
+&lt;dialog id="my-dialog" class="w-dialog w-dialog-md" closedby="any" aria-labelledby="my-dialog-title"&gt;
+  &lt;header class="w-dialog-head"&gt;&lt;h2 id="my-dialog-title" class="w-dialog-title"&gt;Title&lt;/h2&gt;&lt;/header&gt;
+  &lt;div class="w-dialog-body"&gt;...&lt;/div&gt;
+  &lt;footer class="w-dialog-foot"&gt;...&lt;/footer&gt;
+&lt;/dialog&gt;</code></pre>
+            </div>
+          </div>
+
+          <div id="panel-snip-alert" data-snippet-panel="snip-alert" hidden>
+            <div class="w-code-window">
+              <div class="w-code-head">
+                <span class="w-code-lang">status-pill-bar.html</span>
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snip-alert">Copy Alert &amp; Pill HTML</button>
+              </div>
+              <pre class="w-code-block" tabindex="0"><code id="snip-alert">&lt;div class="w-alert" data-variant="success" role="status"&gt;
+  &lt;strong&gt;Success:&lt;/strong&gt; Workspace preferences updated.
+&lt;/div&gt;
+&lt;!-- Variants: normal | info | success | warning | danger --&gt;
+&lt;div class="w-progress-block"&gt;
+  &lt;div class="w-progress-meta"&gt;&lt;span&gt;Progress&lt;/span&gt;&lt;span class="w-progress-pct"&gt;75%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="w-progress-capsule" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"&gt;
+    &lt;div class="w-progress-capsule-fill" style="inline-size: 75%;"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div id="panel-snip-multinav" data-snippet-panel="snip-multinav" hidden>
+            <div class="w-code-window">
+              <div class="w-code-head">
+                <span class="w-code-lang">sidebar-multilevel.html</span>
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snip-multinav">Copy Sidebar HTML</button>
+              </div>
+              <pre class="w-code-block" tabindex="0"><code id="snip-multinav">&lt;li&gt;
+  &lt;button type="button" class="w-nav-link w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-team-sub"&gt;
+    &lt;span class="w-nav-label"&gt;Team&lt;/span&gt;
+    &lt;svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"&gt;&lt;path d="m6 9 6 6 6-6"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;ul id="nav-team-sub" class="w-nav-sublist" hidden&gt;
+    &lt;li&gt;&lt;a href="records.html" class="w-nav-sublink"&gt;Directory&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;
+      &lt;button type="button" class="w-nav-sublink w-nav-subtoggle" data-subtoggle aria-expanded="false" aria-controls="nav-roles-sub"&gt;
+        &lt;span&gt;Roles &amp;amp; Access&lt;/span&gt;
+        &lt;svg class="w-icon w-icon-xs w-nav-chevron" aria-hidden="true" viewBox="0 0 24 24"&gt;&lt;path d="m6 9 6 6 6-6"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;ul id="nav-roles-sub" class="w-nav-sublist" hidden&gt;
+        &lt;li&gt;&lt;a href="records.html#roles" class="w-nav-sublink"&gt;Role Matrix&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="settings.html#panel-rbac" class="w-nav-sublink"&gt;RBAC &amp;amp; Permissions&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/li&gt;</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Enterprise UI Primitives (Tooltip, Accordion, Stepper, Combobox, Dropzone, Timeline & Diff) -->
+        <section class="w-card">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">6. Enterprise UI Primitives</h2>
+              <p class="w-card-sub">Segmented controls, loading states, tooltips, accordions, multi-step wizard, searchable combobox, dropzone, timeline &amp; destructive confirm.</p>
+            </div>
+          </header>
+
+          <div class="w-soft-panel" id="modal-kit-showcase">
+            <span class="w-label">Modal Size &amp; Overlay Kit</span>
+            <p class="w-hint">Native top-layer <code>&lt;dialog&gt;</code> presets across 5 widths plus right-side drawer and destructive confirmation.</p>
+            <div class="w-inline-row">
+              <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-dialog-open="dialog-modal-sm">Basic (Small)</button>
+              <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-dialog-open="dialog-playground-demo">Normal (Default)</button>
+              <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-dialog-open="dialog-modal-md">Medium</button>
+              <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-dialog-open="dialog-modal-lg">Large</button>
+              <button type="button" class="w-btn w-btn-primary w-btn-sm" data-dialog-open="dialog-modal-full">Fullscreen</button>
+              <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-dialog-open="dialog-modal-drawer">Side Drawer</button>
+              <button type="button" class="w-btn w-btn-danger w-btn-sm" data-dialog-open="dialog-confirm-delete">Destructive Confirm</button>
+            </div>
+          </div>
+
+          <div class="w-inline-row">
+            <div class="w-segmented" role="group" aria-label="Environment switch">
+              <button type="button" class="w-segmented-btn" data-segmented-btn aria-pressed="true">Production</button>
+              <button type="button" class="w-segmented-btn" data-segmented-btn aria-pressed="false">Staging</button>
+              <button type="button" class="w-segmented-btn" data-segmented-btn aria-pressed="false">Sandbox</button>
+            </div>
+            <button type="button" class="w-btn w-btn-primary" data-demo-loading="Sync complete">Run Async Sync</button>
+            <button type="button" class="w-btn w-btn-secondary" data-tooltip="Keyboard shortcut: Cmd/Ctrl + K" data-demo-toast="Tooltip button clicked">Hover Tooltip</button>
+            <button type="button" class="w-btn w-btn-danger" data-dialog-open="dialog-confirm-delete">Destructive Confirm</button>
+          </div>
+
+          <div class="w-playground-grid">
+            <!-- Accordion -->
+            <div class="w-soft-panel">
+              <span class="w-label">Accordion / Collapsible</span>
+              <div class="w-accordion" data-accordion="single">
+                <div class="w-accordion-item" data-open="true">
+                  <button type="button" class="w-accordion-trigger" aria-expanded="true" data-accordion-trigger>
+                    <span>Zero-Build CSS Architecture</span>
+                    <svg class="w-icon w-icon-xs w-accordion-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="w-accordion-panel">
+                    <div class="w-accordion-inner">
+                      <p class="w-accordion-body">Uses explicit @layer ordering, oklab tint pairs, and @container responsive tables without Tailwind or bundlers.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-accordion-item">
+                  <button type="button" class="w-accordion-trigger" aria-expanded="false" data-accordion-trigger>
+                    <span>WCAG 2.2 AA Token Pairs</span>
+                    <svg class="w-icon w-icon-xs w-accordion-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="w-accordion-panel">
+                    <div class="w-accordion-inner">
+                      <p class="w-accordion-body">All 7 pastel surfaces clear >= 4.5:1 contrast across Light and Dark modes automatically.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-accordion-item">
+                  <button type="button" class="w-accordion-trigger" aria-expanded="false" data-accordion-trigger>
+                    <span>Drop-in Framework Porting</span>
+                    <svg class="w-icon w-icon-xs w-accordion-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="w-accordion-panel">
+                    <div class="w-accordion-inner">
+                      <p class="w-accordion-body">Works directly in Laravel Blade, PHP, HTMX, Vue, or Next.js over file:// or HTTP.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Multi-Step Wizard Stepper -->
+            <div class="w-soft-panel" data-stepper="pg-wizard">
+              <span class="w-label">Multi-Step Wizard</span>
+              <div class="w-stepper" role="list">
+                <div class="w-step" role="listitem" data-step-item="1" data-step-state="active"><span class="w-step-num">1</span><span class="w-step-label">Scope</span></div>
+                <span class="w-step-line" data-step-line="1" aria-hidden="true"></span>
+                <div class="w-step" role="listitem" data-step-item="2" data-step-state="pending"><span class="w-step-num">2</span><span class="w-step-label">Access</span></div>
+                <span class="w-step-line" data-step-line="2" aria-hidden="true"></span>
+                <div class="w-step" role="listitem" data-step-item="3" data-step-state="pending"><span class="w-step-num">3</span><span class="w-step-label">Launch</span></div>
+              </div>
+              <div class="w-step-panel" data-step-panel="1">
+                <p class="w-hint">Define workspace slug and primary hosting region.</p>
+                <div class="w-step-fields">
+                  <div class="w-field">
+                    <label for="wiz-slug" class="w-label">Workspace slug</label>
+                    <input id="wiz-slug" class="w-input" type="text" value="velo-studio" autocomplete="off" spellcheck="false">
+                  </div>
+                  <div class="w-field">
+                    <label for="wiz-region" class="w-label">Primary region</label>
+                    <select id="wiz-region" class="w-select">
+                      <option value="Singapore (ap-southeast-1)" selected>Singapore (ap-southeast-1)</option>
+                      <option value="Frankfurt (eu-central-1)">Frankfurt (eu-central-1)</option>
+                      <option value="US East (us-east-1)">US East (us-east-1)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="w-step-panel" data-step-panel="2" hidden>
+                <p class="w-hint">Assign default team role and 2FA security policy.</p>
+                <div class="w-step-fields">
+                  <div class="w-field">
+                    <label for="wiz-role" class="w-label">Default role</label>
+                    <select id="wiz-role" class="w-select">
+                      <option value="Editor" selected>Editor</option>
+                      <option value="Viewer">Viewer</option>
+                      <option value="Admin">Admin</option>
+                    </select>
+                  </div>
+                  <div class="w-field">
+                    <label for="wiz-2fa" class="w-label">2FA policy</label>
+                    <select id="wiz-2fa" class="w-select">
+                      <option value="Required for admins" selected>Required for admins</option>
+                      <option value="Required for all">Required for all</option>
+                      <option value="Optional">Optional</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="w-step-panel" data-step-panel="3" hidden>
+                <p class="w-hint">All checks verified. Ready to publish configuration.</p>
+                <dl class="w-dl">
+                  <div class="w-dl-row"><dt>Slug</dt><dd id="wiz-summary-slug">velo-studio</dd></div>
+                  <div class="w-dl-row"><dt>Region</dt><dd id="wiz-summary-region">Singapore (ap-southeast-1)</dd></div>
+                  <div class="w-dl-row"><dt>2FA Policy</dt><dd id="wiz-summary-security">Required for admins</dd></div>
+                </dl>
+              </div>
+              <footer class="w-step-footer">
+                <span class="w-hint w-step-counter" data-step-counter>Step 1 of 3</span>
+<div class="w-inline-row">
+                  <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-step-prev disabled>Back</button>
+                  <button type="button" class="w-btn w-btn-primary w-btn-sm" data-step-next>Next Step</button>
+                </div>
+              </footer>
+            </div>
+          </div>
+
+          <div class="w-playground-grid">
+            <!-- Searchable Multi-Select Combobox -->
+            <div class="w-soft-panel">
+              <label for="pg-combobox-input" class="w-label">Searchable Multi-Select Combobox</label>
+              <div class="w-combobox" data-combobox>
+                <div class="w-combobox-box">
+                  <div class="w-combobox-tags" data-combobox-tags>
+                    <span class="w-combobox-tag" data-tag-value="Design">Design <button type="button" class="w-combobox-tag-remove" data-combobox-remove="Design" aria-label="Remove Design">&times;</button></span>
+                  </div>
+                  <input id="pg-combobox-input" class="w-combobox-input" type="text" placeholder="Filter skills…" autocomplete="off">
+                </div>
+                <div class="w-combobox-list" role="listbox" aria-label="Available tags">
+                  <button type="button" class="w-combobox-option" role="option" data-combobox-option="Design" aria-selected="true"><span>Design</span><span>Selected</span></button>
+                  <button type="button" class="w-combobox-option" role="option" data-combobox-option="Frontend" aria-selected="false"><span>Frontend</span><span>Add</span></button>
+                  <button type="button" class="w-combobox-option" role="option" data-combobox-option="Accessibility" aria-selected="false"><span>Accessibility</span><span>Add</span></button>
+                  <button type="button" class="w-combobox-option" role="option" data-combobox-option="Motion" aria-selected="false"><span>Motion</span><span>Add</span></button>
+                  <button type="button" class="w-combobox-option" role="option" data-combobox-option="Security" aria-selected="false"><span>Security</span><span>Add</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- File Upload Dropzone + Date Range -->
+            <div class="w-soft-panel">
+              <span class="w-label">File Upload Dropzone &amp; Date Range</span>
+              <label class="w-dropzone" data-dropzone>
+                <input type="file" class="w-sr-only" multiple data-dropzone-input>
+                <svg class="w-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="w-card-sub">Drop files here or click to browse</span>
+              </label>
+              <div class="w-file-list" data-dropzone-list>
+                <div class="w-file-item">
+                  <span>velo-tokens-v2.json (18 KB)</span>
+                  <span class="w-status-pill" data-tint="mint">Uploaded</span>
+                </div>
+              </div>
+              <div class="w-date-range">
+                <div class="w-date-inputs">
+                  <label for="pg-date-from" class="w-sr-only">From date</label>
+                  <input id="pg-date-from" class="w-input" type="date" value="2026-05-01">
+                  <span class="w-hint">&ndash;</span>
+                  <label for="pg-date-to" class="w-sr-only">To date</label>
+                  <input id="pg-date-to" class="w-input" type="date" value="2026-05-31">
+                </div>
+<div class="w-inline-row">
+                  <button type="button" class="w-chip" data-date-preset="7d" aria-pressed="false">7d</button>
+                  <button type="button" class="w-chip" data-date-preset="30d" aria-pressed="true">30d</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-playground-grid">
+            <!-- Timeline & Audit Diff -->
+            <div class="w-soft-panel">
+              <span class="w-label">Timeline &amp; Before/After Diff</span>
+              <div class="w-timeline">
+                <div class="w-timeline-item">
+                  <span class="w-timeline-dot" aria-hidden="true"></span>
+                  <div class="w-timeline-content">
+                    <span class="w-label">Role updated for Arjun Mehta</span>
+                    <span class="w-hint">10 minutes ago &middot; by Brooklyn Simmons</span>
+                  </div>
+                </div>
+                <div class="w-timeline-item">
+                  <span class="w-timeline-dot" aria-hidden="true"></span>
+                  <div class="w-timeline-content">
+                    <span class="w-label">Webhook retry succeeded (200 OK)</span>
+                    <span class="w-hint">1 hour ago &middot; endpoint /hooks/billing</span>
+                  </div>
+                </div>
+              </div>
+              <div class="w-diff-grid">
+                <div class="w-diff-box w-diff-before">- role: "editor"</div>
+                <div class="w-diff-box w-diff-after">+ role: "admin"</div>
+              </div>
+            </div>
+
+            <!-- Description List / Infolist -->
+            <div class="w-soft-panel">
+              <span class="w-label">Description List (Infolist)</span>
+              <dl class="w-dl">
+                <div class="w-dl-row"><dt class="w-dl-term">Workspace ID</dt><dd class="w-dl-val w-tabular">ws_velo_0942</dd></div>
+                <div class="w-dl-row"><dt class="w-dl-term">Plan Tier</dt><dd class="w-dl-val">Pro Studio (Annual)</dd></div>
+                <div class="w-dl-row"><dt class="w-dl-term">Data Region</dt><dd class="w-dl-val">ap-southeast-1 (Jakarta)</dd></div>
+                <div class="w-dl-row"><dt class="w-dl-term">2FA Enforcement</dt><dd class="w-dl-val"><span class="w-status-pill" data-tint="mint">Enabled</span></dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7: Specialized Business Form Elements -->
+        <section id="sec-forms" class="w-card w-kit-section" data-kit-cat="forms">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">7. Business Form Elements &amp; Controls</h2>
+              <p class="w-card-sub">Button groups, currency/masked inputs, quantity steppers, star rating, and password strength.</p>
+            </div>
+          </header>
+          <div class="w-kit-grid">
+            <div class="w-soft-panel">
+              <p class="w-label">Button Group &amp; Split Action</p>
+              <div class="w-inline-row">
+                <div class="w-btn-group" role="group" aria-label="View switch">
+                  <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-demo-toast="Day view">Day</button>
+                  <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-demo-toast="Week view">Week</button>
+                  <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-demo-toast="Month view">Month</button>
+                </div>
+                <div class="w-split-btn">
+                  <button type="button" class="w-btn w-btn-primary w-btn-sm" data-demo-toast="Invoice published">Publish</button>
+                  <button type="button" class="w-btn w-btn-primary w-btn-sm" popovertarget="popover-playground-demo" aria-label="More publish actions">
+                    <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="w-field">
+                <label for="kit-currency" class="w-label">Invoice Amount (IDR)</label>
+                <div class="w-input-affix">
+                  <span class="w-affix-addon">Rp</span>
+                  <input id="kit-currency" class="w-input" type="text" inputmode="numeric" value="12.500.000">
+                  <span class="w-affix-addon w-affix-addon-end">IDR</span>
+                </div>
+              </div>
+              <div class="w-field">
+                <label for="kit-qty" class="w-label">Seat Quantity Stepper</label>
+                <div class="w-stepper-input">
+                  <button type="button" class="w-stepper-btn" data-qty-dec aria-label="Decrease quantity">&minus;</button>
+                  <input id="kit-qty" class="w-stepper-val" type="text" inputmode="numeric" value="5" min="1" max="99" data-qty-value aria-label="Quantity">
+                  <button type="button" class="w-stepper-btn" data-qty-inc aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-soft-panel">
+              <div class="w-field">
+                <label for="kit-range" class="w-label">Budget Allocation Cap</label>
+                <input id="kit-range" class="w-range" type="range" min="0" max="100" value="65">
+              </div>
+              <div class="w-field">
+                <span class="w-label">CSAT Rating</span>
+                <div class="w-inline-row">
+                  <div class="w-rating" role="group" aria-label="Rating">
+                    <button type="button" class="w-rating-star" data-rating-star="1" data-active="true" aria-pressed="false" aria-label="1 star"><svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg></button>
+                    <button type="button" class="w-rating-star" data-rating-star="2" data-active="true" aria-pressed="false" aria-label="2 stars"><svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg></button>
+                    <button type="button" class="w-rating-star" data-rating-star="3" data-active="true" aria-pressed="false" aria-label="3 stars"><svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg></button>
+                    <button type="button" class="w-rating-star" data-rating-star="4" data-active="true" aria-pressed="true" aria-label="4 stars"><svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg></button>
+                    <button type="button" class="w-rating-star" data-rating-star="5" data-active="false" aria-pressed="false" aria-label="5 stars"><svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg></button>
+                  </div>
+                  <span class="w-card-sub" data-rating-output>4 / 5</span>
+                </div>
+              </div>
+              <div class="w-field">
+                <label for="kit-pw-strength" class="w-label">Password Strength Meter</label>
+                <input id="kit-pw-strength" class="w-input" type="password" value="Velo!2026" data-strength-input autocomplete="new-password">
+                <div class="w-strength" data-strength-meter data-score="3">
+                  <div class="w-strength-bars" aria-hidden="true">
+                    <span class="w-strength-bar"></span><span class="w-strength-bar"></span><span class="w-strength-bar"></span><span class="w-strength-bar"></span>
+                  </div>
+                  <span class="w-card-sub" data-strength-label>Good</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 8-9: Financial & Data Primitives + Zero-JS SVG Charts -->
+        <section id="sec-data" class="w-card w-kit-section" data-kit-cat="data">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">8. Financial Data, Tree-Table &amp; Zero-JS SVG Charts</h2>
+              <p class="w-card-sub">KPI sparklines, double-entry balance bar, expandable P&amp;L tree-table, and pure SVG charts.</p>
+            </div>
+          </header>
+          <div class="w-chart-grid">
+            <div class="w-kpi-spark">
+              <div class="w-kpi-spark-head">
+                <span class="w-card-sub">Monthly Revenue</span>
+                <span class="w-sla-chip">SLA 02:14:00</span>
+              </div>
+              <div class="w-kpi-spark-val">$84,920</div>
+              <svg class="w-svg-chart" viewBox="0 0 240 48" aria-label="Revenue trend sparkline">
+                <polyline fill="none" stroke="var(--brand)" stroke-width="2.5" points="4,40 44,32 84,36 124,20 164,24 204,10 236,6" />
+              </svg>
+            </div>
+
+            <div class="w-kpi-spark">
+              <span class="w-card-sub">Sales Pipeline Funnel</span>
+              <div class="w-funnel">
+                <div class="w-funnel-row"><span>Leads</span><div class="w-funnel-track"><div class="w-funnel-bar" style="inline-size: 100%;"></div></div><strong>1,240</strong></div>
+                <div class="w-funnel-row"><span>Qualified</span><div class="w-funnel-track"><div class="w-funnel-bar" style="inline-size: 68%;"></div></div><strong>842</strong></div>
+                <div class="w-funnel-row"><span>Closed Won</span><div class="w-funnel-track"><div class="w-funnel-bar" style="inline-size: 34%;"></div></div><strong>418</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-balance-bar">
+            <div class="w-balance-metric"><span class="w-card-sub">Total Debit</span><strong>Rp 48.500.000</strong></div>
+            <div class="w-balance-metric"><span class="w-card-sub">Total Credit</span><strong>Rp 48.500.000</strong></div>
+            <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Balanced (0.00)</span></span>
+          </div>
+
+          <div class="w-table-wrap">
+            <table class="w-table w-tree-table">
+              <thead>
+                <tr><th scope="col">Account</th><th scope="col" class="w-col-num">Q3</th><th scope="col" class="w-col-num">Q4</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <button type="button" class="w-tree-toggle" data-tree-toggle="rev" aria-expanded="false">
+                      <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                      <span>4000 &middot; Operating Revenue</span>
+                    </button>
+                  </th>
+                  <td class="w-col-num">$62,400</td>
+                  <td class="w-col-num">$84,920</td>
+                </tr>
+                <tr class="w-tree-row-child" data-tree-parent="rev" hidden>
+                  <th scope="row">4100 &middot; SaaS Subscriptions</th>
+                  <td class="w-col-num">$50,100</td>
+                  <td class="w-col-num">$68,400</td>
+                </tr>
+                <tr class="w-tree-row-child" data-tree-parent="rev" hidden>
+                  <th scope="row">4200 &middot; Implementation</th>
+                  <td class="w-col-num">$12,300</td>
+                  <td class="w-col-num">$16,520</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 10-12: App Patterns (Approval, Chat, Card, POS, Sign, Workplace) -->
+        <section id="sec-patterns" class="w-card w-kit-section" data-kit-cat="patterns">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">9. Enterprise App Patterns (Approval, Chat, POS, Sign &amp; Cards)</h2>
+              <p class="w-card-sub">Reusable domain primitives for HR, Finance, CRM Omnichannel, Retail POS, and Document Signing.</p>
+            </div>
+          </header>
+
+          <div class="w-soft-panel">
+            <header class="w-card-header">
+              <span class="w-label">Multi-Level Approval Chain</span>
+              <div class="w-inline-row">
+                <button type="button" class="w-btn w-btn-primary w-btn-sm" data-approval-action="approve">Approve Stage</button>
+                <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-approval-action="reset">Reset</button>
+              </div>
+            </header>
+            <div id="demo-approval-chain" class="w-approval-chain">
+              <div class="w-approval-node" data-state="done"><strong>1. Submitted</strong><span class="w-card-sub">Brooklyn S.</span></div>
+              <div class="w-approval-node" data-state="current"><strong>2. Manager</strong><span class="w-card-sub">Arjun Mehta</span></div>
+              <div class="w-approval-node" data-state="pending"><strong>3. Finance</strong><span class="w-card-sub">Nadia Putri</span></div>
+              <div class="w-approval-node" data-state="pending"><strong>4. Disbursed</strong><span class="w-card-sub">Auto-Bank</span></div>
+            </div>
+          </div>
+
+          <div class="w-kit-grid">
+            <div class="w-soft-panel">
+              <p class="w-label">Omnichannel Chat &amp; Quick Reply</p>
+              <div id="demo-chat-thread" class="w-chat-thread">
+                <div class="w-chat-bubble" data-dir="in">Hi, can we get an e-Faktur PDF for INV-2026-084?</div>
+                <div class="w-chat-bubble" data-dir="note">Internal Note: Tax NPWP verified in Tax & e-Faktur.</div>
+              </div>
+              <div class="w-chat-quick-row">
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-chat-quick="Sending e-Faktur PDF now.">Send e-Faktur</button>
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-chat-quick="Your ticket is resolved.">Mark Resolved</button>
+              </div>
+              <form id="demo-chat-form" class="w-inline-row">
+                <label for="demo-chat-input" class="w-sr-only">Reply message</label>
+                <input id="demo-chat-input" class="w-input" type="text" placeholder="Type a reply…">
+                <button type="submit" class="w-btn w-btn-primary w-btn-sm">Send</button>
+              </form>
+            </div>
+
+            <div class="w-soft-panel">
+              <p class="w-label">POS Tile, Mini Cart &amp; Document Sign</p>
+              <div class="w-pos-grid">
+                <button type="button" class="w-pos-tile" data-pos-add="Pro Seat" data-pos-price="24">
+                  <strong>Pro Seat</strong><span class="w-card-sub">$24.00</span>
+                </button>
+                <button type="button" class="w-pos-tile" data-pos-add="e-Meterai" data-pos-price="1">
+                  <strong>e-Meterai</strong><span class="w-card-sub">$1.00</span>
+                </button>
+              </div>
+              <div id="demo-pos-cart" class="w-pos-cart">
+                <div id="demo-pos-items"></div>
+                <div class="w-cart-row"><span>Subtotal</span><strong id="demo-pos-sub">$0.00</strong></div>
+                <div class="w-cart-row"><span>Tax (11%)</span><strong id="demo-pos-tax">$0.00</strong></div>
+                <div class="w-cart-row"><span>Total</span><strong id="demo-pos-total">$0.00</strong></div>
+                <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-pos-clear>Clear Cart</button>
+              </div>
+              <button type="button" class="w-sign-box" data-sign-stamp="sig-1" data-signed="false" aria-pressed="false">
+                <span>Digital Signature + e-Meterai</span>
+                <span data-sign-status>Click to sign</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 10: Deep Enterprise Flows -->
+        <section id="sec-enterprise" class="w-card w-kit-section" data-kit-cat="patterns">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">10. Deep Enterprise Flows (Totals, Checkout, OCR Policy &amp; Credit Gauge)</h2>
+              <p class="w-card-sub">Reusable domain blocks powering Accounting Ledger, Tax & e-Faktur, Expense, Pay, and Capital across all 4 themes.</p>
+            </div>
+          </header>
+          <div class="w-kit-grid">
+            <div class="w-soft-panel">
+              <p class="w-label">Invoice Totals &amp; Policy Flag</p>
+              <div class="w-totals-box">
+                <div class="w-totals-row"><span>Subtotal</span><strong>$2,400.00</strong></div>
+                <div class="w-totals-row"><span>VAT (11%)</span><strong>$264.00</strong></div>
+                <div class="w-totals-row w-totals-grand"><span>Grand Total</span><strong>$2,664.00</strong></div>
+              </div>
+              <div class="w-policy-flag" data-policy="ok">Policy Check: Within department limit</div>
+            </div>
+            <div class="w-soft-panel">
+              <p class="w-label">Checkout Simulator &amp; Credit Gauge</p>
+              <div class="w-va-code"><span>8808 1029 4412 001</span><span class="w-tag" data-tint="blue">VA BCA</span></div>
+              <div class="w-credit-gauge">
+                <div class="w-totals-row"><span>Credit Used</span><strong class="w-tabular">$42,000 / $150,000</strong></div>
+                <div class="w-gauge-track"><div class="w-gauge-fill" style="inline-size: 28%;"></div></div>
+              </div>
+              <div class="w-inline-row">
+                <button type="button" class="w-merchant-lock" data-merchant-lock aria-pressed="true">Airlines</button>
+                <button type="button" class="w-merchant-lock" data-merchant-lock aria-pressed="false">Dining</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 11: People, Learning & Commerce Primitives -->
+        <section id="sec-people-commerce" class="w-card w-kit-section" data-kit-cat="patterns">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">11. People, Learning &amp; Commerce Primitives (KDS, Floor Map, Quiz &amp; Channel)</h2>
+              <p class="w-card-sub">Reusable domain blocks for HR & Payroll, Flex, University, CRM, POS, and Omnichannel.</p>
+            </div>
+          </header>
+          <div class="w-kit-grid">
+            <div class="w-soft-panel">
+              <p class="w-label">F&amp;B Floor Table &amp; KDS Ticket</p>
+              <div class="w-floor-grid">
+                <button type="button" class="w-floor-table" data-floor-table data-occupied="false" aria-pressed="false"><strong>T-01</strong><span>Available</span></button>
+                <button type="button" class="w-floor-table" data-floor-table data-occupied="true" aria-pressed="true"><strong>T-02</strong><span>Occupied</span></button>
+              </div>
+              <div class="w-kds-ticket" data-kds-state="prep">
+                <div class="w-doc-meta-row"><strong>#KDS-104 &middot; Table T-02</strong><span class="w-status-pill" data-tint="amber"><span>Preparing</span></span></div>
+                <span class="w-card-sub">2x Iced Matcha Latte, 1x Croissant</span>
+              </div>
+            </div>
+            <div class="w-soft-panel">
+              <p class="w-label">LMS Quiz Option &amp; Marketplace Channel</p>
+              <button type="button" class="w-quiz-opt" data-quiz-pick data-correct="true" aria-pressed="false"><span>PPN 11% applies to taxable B2B services</span><span>Select</span></button>
+              <div class="w-channel-card">
+                <div class="w-doc-meta-row"><strong>Shopee Mall</strong><span class="w-status-pill" data-tint="mint"><span>Synced</span></span></div>
+                <span class="w-card-sub">142 SKUs &middot; Last sync 2m ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 12: Operations & ERP Primitives -->
+        <section id="sec-ops-erp" class="w-card w-kit-section" data-kit-cat="patterns">
+          <header class="w-card-header">
+            <div>
+              <h2 class="w-card-title">12. Operations &amp; ERP Primitives (Signature Pad, Flow Node &amp; Markers)</h2>
+              <p class="w-card-sub">Reusable domain blocks for Digital Sign, Workplace Studio, and ERP Control Tower.</p>
+            </div>
+          </header>
+          <div class="w-kit-grid">
+            <div class="w-soft-panel">
+              <p class="w-label">Document Field Markers &amp; Typed Signature</p>
+              <div class="w-marker-strip">
+                <span class="w-doc-marker">Signature Field</span>
+                <span class="w-doc-marker">e-Meterai Stamp</span>
+              </div>
+              <div class="w-sig-typed">Brooklyn Simmons</div>
+            </div>
+            <div class="w-soft-panel">
+              <p class="w-label">Selectable Workflow Node</p>
+              <button type="button" class="w-flow-node" data-wf-node aria-current="true">
+                <span class="w-label">1. Trigger</span>
+                <strong>Expense Claim &gt; $500</strong>
+                <span class="w-card-sub">Route to Director Approval</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="w-app-footer" aria-label="Workspace footer">
+        <span class="w-footer-copy">velo Admin UI Kit &middot; Zero-Build HTML5 + CSS3</span>
+        <nav class="w-footer-links" aria-label="Footer links">
+          <a href="components.html">UI Kit</a>
+          <a href="settings.html">Settings</a>
+          <a href="errors.html">System Status</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <div id="ws-switcher-popover" popover="auto" class="w-popover w-popover-anchored">
+    <p class="w-label">Workspaces</p>
+    <div class="w-ws-list">
+      <button type="button" class="w-ws-item" data-ws-select="velo Studio" data-ws-code="VS" data-ws-plan="Pro · 11 seats" aria-current="true">
+        <span class="w-ws-badge" aria-hidden="true">VS</span>
+        <span class="w-ws-item-meta">
+          <span class="w-ws-item-name">velo Studio</span>
+          <span class="w-ws-item-sub">Pro &middot; 11 seats</span>
+        </span>
+        <svg class="w-icon w-icon-xs w-ws-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <button type="button" class="w-ws-item" data-ws-select="Natverk Ops" data-ws-code="NO" data-ws-plan="Team · 6 seats">
+        <span class="w-ws-badge" aria-hidden="true">NO</span>
+        <span class="w-ws-item-meta">
+          <span class="w-ws-item-name">Natverk Ops</span>
+          <span class="w-ws-item-sub">Team &middot; 6 seats</span>
+        </span>
+        <svg class="w-icon w-icon-xs w-ws-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <button type="button" class="w-ws-item" data-ws-select="Akua FinTech" data-ws-code="AF" data-ws-plan="Enterprise · 24 seats">
+        <span class="w-ws-badge" aria-hidden="true">AF</span>
+        <span class="w-ws-item-meta">
+          <span class="w-ws-item-name">Akua FinTech</span>
+          <span class="w-ws-item-sub">Enterprise &middot; 24 seats</span>
+        </span>
+        <svg class="w-icon w-icon-xs w-ws-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+    </div>
+    <hr class="w-menu-sep">
+    <button type="button" class="w-menu-item" data-demo-toast="Workspace creation flow opened">
+      <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Create Workspace&hellip;</span>
+    </button>
+  </div>
+
+  <div id="user-menu-popover" popover="auto" class="w-popover w-popover-anchored">
+    <div class="w-user-pop-head">
+      <span class="w-avatar-presence">
+        <img class="w-avatar" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="32" height="32">
+        <span class="w-presence-dot" aria-hidden="true"></span>
+        <span class="w-sr-only">Online</span>
+      </span>
+      <span class="w-user-pop-meta">
+        <span class="w-user-pop-name" data-profile-name>Brooklyn Simmons</span>
+        <span class="w-user-pop-email" data-profile-email>simmons@velo.dev</span>
+      </span>
+      <span class="w-user-pop-role">Admin</span>
+    </div>
+    <hr class="w-menu-sep">
+    <div class="w-menu-list" aria-label="Account actions">
+      <a href="settings.html" class="w-menu-item">
+        <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span>Profile &amp; Preferences</span>
+      </a>
+      <a href="settings.html#panel-billing" class="w-menu-item">
+        <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span>Billing &amp; Plan</span>
+      </a>
+      <a href="settings.html#panel-developers" class="w-menu-item">
+        <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+        <span>API Keys &amp; Webhooks</span>
+      </a>
+      <button type="button" class="w-menu-item" data-user-theme>
+        <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span>Switch Light / Dark</span>
+      </button>
+    </div>
+    <hr class="w-menu-sep">
+    <div class="w-menu-list">
+      <a href="auth.html" class="w-menu-item w-menu-item-danger">
+        <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="notif-popover" popover="auto" class="w-popover w-popover-anchored">
+    <div class="w-notif-head">
+      <p class="w-label" data-notif-title>Notifications (2)</p>
+      <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-notif-clear>Mark All Read</button>
+    </div>
+    <p class="w-card-sub" data-notif-empty hidden>All caught up. No unread notifications.</p>
+    <div class="w-activity-list">
+      <div class="w-activity-row">
+        <img class="w-avatar w-avatar-sm" src="assets/img/avatar-2.svg" alt="Arjun" width="24" height="24">
+        <div>
+          <p class="w-card-title w-text-xs">Arjun moved Natverk Web App</p>
+          <p class="w-card-sub">In Progress &rarr; In Review &middot; 8m ago</p>
+        </div>
+      </div>
+      <div class="w-activity-row">
+        <img class="w-avatar w-avatar-sm" src="assets/img/avatar-4.svg" alt="Nadia" width="24" height="24">
+        <div>
+          <p class="w-card-title w-text-xs">Nadia completed Affitto Branding</p>
+          <p class="w-card-sub">5/5 checklist items done &middot; 1h ago</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="popover-playground-demo" popover="auto" class="w-popover w-popover-anchored">
+    <div focusgroup="menu nomemory" class="w-menu-list" aria-label="Sample popover actions">
+      <button type="button" class="w-menu-item" data-demo-toast="Filtered by active sprint">Filter by active sprint</button>
+      <button type="button" class="w-menu-item" data-demo-toast="Exported token JSON">Export token JSON</button>
+    </div>
+  </div>
+
+  <dialog id="dialog-playground-demo" class="w-dialog" closedby="any" aria-labelledby="pg-dialog-title">
+    <header class="w-dialog-head">
+      <h2 id="pg-dialog-title" class="w-dialog-title">Sample Native Modal</h2>
+      <button type="button" class="w-icon-btn" data-dialog-close aria-label="Close modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <p class="w-card-sub">This modal uses the native <code>&lt;dialog&gt;</code> top layer with <code>closedby="any"</code> and automatic focus return on Escape.</p>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Close</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close data-demo-toast="Sample modal action confirmed">Confirm</button>
+    </footer>
+  </dialog>
+
+  <!-- Basic / Small Modal (24rem) -->
+  <dialog id="dialog-modal-sm" class="w-dialog w-dialog-sm" closedby="any" aria-labelledby="modal-sm-title">
+    <header class="w-dialog-head">
+      <h2 id="modal-sm-title" class="w-dialog-title">Quick Confirmation</h2>
+      <button type="button" class="w-icon-btn" data-dialog-close aria-label="Close basic modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <p class="w-card-sub">Compact <code>w-dialog-sm</code> (24rem) for short confirmations, quick prompts, and single-step acknowledgments.</p>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close data-demo-toast="Quick confirmation saved">Confirm</button>
+    </footer>
+  </dialog>
+
+  <!-- Medium Modal (42rem) -->
+  <dialog id="dialog-modal-md" class="w-dialog w-dialog-md" closedby="any" aria-labelledby="modal-md-title">
+    <header class="w-dialog-head">
+      <h2 id="modal-md-title" class="w-dialog-title">Project Configuration</h2>
+      <button type="button" class="w-icon-btn" data-dialog-close aria-label="Close medium modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <p class="w-card-sub">Medium <code>w-dialog-md</code> (42rem) fits comfortable 2-column settings and multi-field forms.</p>
+      <div class="w-form-grid">
+        <div class="w-field">
+          <label for="pg-md-name" class="w-label">Project name</label>
+          <input id="pg-md-name" class="w-input" type="text" value="Ginko Mobile App" autocomplete="off">
+        </div>
+        <div class="w-field">
+          <label for="pg-md-env" class="w-label">Environment</label>
+          <select id="pg-md-env" class="w-select">
+            <option value="prod" selected>Production</option>
+            <option value="staging">Staging</option>
+            <option value="sandbox">Sandbox</option>
+          </select>
+        </div>
+      </div>
+      <div class="w-field">
+        <label for="pg-md-notes" class="w-label">Deployment notes</label>
+        <textarea id="pg-md-notes" class="w-textarea" placeholder="Add release summary or reviewer notes…"></textarea>
+      </div>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close data-demo-toast="Project configuration updated">Save Changes</button>
+    </footer>
+  </dialog>
+
+  <!-- Large Modal (56rem) -->
+  <dialog id="dialog-modal-lg" class="w-dialog w-dialog-lg" closedby="any" aria-labelledby="modal-lg-title">
+    <header class="w-dialog-head">
+      <div>
+        <h2 id="modal-lg-title" class="w-dialog-title">Sprint Release Overview</h2>
+        <p class="w-card-sub">Large <code>w-dialog-lg</code> (56rem) for comparative previews, KPI summaries, and embedded data tables.</p>
+      </div>
+      <button type="button" class="w-icon-btn" data-dialog-close aria-label="Close large modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <div class="w-feed-stats">
+        <article class="w-metric-tile" data-tint="lilac">
+          <p class="w-metric-tile-label">Sprint Readiness</p>
+          <p class="w-metric-tile-value">92%</p>
+          <p class="w-metric-tile-delta">11 of 12 deliverables verified</p>
+        </article>
+        <article class="w-metric-tile" data-tint="mint">
+          <p class="w-metric-tile-label">Contrast &amp; Geometry</p>
+          <p class="w-metric-tile-value">100%</p>
+          <p class="w-metric-tile-delta">Zero overflow across 25 renders</p>
+        </article>
+      </div>
+      <div class="w-table-card">
+        <div class="w-table-wrapper">
+          <table class="w-table">
+            <caption>Release checklist items</caption>
+            <thead>
+              <tr><th scope="col">Module</th><th scope="col">Owner</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Module">Design Tokens v2</td><td data-label="Owner">Hana Kim</td><td data-label="Status"><span class="w-status-pill" data-tint="mint">Approved</span></td></tr>
+              <tr><td data-label="Module">Activities Feed</td><td data-label="Owner">Arjun Mehta</td><td data-label="Status"><span class="w-status-pill" data-tint="blue">Verified</span></td></tr>
+              <tr><td data-label="Module">Multi-Level Sidebar</td><td data-label="Owner">Brooklyn Simmons</td><td data-label="Status"><span class="w-status-pill" data-tint="lilac">In Review</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Close</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close data-demo-toast="Release overview approved">Approve Release</button>
+    </footer>
+  </dialog>
+
+  <!-- Fullscreen Modal (100vw x 100dvh) -->
+  <dialog id="dialog-modal-full" class="w-dialog w-dialog-full" closedby="any" aria-labelledby="modal-full-title">
+    <header class="w-dialog-head">
+      <div class="w-inline-row">
+        <h2 id="modal-full-title" class="w-dialog-title">Fullscreen Document &amp; Token Editor</h2>
+        <span class="w-status-pill" data-tint="lilac"><span class="w-status-dot" aria-hidden="true"></span><span>w-dialog-full</span></span>
+      </div>
+      <button type="button" class="w-icon-btn" data-dialog-close aria-label="Close fullscreen modal">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <div class="w-playground-grid">
+        <div class="w-soft-panel">
+          <span class="w-label">Workspace Specification</span>
+          <div class="w-field">
+            <label for="pg-full-title" class="w-label">Release title</label>
+            <input id="pg-full-title" class="w-input" type="text" value="velo v2.4 Design System" autocomplete="off">
+          </div>
+          <div class="w-field">
+            <label for="pg-full-scope" class="w-label">Changelog summary</label>
+            <textarea id="pg-full-scope" class="w-textarea" placeholder="Document breaking changes, new tokens, or migration steps…">Added calibrated oklch pastel surfaces, 3-level sidebar tree, and full modal size matrix.</textarea>
+          </div>
+        </div>
+        <div class="w-soft-panel">
+          <span class="w-label">Modal Size Scale Reference</span>
+          <dl class="w-dl">
+            <div class="w-dl-row"><dt>Basic (Small)</dt><dd class="w-tabular">w-dialog-sm &middot; 24rem</dd></div>
+            <div class="w-dl-row"><dt>Normal (Default)</dt><dd class="w-tabular">w-dialog &middot; 32rem</dd></div>
+            <div class="w-dl-row"><dt>Medium</dt><dd class="w-tabular">w-dialog-md &middot; 42rem</dd></div>
+            <div class="w-dl-row"><dt>Large</dt><dd class="w-tabular">w-dialog-lg &middot; 56rem</dd></div>
+            <div class="w-dl-row"><dt>Fullscreen</dt><dd class="w-tabular">w-dialog-full &middot; 100vw &times; 100dvh</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Exit Fullscreen</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close data-demo-toast="Fullscreen changes published">Publish Changes</button>
+    </footer>
+  </dialog>
+
+  <!-- Sample Side Drawer -->
+  <dialog id="dialog-modal-drawer" class="w-drawer" closedby="any" aria-labelledby="modal-drawer-title">
+    <header class="w-dialog-head">
+      <div>
+        <span class="w-card-sub">w-drawer</span>
+        <h2 id="modal-drawer-title" class="w-dialog-title">Inspector Drawer</h2>
+      </div>
+      <button type="button" class="w-icon-btn" data-dialog-close aria-label="Close inspector drawer">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <dl class="w-dl">
+        <div class="w-dl-row"><dt>Component</dt><dd>dialog.w-drawer</dd></div>
+        <div class="w-dl-row"><dt>Width</dt><dd class="w-tabular">min(30rem, 100vw)</dd></div>
+        <div class="w-dl-row"><dt>Top Layer</dt><dd>Native .showModal()</dd></div>
+      </dl>
+      <div class="w-soft-panel">
+        <span class="w-label">Behavior</span>
+        <p class="w-card-sub">Slides cleanly from the inline-end edge with focus trapping and automatic Escape key return.</p>
+      </div>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Close</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close data-demo-toast="Drawer action applied">Apply</button>
+    </footer>
+  </dialog>
+
+  <dialog id="dialog-confirm-delete" class="w-dialog" closedby="any" aria-labelledby="confirm-del-title">
+    <header class="w-dialog-head">
+      <h2 id="confirm-del-title" class="w-dialog-title">Confirm Permanent Action</h2>
+      <button type="button" class="w-icon-btn" data-dialog-close aria-label="Close confirmation">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <div class="w-alert" data-tint="rose" role="alert">
+        <strong>Irreversible action:</strong> This will revoke active tokens and archive sample records.
+      </div>
+      <div class="w-field">
+        <label for="confirm-delete-input" class="w-label">Type <code>DELETE</code> to confirm</label>
+        <input id="confirm-delete-input" class="w-input" type="text" placeholder="DELETE" data-confirm-phrase="DELETE" data-confirm-target="confirm-delete-submit" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-dialog-close>Cancel</button>
+      <button type="button" id="confirm-delete-submit" class="w-btn w-btn-danger" disabled data-dialog-close data-demo-toast="Destructive action confirmed">Delete Resource</button>
+    </footer>
+  </dialog>
+
+  <dialog id="velo-cmdk" class="w-cmdk" closedby="any" aria-label="Command palette">
+    <div class="w-cmdk-search-row">
+      <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="velo-cmdk-input" class="w-cmdk-input" type="text" placeholder="Jump to page or run action…" autocomplete="off">
+      <kbd class="w-kbd">Esc</kbd>
+    </div>
+    <div class="w-cmdk-list">
+      <button type="button" class="w-cmdk-item" data-cmd-action="create-task"><span>+ Create new task on board</span><span class="w-kbd">Action</span></button>
+      <button type="button" class="w-cmdk-item" data-cmd-action="toggle-theme"><span>Switch Light / Dark theme</span><span class="w-kbd">Theme</span></button>
+      <button type="button" class="w-cmdk-item" data-cmd-action="toggle-density"><span>Toggle Comfortable / Compact density</span><span class="w-kbd">Density</span></button>
+      <button type="button" class="w-cmdk-item" data-href="index.html"><span>Go to Tasks Board</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="activities.html"><span>Go to Workspace Activities</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="overview.html"><span>Go to Dashboard Overview</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="accounting.html"><span>Go to Accounting &amp; Ledger</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="tax.html"><span>Go to Tax &amp; e-Faktur</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="expense.html"><span>Go to Expense &amp; Corporate Cards</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="pay.html"><span>Go to Payments &amp; Disbursement (Pay)</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="capital.html"><span>Go to Working Capital &amp; Financing</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="hr.html"><span>Go to HR &amp; Payroll</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="flex.html"><span>Go to Flex Benefits &amp; EWA</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="university.html"><span>Go to Academy &amp; LMS</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="crm.html"><span>Go to CRM &amp; Omnichannel</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="commerce.html"><span>Go to POS &amp; Commerce</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="omnichannel.html"><span>Go to Omnichannel Store &amp; OMS</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="sign.html"><span>Go to Digital Sign &amp; e-Meterai</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="workplace.html"><span>Go to Workplace &amp; Workflow Builder</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="erp.html"><span>Go to Enterprise ERP Control Tower</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="calendar.html"><span>Go to Calendar &amp; Schedule</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="records.html"><span>Go to Team &amp; Clients Table</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="settings.html"><span>Go to Settings &amp; States</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="components.html"><span>Go to UI Kit &amp; Token Catalog</span><span class="w-kbd">Docs</span></button>
+      <button type="button" class="w-cmdk-item" data-href="auth.html"><span>Go to Auth Views</span><span class="w-kbd">Page</span></button>
+      <button type="button" class="w-cmdk-item" data-href="errors.html"><span>Go to System &amp; Error Pages</span><span class="w-kbd">Page</span></button>
+      <p id="velo-cmdk-empty" class="w-card-sub" style="padding: 1rem;" hidden>No matching pages or actions.</p>
+    </div>
+  </dialog>
+<!-- ── Floating Theme Settings Trigger & Offcanvas Drawer ── -->
+  <dialog id="dialog-theme-customizer" class="w-drawer" closedby="any" aria-labelledby="theme-customizer-title">
+    <header class="w-dialog-head">
+      <div>
+        <span class="w-card-sub">Appearance</span>
+        <h2 id="theme-customizer-title" class="w-dialog-title">Theme Settings</h2>
+      </div>
+      <button type="button" class="w-btn-icon" data-dialog-close aria-label="Close theme settings">
+        <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="w-dialog-body">
+      <section class="w-theme-section" aria-label="Surface style">
+        <span class="w-label">Surface Style</span>
+        <div class="w-theme-option-list">
+          <button type="button" class="w-theme-option" data-surface-pick="default" aria-pressed="true">
+            <span class="w-theme-thumb w-theme-thumb-default" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Default</span>
+              <span class="w-theme-option-sub">Clean solid neutral</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="w-theme-option" data-surface-pick="glass" aria-pressed="false">
+            <span class="w-theme-thumb w-theme-thumb-glass" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Aura Glass</span>
+              <span class="w-theme-option-sub">Seamless frosted pastel glow</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="w-theme-option" data-surface-pick="apple" aria-pressed="false">
+            <span class="w-theme-thumb w-theme-thumb-apple" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Apple HIG</span>
+              <span class="w-theme-option-sub">macOS vibrancy, SF type &amp; System Blue</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="w-theme-option" data-surface-pick="brutal" aria-pressed="false">
+            <span class="w-theme-thumb w-theme-thumb-brutal" aria-hidden="true">
+              <span class="w-theme-thumb-rail"></span>
+              <span class="w-theme-thumb-card"><span class="w-theme-thumb-bar"></span><span class="w-theme-thumb-bar-sm"></span></span>
+            </span>
+            <span class="w-theme-option-meta">
+              <span class="w-theme-option-title">Neo-Brutalism</span>
+              <span class="w-theme-option-sub">Bold 2px ink, hard shadow &amp; pop yellow</span>
+            </span>
+            <svg class="w-icon w-icon-xs w-theme-option-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="w-theme-section" aria-label="Color mode">
+        <span class="w-label">Color Mode</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-theme-pick="system" aria-pressed="true">
+            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>Auto</span>
+          </button>
+          <button type="button" class="w-theme-choice" data-theme-pick="light" aria-pressed="false">
+            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="w-theme-choice" data-theme-pick="dark" aria-pressed="false">
+            <svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Dark</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="w-theme-section" aria-label="Layout density">
+        <span class="w-label">Layout Density</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-density-pick="comfortable" aria-pressed="true">Comfortable</button>
+          <button type="button" class="w-theme-choice" data-density-pick="compact" aria-pressed="false">Compact</button>
+        </div>
+      </section>
+      <section class="w-theme-section" aria-label="Language">
+        <span class="w-label" data-i18n="theme.language">Language / Bahasa</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-lang-pick="en" aria-pressed="true">English</button>
+          <button type="button" class="w-theme-choice" data-lang-pick="id" aria-pressed="false">Indonesia</button>
+        </div>
+      </section>
+
+      <section class="w-theme-section" aria-label="Layout settings">
+        <span class="w-label" data-i18n="theme.width">Content Width</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-layout-width-pick="fullwidth" aria-pressed="true" data-i18n="theme.width.full">Full</button>
+          <button type="button" class="w-theme-choice" data-layout-width-pick="container" aria-pressed="false" data-i18n="theme.width.container">Container</button>
+          <button type="button" class="w-theme-choice" data-layout-width-pick="boxed" aria-pressed="false" data-i18n="theme.width.boxed">Boxed</button>
+        </div>
+
+        <span class="w-label" data-i18n="theme.navPos">Sidebar Side</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-nav-pos-pick="left" aria-pressed="true" data-i18n="theme.navPos.left">Left</button>
+          <button type="button" class="w-theme-choice" data-nav-pos-pick="right" aria-pressed="false" data-i18n="theme.navPos.right">Right</button>
+        </div>
+
+        <span class="w-label" data-i18n="theme.footer">Footer Bar</span>
+        <div class="w-theme-choice-grid">
+          <button type="button" class="w-theme-choice" data-footer-pick="visible" aria-pressed="true" data-i18n="theme.footer.show">Shown</button>
+          <button type="button" class="w-theme-choice" data-footer-pick="hidden" aria-pressed="false" data-i18n="theme.footer.hide">Hidden</button>
+        </div>
+      </section>
+    </div>
+    <footer class="w-dialog-foot">
+      <button type="button" class="w-btn w-btn-secondary" data-theme-reset data-i18n="theme.reset">Reset to Default</button>
+      <button type="button" class="w-btn w-btn-primary" data-dialog-close>Done</button>
+    </footer>
+  </dialog>
+</body>
+</html>

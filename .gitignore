@@ -1,0 +1,30 @@
+# Verification & generated artifacts
+.verify-artifacts/
+
+# Dependencies & logs
+node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Temporary & scratch files
+tmp/
+*.tmp
+scratch_*
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
