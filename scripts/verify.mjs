@@ -1669,6 +1669,48 @@ async function runBrowserAudit() {
     }
     console.log('[PASS] Apple HIG runtime audit (mobile touch targets >=44px, reduced-transparency, 23-page Light/Dark contrast, screenshots)');
 
+    // Aura Glass Mobile Drawer & Topbar Audit (Light & Dark, 390x844)
+    for (const theme of ['light', 'dark']) {
+      const gmCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const gmp = await gmCtx.newPage();
+      await gmp.goto(`${baseUrl}/index.html`, { waitUntil: 'load' });
+      await gmp.evaluate((t) => {
+        document.documentElement.setAttribute('data-surface', 'glass');
+        document.documentElement.setAttribute('data-theme', t);
+      }, theme);
+      await gmp.click('[data-mobile-menu]');
+      await gmp.waitForTimeout(320);
+      const glassMobile = await gmp.evaluate(() => {
+        const parseAlpha = (colorStr) => {
+          const m = colorStr.match(/rgba?\([^,]+,[^,]+,[^,]+(?:,\s*([\d.]+))?\)/);
+          if (m) return m[1] === undefined ? 1 : Number(m[1]);
+          const ok = colorStr.match(/oklab\([^/]+\/\s*([\d.]+)\)/);
+          if (ok) return Number(ok[1]);
+          return 1;
+        };
+        const sb = getComputedStyle(document.querySelector('.w-sidebar'));
+        const tb = getComputedStyle(document.querySelector('.w-topbar'));
+        const bd = getComputedStyle(document.querySelector('.w-sidebar-backdrop'));
+        return {
+          sidebarBg: sb.backgroundColor,
+          sidebarAlpha: parseAlpha(sb.backgroundColor),
+          sidebarBlur: sb.backdropFilter,
+          topbarBg: tb.backgroundColor,
+          topbarAlpha: parseAlpha(tb.backgroundColor),
+          backdropBlur: bd.backdropFilter,
+        };
+      });
+      assert.ok(glassMobile.sidebarAlpha >= 0.88, `Glass mobile ${theme} .w-sidebar alpha (${glassMobile.sidebarAlpha}, ${glassMobile.sidebarBg}) must be >= 0.88`);
+      assert.ok(glassMobile.topbarAlpha >= 0.84, `Glass mobile ${theme} .w-topbar alpha (${glassMobile.topbarAlpha}, ${glassMobile.topbarBg}) must be >= 0.84`);
+      assert.ok(glassMobile.sidebarBlur.includes('blur('), `Glass mobile ${theme} .w-sidebar must keep backdrop-filter blur`);
+      assert.ok(glassMobile.backdropBlur.includes('blur('), `Glass mobile ${theme} .w-sidebar-backdrop must apply backdrop-filter blur`);
+      if (!NO_SHOTS) {
+        await gmp.screenshot({ path: path.join(ARTIFACTS, `glass-mobile-${theme}.png`), fullPage: false });
+      }
+      await gmCtx.close();
+    }
+    console.log('[PASS] Aura Glass mobile drawer & topbar audit (Light/Dark opacity >= 0.88/0.84 + backdrop blur)');
+
     console.log('[PASS] Interactive E2E suite (sidebar, filters, card ⋮ menu, Ctrl+K arrow+Enter, modal, drawer, table numeric sort, settings, components playground, all-buttons + typography + file:// gate)');
     } catch (e2eErr) {
       console.error(`[FAIL] E2E interactive suite: ${e2eErr.stack || e2eErr.message}`);

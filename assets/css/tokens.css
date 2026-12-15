@@ -123,7 +123,9 @@
     --glass-chrome-edge: rgba(255, 255, 255, 0.68);
     --glass-control-bg: rgba(255, 255, 255, 0.46);
     --glass-surface-bg: rgba(255, 255, 255, 0.54);
-    --glass-surface-strong: rgba(255, 255, 255, 0.56);
+    --glass-surface-strong: rgba(255, 255, 255, 0.88);
+    --glass-drawer-bg: rgba(250, 251, 255, 0.92);
+    --glass-drawer-scrim: rgba(20, 22, 44, 0.34);
     --glass-pill-active: rgba(255, 255, 255, 0.78);
     --glass-edge: rgba(255, 255, 255, 0.84);
     --glass-border: rgba(112, 122, 174, 0.22);
@@ -330,7 +332,9 @@
     --glass-chrome-edge: rgba(255, 255, 255, 0.11);
     --glass-control-bg: rgba(28, 34, 52, 0.50);
     --glass-surface-bg: rgba(22, 28, 44, 0.54);
-    --glass-surface-strong: rgba(22, 28, 44, 0.60);
+    --glass-surface-strong: rgba(22, 28, 44, 0.88);
+    --glass-drawer-bg: rgba(18, 22, 36, 0.92);
+    --glass-drawer-scrim: rgba(4, 6, 16, 0.62);
     --glass-pill-active: rgba(42, 50, 74, 0.76);
     --glass-edge: rgba(255, 255, 255, 0.16);
     --glass-border: rgba(156, 168, 212, 0.20);
@@ -987,6 +991,7 @@
       --glass-chrome-bg: var(--bg-canvas);
       --glass-surface-bg: var(--bg-surface);
       --glass-surface-strong: var(--bg-surface);
+      --glass-drawer-bg: var(--bg-surface);
       --glass-control-bg: var(--bg-surface);
       --glass-panel-bg: var(--bg-surface-subtle);
       --glass-input-bg: var(--bg-input);

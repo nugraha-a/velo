@@ -64,7 +64,7 @@
     color: var(--text-primary);
   }
 
-  .w-btn-secondary:hover:not(:disabled) {
+  .w-btn-secondary:hover:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
     background-color: var(--bg-surface-subtle);
     border-color: var(--border-control-hover);
   }
@@ -193,6 +193,10 @@
 
   :root[data-density="compact"] .w-btn {
     padding: 0.25rem 0.75rem;
+  }
+
+  :root[data-density="compact"] .w-btn-xs {
+    min-block-size: 1.5rem;
   }
 
   :root[data-density="compact"] .w-btn-sm {
@@ -1842,10 +1846,23 @@
     background-color: var(--status-danger-bg);
   }
 
+  .w-input[data-valid="true"],
+  .w-select[data-valid="true"],
+  .w-textarea[data-valid="true"] {
+    border-color: var(--status-success-fg);
+    background-color: var(--status-success-bg);
+  }
+
   .w-field-error {
     font-size: var(--text-xs);
     font-weight: 500;
     color: var(--status-danger-fg);
+  }
+
+  .w-field-success {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--status-success-fg);
   }
 
   .w-field-error[hidden] {
@@ -2867,7 +2884,7 @@
     background-color: var(--bg-table-head);
   }
 
-  .w-soft-panel :is(.w-input, .w-select, .w-textarea, .w-btn-secondary, .w-accordion, .w-step-panel, .w-code-block) {
+  .w-soft-panel :is(.w-input, .w-select, .w-textarea, .w-btn-secondary:not([aria-pressed="true"]):not([aria-selected="true"]), .w-accordion, .w-step-panel, .w-code-block) {
     background-color: var(--bg-surface);
   }
 
@@ -2875,7 +2892,7 @@
     background-color: var(--glass-panel-bg);
   }
 
-  :root[data-surface="glass"] .w-soft-panel :is(.w-input, .w-select, .w-textarea, .w-btn-secondary, .w-accordion, .w-step-panel, .w-code-block) {
+  :root[data-surface="glass"] .w-soft-panel :is(.w-input, .w-select, .w-textarea, .w-btn-secondary:not([aria-pressed="true"]):not([aria-selected="true"]), .w-accordion, .w-step-panel, .w-code-block) {
     background-color: var(--glass-surface-strong);
   }
 
@@ -3942,8 +3959,8 @@
   :root[data-surface="glass"] :is(.w-card, .w-table-card, .w-board-bar, .w-column, .w-settings-nav) {
     background-color: var(--glass-surface-bg);
     background-image: var(--glass-sheen);
-    backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
     border-color: var(--glass-edge);
     box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
   }
@@ -3951,8 +3968,8 @@
   :root[data-surface="glass"] :is([popover].w-popover, dialog.w-dialog, dialog.w-drawer, dialog.w-cmdk, .w-theme-fab) {
     background-color: var(--glass-surface-strong);
     background-image: var(--glass-sheen);
-    backdrop-filter: blur(28px) saturate(185%);
     -webkit-backdrop-filter: blur(28px) saturate(185%);
+    backdrop-filter: blur(28px) saturate(185%);
     border: 1px solid var(--glass-edge);
     box-shadow: var(--glass-overlay-shadow);
   }
@@ -4019,7 +4036,7 @@
     box-shadow: inset 0 1px 0 var(--glass-highlight);
   }
 
-  :root[data-surface="glass"] .w-btn-secondary:hover:not(:disabled) {
+  :root[data-surface="glass"] .w-btn-secondary:hover:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
     background-color: var(--glass-item-active);
   }
 
@@ -4115,8 +4132,8 @@
     :root[data-surface="glass"] .w-select::picker(select) {
       background-color: var(--glass-surface-strong);
       background-image: var(--glass-sheen);
-      backdrop-filter: blur(28px) saturate(185%);
       -webkit-backdrop-filter: blur(28px) saturate(185%);
+      backdrop-filter: blur(28px) saturate(185%);
       border: 1px solid var(--glass-edge);
       border-radius: var(--radius-lg);
       box-shadow: var(--glass-overlay-shadow);
@@ -4194,8 +4211,8 @@
     color: var(--text-primary);
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius-pill);
-    backdrop-filter: blur(26px) saturate(180%);
     -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
     box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-overlay-shadow);
   }
 
@@ -4265,7 +4282,7 @@
     box-shadow: var(--apple-btn-secondary-shadow);
   }
 
-  :root[data-surface="apple"] .w-btn-secondary:hover:not(:disabled) {
+  :root[data-surface="apple"] .w-btn-secondary:hover:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
     background-color: var(--apple-btn-secondary-hover);
     border-color: var(--apple-btn-secondary-border-hover);
   }
@@ -4581,8 +4598,8 @@
 
   :root[data-surface="apple"] [popover].w-popover {
     background-color: var(--apple-popover-bg);
-    backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     box-shadow: inset 0 1px 0 var(--apple-specular), var(--apple-shadow-float);
@@ -4715,8 +4732,8 @@
   :root[data-surface="apple"] .w-theme-fab {
     border-radius: var(--radius-md);
     background-color: var(--apple-popover-bg);
-    backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid var(--border-subtle);
     box-shadow: inset 0 1px 0 var(--apple-specular), var(--apple-shadow-float);
   }
@@ -4728,8 +4745,8 @@
 
   :root[data-surface="apple"] dialog.w-cmdk[open]::backdrop {
     background-color: var(--apple-backdrop);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   :root[data-surface="apple"] .w-dialog-head {
@@ -4799,8 +4816,8 @@
   :root[data-surface="apple"] dialog.w-cmdk {
     inline-size: min(40rem, calc(100vw - 2rem));
     background-color: var(--apple-popover-bg);
-    backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-xl);
     box-shadow: inset 0 1px 0 var(--apple-specular), var(--apple-shadow-sheet);
@@ -4894,8 +4911,8 @@
     :root[data-surface="apple"] .w-select::picker(select) {
       background-color: var(--apple-popover-bg);
       background-image: none;
-      backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--apple-shadow-float);
@@ -4947,6 +4964,16 @@
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--status-danger-fg) 22%, transparent);
   }
 
+  :root[data-surface="apple"] :is(.w-input, .w-select, .w-textarea)[data-valid="true"] {
+    border-color: var(--status-success-fg);
+    background-color: var(--status-success-bg);
+  }
+
+  :root[data-surface="apple"] :is(.w-input, .w-select, .w-textarea)[data-valid="true"]:focus {
+    border-color: var(--status-success-fg);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--status-success-fg) 22%, transparent);
+  }
+
   :root[data-surface="apple"] :is(.w-input, .w-select, .w-textarea):focus {
     outline: 2px solid transparent;
     outline-offset: 2px;
@@ -4966,8 +4993,8 @@
     align-items: center;
     border-radius: 1rem;
     background-color: var(--apple-notif-bg);
-    backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
     color: var(--text-primary);
     border: 1px solid var(--apple-notif-border);
     box-shadow: var(--apple-notif-shadow);
@@ -5163,8 +5190,8 @@
       .w-toast,
       .w-select::picker(select)
     ) {
-      backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 
@@ -5274,6 +5301,20 @@
   :root[data-surface="brutal"] :is(.w-input, .w-select, .w-textarea):not(:disabled):not([aria-disabled="true"]) {
     border: 2px solid var(--border-strong);
     box-shadow: var(--brutal-shadow-sm);
+  }
+
+  :root[data-surface="brutal"] :is(.w-input, .w-select, .w-textarea):is([aria-invalid="true"], :user-invalid) {
+    border-color: var(--status-danger-fg);
+    background-color: var(--status-danger-bg);
+  }
+
+  :root[data-surface="brutal"] :is(.w-input, .w-select, .w-textarea)[data-valid="true"] {
+    border-color: var(--status-success-fg);
+    background-color: var(--status-success-bg);
+  }
+
+  :root[data-surface="brutal"] :is(.w-input, .w-select) {
+    padding-block: 0.3125rem;
   }
 
   :root[data-surface="brutal"] :is(.w-input, .w-textarea):read-only:not(:disabled) {

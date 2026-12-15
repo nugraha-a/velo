@@ -1336,16 +1336,16 @@
   }
 
   :root[data-surface="glass"] :is(.w-entity-bar, .w-checkout-sim, .w-slider-calc, .w-totals-box, .w-kanban-col, .w-kds-ticket, .w-course-card, .w-channel-card, .w-context-panel, .w-flow-node, .w-sig-typed, .w-acc-context-bar, .w-acc-aging-card, .w-acc-bank-card, .w-acc-recon-summary, .w-acc-recon-pane) {
-    backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
     background-color: var(--glass-surface-bg);
     border-color: var(--glass-edge);
   }
 
   @media (prefers-reduced-transparency: reduce) {
     :root[data-surface="glass"] :is(.w-entity-bar, .w-checkout-sim, .w-slider-calc, .w-totals-box, .w-kanban-col, .w-kds-ticket, .w-course-card, .w-channel-card, .w-context-panel, .w-flow-node, .w-sig-typed, .w-acc-context-bar, .w-acc-aging-card, .w-acc-bank-card, .w-acc-recon-summary, .w-acc-recon-pane) {
-      backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 
