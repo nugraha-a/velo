@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    velo Enterprise Module Primitives — 100% Token-Driven & Theme-Agnostic
    ========================================================================== */
 
@@ -53,9 +53,19 @@
 
   .w-kit-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--grid-gap);
-    align-items: start;
+    align-items: stretch;
+  }
+
+  .w-kit-grid > :is(.w-card, .w-soft-panel) {
+    block-size: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .w-kit-grid > .w-card > :is(.w-soft-panel, .w-accordion, .w-step-panel) {
+    flex: 1;
   }
 
   .w-table-wrap {
@@ -67,23 +77,39 @@
     inline-size: 100%;
   }
 
+  .w-tree-table .w-col-num {
+    white-space: nowrap;
+  }
+
   /* ── Button Group & Split Action Button ── */
   .w-btn-group {
     display: inline-flex;
     align-items: stretch;
     border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-control);
   }
 
   .w-btn-group > .w-btn {
     border: 0;
     border-radius: 0;
     box-shadow: none;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .w-btn-group > .w-btn:hover:not(:disabled) {
+    background-color: var(--bg-surface-subtle);
+  }
+
+  .w-btn-group > .w-btn[aria-pressed="true"],
+  .w-btn-group > .w-btn[aria-selected="true"] {
+    background-color: var(--cta-bg);
+    color: var(--cta-fg);
   }
 
   .w-btn-group > .w-btn + .w-btn {
-    border-inline-start: 1px solid var(--border-strong);
+    border-inline-start: 1px solid var(--border-control);
   }
 
   .w-split-btn {
@@ -110,10 +136,21 @@
     display: flex;
     align-items: center;
     background-color: var(--bg-input);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-md);
     overflow: hidden;
     transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .w-input-affix:hover:not(:has(:disabled)) {
+    border-color: var(--border-control-hover);
+  }
+
+  .w-input-affix:has(:disabled) {
+    background-color: var(--bg-disabled);
+    border-color: var(--border-subtle);
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   .w-input-affix:focus-within {
@@ -143,23 +180,30 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--text-secondary);
-    background-color: var(--bg-surface-subtle);
+    background-color: var(--bg-table-head);
     align-self: stretch;
-    border-inline-end: 1px solid var(--border-subtle);
+    border-inline-end: 1px solid var(--border-control);
   }
 
   .w-affix-addon-end {
     border-inline-end: 0;
-    border-inline-start: 1px solid var(--border-subtle);
+    border-inline-start: 1px solid var(--border-control);
   }
 
   .w-stepper-input {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-md);
-    background-color: var(--bg-surface);
+    background-color: var(--bg-input);
     overflow: hidden;
+  }
+
+  .w-stepper-input:has(:disabled) {
+    background-color: var(--bg-disabled);
+    border-color: var(--border-subtle);
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   .w-stepper-btn {
@@ -169,22 +213,27 @@
     inline-size: 2.125rem;
     block-size: 2.125rem;
     border: 0;
-    background-color: transparent;
+    background-color: var(--bg-table-head);
     color: var(--text-primary);
     font-size: var(--text-base);
     font-weight: 600;
     cursor: pointer;
   }
 
-  .w-stepper-btn:hover {
+  .w-stepper-btn:hover:not(:disabled) {
     background-color: var(--bg-surface-subtle);
+  }
+
+  .w-stepper-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .w-stepper-val {
     inline-size: 2.75rem;
     text-align: center;
     border: 0;
-    border-inline: 1px solid var(--border-subtle);
+    border-inline: 1px solid var(--border-control);
     background-color: transparent;
     color: var(--text-primary);
     font-size: var(--text-sm);
@@ -193,10 +242,22 @@
     padding-block: 0.25rem;
   }
 
-  @media (max-width: 63.99rem), (pointer: coarse) {
+  @media (max-width: 39.99rem) {
+    .w-kit-nav-btn {
+      min-block-size: 2.125rem;
+      padding: 0.3125rem 0.625rem;
+      font-size: var(--text-xs);
+    }
+
+    .w-input-affix,
+    .w-stepper-input {
+      min-block-size: 2.25rem;
+      font-size: var(--text-base);
+    }
+
     .w-stepper-btn {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
+      inline-size: 2.125rem;
+      block-size: 2.125rem;
     }
   }
 
@@ -517,7 +578,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
-    padding: 1.125rem;
+    padding: 1rem;
     border-radius: var(--radius-lg);
     background-color: var(--cta-bg);
     color: var(--cta-fg);
@@ -681,7 +742,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
-    padding: 1.125rem;
+    padding: 1rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
     background-color: var(--bg-surface-subtle);

@@ -62,13 +62,13 @@
     --density: comfortable;
     --shell-pad: 1.5rem;
     --col-pad: 0.875rem;
-    --card-pad: 1.0625rem;
+    --card-pad: 1rem;
     --card-gap: 0.75rem;
     --grid-gap: 1rem;
     --row-pad-y: 0.75rem;
-    --control-h: 2.375rem;   /* 38px desktop, bumped to 44px on coarse/mobile */
+    --control-h: 2.25rem;   /* 36px desktop, 32px compact, bumped to 44px on coarse/tablet/mobile */
     --sidebar-w: 14.5rem;    /* 232px */
-    --sidebar-rail-w: 4.75rem; /* 76px */
+    --sidebar-rail-w: 4.25rem; /* 68px */
     --topbar-h: 4rem;        /* 64px */
     --nav-pad-y: 0.5625rem;
 
@@ -134,7 +134,7 @@
     --glass-table-head: rgba(248, 249, 254, 0.50);
     --glass-table-foot: rgba(255, 255, 255, 0.44);
     --glass-table-hover: rgba(255, 255, 255, 0.52);
-    --glass-input-bg: rgba(255, 255, 255, 0.48);
+    --glass-input-bg: rgba(255, 255, 255, 0.72);
     --glass-panel-bg: rgba(255, 255, 255, 0.40);
     --glass-item-hover: rgba(255, 255, 255, 0.58);
     --glass-item-active: rgba(255, 255, 255, 0.80);
@@ -161,8 +161,9 @@
     --thumb-brutal-ink: #111111;
     --bg-column: #f9fafd;
     --bg-board-bar: #ffffff;
-    --bg-input: #f2f4f9;
+    --bg-input: var(--bg-surface);
     --bg-input-focus: #ffffff;
+    --bg-disabled: var(--bg-surface-subtle);
     --bg-sidebar-top: var(--bg-canvas);
     --bg-sidebar-mid: var(--bg-canvas);
     --bg-sidebar-bottom: var(--bg-canvas);
@@ -175,6 +176,8 @@
     --text-faint: #646c84;
 
     --border-subtle: rgba(140, 148, 178, 0.22);
+    --border-control: #7c859e;
+    --border-control-hover: #5c657e;
     --border-strong: #cdd2e2;
     --border-focus: #4a23cc;
 
@@ -338,7 +341,7 @@
     --glass-table-head: rgba(18, 22, 34, 0.52);
     --glass-table-foot: rgba(18, 22, 34, 0.44);
     --glass-table-hover: rgba(255, 255, 255, 0.06);
-    --glass-input-bg: rgba(24, 30, 46, 0.48);
+    --glass-input-bg: rgba(22, 27, 44, 0.72);
     --glass-panel-bg: rgba(28, 35, 54, 0.40);
     --glass-item-hover: rgba(255, 255, 255, 0.09);
     --glass-item-active: rgba(255, 255, 255, 0.14);
@@ -374,8 +377,9 @@
     --target-ring: rgba(156, 134, 255, 0.28);
     --bg-column: #151924;
     --bg-board-bar: #1a1f2d;
-    --bg-input: #1e2434;
+    --bg-input: var(--bg-surface);
     --bg-input-focus: #242b3d;
+    --bg-disabled: var(--bg-surface-subtle);
     --bg-sidebar-top: var(--bg-canvas);
     --bg-sidebar-mid: var(--bg-canvas);
     --bg-sidebar-bottom: var(--bg-canvas);
@@ -388,6 +392,8 @@
     --text-faint: #9099b2;
 
     --border-subtle: rgba(148, 160, 198, 0.14);
+    --border-control: #6b7694;
+    --border-control-hover: #8a95b4;
     --border-strong: #394159;
     --border-focus: #9c86ff;
 
@@ -489,6 +495,15 @@
     --icon-stroke: 1.55;
     --tracking-display: -0.022em;
     --tracking-heading: -0.01em;
+    --border-control: rgba(72, 82, 138, 0.46);
+    --border-control-hover: rgba(72, 82, 138, 0.68);
+    --bg-disabled: rgba(226, 230, 242, 0.52);
+  }
+
+  :root[data-theme="dark"][data-surface="glass"] {
+    --border-control: rgba(176, 190, 232, 0.44);
+    --border-control-hover: rgba(176, 190, 232, 0.68);
+    --bg-disabled: rgba(36, 42, 62, 0.48);
   }
 
   /* ── Apple HIG Surface Variant (Light — macOS Sequoia / Finder / System Settings) ── */
@@ -507,8 +522,6 @@
     --radius-lg: 0.6875rem;
     --radius-xl: 0.75rem;
     --radius-pill: 980px;
-    --control-h: 2rem;
-    --topbar-h: 3.25rem;
 
     --brand: #0066cc;
     --brand-hover: #0055b3;
@@ -556,7 +569,10 @@
     --text-faint: #65656b;
 
     --border-subtle: rgba(60, 60, 67, 0.12);
+    --border-control: #76767b;
+    --border-control-hover: #545458;
     --border-strong: rgba(60, 60, 67, 0.22);
+    --bg-disabled: #e5e5ea;
 
     --apple-sidebar-bg: #f2f2f7;
     --apple-chrome-bg: rgba(248, 248, 250, 0.88);
@@ -655,7 +671,10 @@
     --text-faint: #a5a5ab;
 
     --border-subtle: rgba(84, 84, 88, 0.42);
+    --border-control: #8e8e93;
+    --border-control-hover: #aeaeb2;
     --border-strong: rgba(142, 142, 147, 0.34);
+    --bg-disabled: #3a3a3c;
 
     --apple-sidebar-bg: #222224;
     --apple-chrome-bg: rgba(30, 30, 32, 0.86);
@@ -715,8 +734,8 @@
     --radius-xs: 2px;
     --radius-sm: 4px;
     --radius-md: 4px;
-    --radius-lg: 6px;
-    --radius-xl: 6px;
+    --radius-lg: 4px;
+    --radius-xl: 4px;
     --radius-pill: 4px;
 
     --bg-canvas: #f5f0e1;
@@ -753,7 +772,10 @@
     --target-ring: rgba(29, 78, 216, 0.28);
 
     --border-subtle: #111111;
+    --border-control: #111111;
+    --border-control-hover: #111111;
     --border-strong: #111111;
+    --bg-disabled: #e5dec9;
     --brutal-ink: #111111;
     --brutal-shadow-sm: 2px 2px 0 0 #111111;
     --brutal-shadow: 4px 4px 0 0 #111111;
@@ -805,7 +827,10 @@
     --target-ring: rgba(255, 222, 0, 0.34);
 
     --border-subtle: #e8e2d0;
+    --border-control: #f5f0e1;
+    --border-control-hover: #ffde00;
     --border-strong: #f5f0e1;
+    --bg-disabled: #24242c;
     --brutal-ink: #f5f0e1;
     --brutal-shadow-sm: 2px 2px 0 0 #3f3f4c;
     --brutal-shadow: 4px 4px 0 0 #3f3f4c;
@@ -828,11 +853,41 @@
     --col-pad: 0.5625rem;
     --card-pad: 0.75rem;
     --card-gap: 0.5rem;
-    --grid-gap: 0.6875rem;
+    --grid-gap: 0.75rem;
     --row-pad-y: 0.4375rem;
     --control-h: 2rem;
     --topbar-h: 3.5rem;
     --nav-pad-y: 0.375rem;
+  }
+
+  /* Tablet (40rem–63.99rem): proportional controls, never 44px-bloated */
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    :root:root {
+      --shell-pad: 1.25rem;
+      --card-pad: 1rem;
+      --control-h: 2.25rem;
+    }
+
+    :root[data-density="compact"] {
+      --control-h: 2.125rem;
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) and (pointer: coarse) {
+    :root:root {
+      --control-h: 2.375rem;
+    }
+  }
+
+  /* Mobile (< 40rem): sleek 36px visual controls + 50px topbar (hit area >= 44px via ::after) */
+  @media (max-width: 39.99rem) {
+    :root:root {
+      --shell-pad: 0.75rem;
+      --card-pad: 0.75rem;
+      --topbar-h: 3.125rem;
+      --control-h: 2.25rem;
+      --text-page-title: clamp(1.125rem, 4.2vw, 1.375rem);
+    }
   }
 
   /* ── Semantic Tint Mapping ([data-tint]) ── */

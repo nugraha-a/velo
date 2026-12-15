@@ -578,16 +578,51 @@ async function runBrowserAudit() {
           const nestedCards = document.querySelectorAll('.w-card .w-card, dialog .w-card').length;
           const dotsCount = document.querySelectorAll('.w-dots').length;
           const smallMobileTargets = [];
+          const oversizedMobileVisuals = [];
+          const sapmViolations = [];
+          const hitSize = (el) => {
+            const r = el.getBoundingClientRect();
+            const after = getComputedStyle(el, '::after');
+            let w = r.width;
+            let h = r.height;
+            if (after && after.content && after.content !== 'none' && after.position === 'absolute') {
+              const aw = parseFloat(after.width);
+              const ah = parseFloat(after.height);
+              if (Number.isFinite(aw)) w = Math.max(w, aw);
+              if (Number.isFinite(ah)) h = Math.max(h, ah);
+            }
+            return { w, h, vw: r.width, vh: r.height };
+          };
           if (window.innerWidth <= 480) {
             for (const el of document.querySelectorAll('.w-mobile-menu-btn, .w-btn, .w-icon-btn, .w-btn-icon, .w-chip')) {
               const r = el.getBoundingClientRect();
               if (r.width === 0 || r.height === 0) continue;
-              if (r.height < 43.5 || ((el.classList.contains('w-icon-btn') || el.classList.contains('w-btn-icon')) && r.width < 43.5)) {
-                smallMobileTargets.push({ text: el.textContent.trim() || el.getAttribute('aria-label'), w: r.width, h: r.height });
+              const hit = hitSize(el);
+              if (hit.h < 43.5 || ((el.classList.contains('w-icon-btn') || el.classList.contains('w-btn-icon')) && hit.w < 43.5)) {
+                smallMobileTargets.push({ text: el.textContent.trim() || el.getAttribute('aria-label'), w: hit.w, h: hit.h, vw: hit.vw, vh: hit.vh });
+              }
+              if (el.classList.contains('w-btn-sm') && hit.vh > 34.5) {
+                oversizedMobileVisuals.push({ cls: 'w-btn-sm', vh: hit.vh });
+              }
+            }
+            for (const el of document.querySelectorAll('.w-input, .w-select')) {
+              const r = el.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0) continue;
+              const fs = parseFloat(getComputedStyle(el).fontSize);
+              if (r.height > 40.5 || fs > 14.5) {
+                oversizedMobileVisuals.push({ cls: el.className, vh: r.height, fs });
+              }
+            }
+            for (const el of document.querySelectorAll('.w-app-footer, .w-empty')) {
+              const r = el.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0) continue;
+              const ta = getComputedStyle(el).textAlign;
+              if (ta !== 'start' && ta !== 'left') {
+                sapmViolations.push({ cls: el.className, textAlign: ta });
               }
             }
           }
-          return { overflow, brokenImgs, nestedCards, dotsCount, smallMobileTargets };
+          return { overflow, brokenImgs, nestedCards, dotsCount, smallMobileTargets, oversizedMobileVisuals, sapmViolations };
         });
         if (errors.length) failures.push(`${c.page} (${c.w}x${c.h}) console/network errors: ${errors.splice(0).join('; ')}`);
         if (geom.overflow > 0) failures.push(`${c.page} (${c.w}x${c.h}) horizontal overflow = ${geom.overflow}px`);
@@ -595,6 +630,8 @@ async function runBrowserAudit() {
         if (geom.nestedCards > 0) failures.push(`${c.page} contains nested bordered .w-card elements (${geom.nestedCards})`);
         if (geom.dotsCount > 0) failures.push(`${c.page} contains .w-dots elements (${geom.dotsCount})`);
         if (geom.smallMobileTargets.length > 0) failures.push(`${c.page} (${c.w}x${c.h}) touch targets < 44px: ${JSON.stringify(geom.smallMobileTargets)}`);
+        if (geom.oversizedMobileVisuals.length > 0) failures.push(`${c.page} (${c.w}x${c.h}) oversized mobile visual controls: ${JSON.stringify(geom.oversizedMobileVisuals)}`);
+        if (geom.sapmViolations.length > 0) failures.push(`${c.page} (${c.w}x${c.h}) SAPM left-anchor violations: ${JSON.stringify(geom.sapmViolations)}`);
         if (!NO_SHOTS) await page.screenshot({ path: path.join(ARTIFACTS, c.shot), fullPage: false });
       }
       await context.close();
@@ -1582,7 +1619,16 @@ async function runBrowserAudit() {
           const btn = document.querySelector('.w-toast-close');
           if (!btn) return null;
           const r = btn.getBoundingClientRect();
-          return { width: r.width, height: r.height };
+          const after = getComputedStyle(btn, '::after');
+          let w = r.width;
+          let h = r.height;
+          if (after && after.content && after.content !== 'none' && after.position === 'absolute') {
+            const aw = parseFloat(after.width);
+            const ah = parseFloat(after.height);
+            if (Number.isFinite(aw)) w = Math.max(w, aw);
+            if (Number.isFinite(ah)) h = Math.max(h, ah);
+          }
+          return { width: w, height: h };
         });
         assert.ok(toastCloseRect && toastCloseRect.width >= 44 && toastCloseRect.height >= 44, `Apple mobile .w-toast-close must be >= 44x44px, got ${JSON.stringify(toastCloseRect)}`);
       }
