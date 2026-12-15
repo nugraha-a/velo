@@ -883,7 +883,7 @@
     }
   }
 
-  /* Mobile (< 40rem): sleek 36px visual controls + 50px topbar (hit area >= 44px via ::after) */
+  /* Mobile (< 40rem): sleek 36px visual controls + 50px topbar (hit area >= 44px via ::before) */
   @media (max-width: 39.99rem) {
     :root:root {
       --shell-pad: 0.75rem;

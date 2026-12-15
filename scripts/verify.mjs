@@ -582,14 +582,16 @@ async function runBrowserAudit() {
           const sapmViolations = [];
           const hitSize = (el) => {
             const r = el.getBoundingClientRect();
-            const after = getComputedStyle(el, '::after');
             let w = r.width;
             let h = r.height;
-            if (after && after.content && after.content !== 'none' && after.position === 'absolute') {
-              const aw = parseFloat(after.width);
-              const ah = parseFloat(after.height);
-              if (Number.isFinite(aw)) w = Math.max(w, aw);
-              if (Number.isFinite(ah)) h = Math.max(h, ah);
+            for (const pseudo of ['::before', '::after']) {
+              const ps = getComputedStyle(el, pseudo);
+              if (ps && ps.content === '""' && ps.position === 'absolute') {
+                const pw = parseFloat(ps.width);
+                const ph = parseFloat(ps.height);
+                if (Number.isFinite(pw)) w = Math.max(w, pw);
+                if (Number.isFinite(ph)) h = Math.max(h, ph);
+              }
             }
             return { w, h, vw: r.width, vh: r.height };
           };
@@ -1596,6 +1598,16 @@ async function runBrowserAudit() {
       return { scrollTop: nav.scrollTop, linkTop: lr.top, linkBottom: lr.bottom, navTop: nr.top, navBottom: nr.bottom };
     });
     assert.ok(mNavScroll.linkTop >= mNavScroll.navTop - 1 && mNavScroll.linkBottom <= mNavScroll.navBottom + 1, 'mobile drawer active nav link on settings.html must be visible inside .w-nav-scroll');
+    const mTopbarTheme = await mNavPage.evaluate(() => {
+      const darkToggle = document.querySelector('.w-topbar-actions [data-theme-toggle]');
+      const themeBtn = document.querySelector('.w-topbar-actions [data-dialog-open="dialog-theme-customizer"]');
+      return {
+        darkDisplay: darkToggle ? getComputedStyle(darkToggle).display : null,
+        themeDisplay: themeBtn ? getComputedStyle(themeBtn).display : null,
+      };
+    });
+    assert.equal(mTopbarTheme.darkDisplay, 'none', 'mobile navbar [data-theme-toggle] must be hidden in favor of unified Theme button');
+    assert.notEqual(mTopbarTheme.themeDisplay, 'none', 'mobile navbar Theme settings button must be visible');
     await mNavCtx.close();
 
     p.off('pageerror', onFileErr);
@@ -1619,14 +1631,16 @@ async function runBrowserAudit() {
           const btn = document.querySelector('.w-toast-close');
           if (!btn) return null;
           const r = btn.getBoundingClientRect();
-          const after = getComputedStyle(btn, '::after');
           let w = r.width;
           let h = r.height;
-          if (after && after.content && after.content !== 'none' && after.position === 'absolute') {
-            const aw = parseFloat(after.width);
-            const ah = parseFloat(after.height);
-            if (Number.isFinite(aw)) w = Math.max(w, aw);
-            if (Number.isFinite(ah)) h = Math.max(h, ah);
+          for (const pseudo of ['::before', '::after']) {
+            const ps = getComputedStyle(btn, pseudo);
+            if (ps && ps.content === '""' && ps.position === 'absolute') {
+              const pw = parseFloat(ps.width);
+              const ph = parseFloat(ps.height);
+              if (Number.isFinite(pw)) w = Math.max(w, pw);
+              if (Number.isFinite(ph)) h = Math.max(h, ph);
+            }
           }
           return { width: w, height: h };
         });

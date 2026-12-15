@@ -98,13 +98,15 @@
     color: var(--text-primary);
   }
 
-  .w-btn-group > .w-btn:hover:not(:disabled) {
+  .w-btn-group > .w-btn:hover:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
     background-color: var(--bg-surface-subtle);
   }
 
   .w-btn-group > .w-btn[aria-pressed="true"],
   .w-btn-group > .w-btn[aria-selected="true"] {
     background-color: var(--cta-bg);
+    background-image: none;
+    box-shadow: none;
     color: var(--cta-fg);
   }
 
@@ -128,7 +130,11 @@
     border-start-start-radius: 0;
     border-end-start-radius: 0;
     padding-inline: 0.5rem;
-    border-inline-start: 1px solid var(--border-subtle);
+    border-inline-start: 1px solid color-mix(in oklab, var(--cta-fg) 26%, transparent);
+  }
+
+  :root[data-surface="brutal"] .w-split-btn > .w-btn:last-child {
+    border-inline-start-color: var(--border-strong);
   }
 
   /* ── Specialized Form Elements (Currency, Stepper, Range, Rating, Strength) ── */
@@ -210,8 +216,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 2.125rem;
-    block-size: 2.125rem;
+    inline-size: var(--control-h);
+    block-size: var(--control-h);
     border: 0;
     background-color: var(--bg-table-head);
     color: var(--text-primary);
@@ -277,13 +283,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 1.875rem;
-    block-size: 1.875rem;
+    inline-size: 2rem;
+    block-size: 2rem;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     background-color: transparent;
+    font-size: 1.125rem;
+    line-height: 1;
     color: var(--text-muted);
     cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .w-rating-star:hover:not(:disabled) {
+    background-color: var(--bg-surface-subtle);
+    color: var(--status-warn-fg);
   }
 
   .w-rating-star[data-active="true"] {
@@ -517,6 +531,10 @@
     color: var(--status-success-fg);
   }
 
+  .w-approval-node[data-state="done"] :is(.w-card-sub, .w-hint) {
+    color: currentColor;
+  }
+
   .w-approval-node[data-state="current"] {
     border-color: var(--brand);
     box-shadow: 0 0 0 2px var(--target-ring);
@@ -541,11 +559,16 @@
   }
 
   .w-chat-bubble {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-inline-size: 0;
     max-inline-size: 82%;
     padding: 0.5rem 0.75rem;
     border-radius: var(--radius-md);
     font-size: var(--text-xs);
     line-height: 1.45;
+    overflow-wrap: anywhere;
   }
 
   .w-chat-bubble[data-dir="in"] {
@@ -561,11 +584,34 @@
     color: var(--cta-fg);
   }
 
+  .w-chat-bubble[data-dir="out"] :is(.w-hint, .w-card-sub) {
+    color: color-mix(in oklab, var(--cta-fg) 94%, var(--cta-bg));
+  }
+
   .w-chat-bubble[data-dir="note"] {
     align-self: center;
     background-color: var(--status-warn-bg);
     color: var(--status-warn-fg);
     border: 1px dashed var(--status-warn-fg);
+  }
+
+  .w-chat-bubble[data-dir="note"] :is(.w-hint, .w-card-sub) {
+    color: currentColor;
+  }
+
+  .w-chat-composer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .w-chat-composer > .w-input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .w-chat-composer > .w-btn {
+    flex-shrink: 0;
   }
 
   .w-chat-quick-row {
@@ -1276,6 +1322,12 @@
     border-color: var(--brand);
     background-color: var(--brand-soft);
     color: var(--brand-ink);
+  }
+
+  @media (max-width: 39.99rem) {
+    .w-approval-chain {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   /* ── Theme-Agnostic Surface Hooks for New Primitives ── */
