@@ -302,7 +302,7 @@ function runStaticChecks() {
     }
 
     // Zero-Dead-Button static audit
-    const wiredButtonAttrRe = /\b(?:type="submit"|popovertarget=|data-dialog-open=|data-dialog-close|data-sidebar-collapse|data-subtoggle|data-mobile-menu|data-open-cmdk|data-density-toggle|data-theme-toggle|data-lang-toggle|data-fullscreen-toggle|data-layout-width-pick=|data-nav-pos-pick=|data-footer-pick=|data-mod-tab|data-acc-filter=|data-acc-currency=|data-acc-jump=|data-acc-inspect-jnl|data-acc-jnl-add-line|data-acc-jnl-remove-line|data-acc-jnl-post|data-acc-jnl-reverse|data-acc-tree-all=|data-acc-inv-filter=|data-acc-inspect-inv|data-acc-inv-pay|data-acc-po-filter=|data-acc-po-bill|data-acc-bill-pay|data-acc-bank-pick=|data-acc-reconcile-create|data-acc-coa-filter=|data-reconcile-match|data-tax-filter=|data-tax-approve|data-exp-filter=|data-exp-approve|data-card-freeze|data-hr-clock|data-hr-filter=|data-hr-leave-approve|data-crm-thread|data-crm-quick=|data-crm-stage=|data-crm-advance|data-pos-cat=|data-pos-checkout|data-sku-restock|data-sign-filter=|data-sign-complete|data-meterai-stamp|data-room-slot=|data-wf-toggle|data-wf-add-step|data-form-add-field=|data-line-add|data-line-remove|data-po-approve|data-report-switch=|data-run-depreciation|data-tax-entity=|data-efaktur-dir=|data-efaktur-upload|data-bpe-open|data-exp-inspect|data-advance-settle|data-travel-approve|data-merchant-lock|data-pay-method=|data-payout-disburse|data-cap-tenure=|data-cap-pay-inst|data-payroll-step=|data-emp-inspect|data-payslip-open|data-okr-bump|data-flex-redeem|data-lms-cat=|data-quiz-pick|data-quiz-submit|data-cert-open|data-crm-note-mode|data-kanban-move|data-wa-broadcast-send|data-pos-pay=|data-floor-table|data-kds-bump|data-shift-close|data-omni-sync|data-omni-push|data-awb-open|data-sig-clear|data-sig-mode=|data-sig-apply|data-place-marker=|data-wf-node|data-coll-view=|data-coll-add-col|data-erp-entity=|data-wo-advance|data-erp-transfer|w-column-toggle|data-card-menu-btn|data-filter-tint=|data-card-action=|data-cmd-action=|data-href=|data-status-filter=|data-sort-col=|data-inspect-row|data-settings-tab|data-copy-target=|data-demo-toast=|data-snippet-tab=|data-auth-switch=|data-password-toggle=|data-velocity-range=|data-activity-filter=|data-notif-clear|data-detail-complete|data-ws-select=|data-user-theme|data-surface-pick=|data-theme-pick=|data-density-pick=|data-lang-pick=|data-theme-reset|data-segmented-btn|data-demo-loading=|data-accordion-trigger|data-step-prev|data-step-next|data-combobox-option=|data-combobox-remove=|data-date-preset=|data-page-nav=|data-page-num=|data-invite-member|data-revoke-session=|data-billing-cycle=|data-download-invoice=|data-generate-key|data-revoke-key=|data-resend-webhook=|data-audit-filter=|data-inspect-audit|data-export-workspace|data-dirty-discard|data-dirty-save|data-cal-view=|data-cal-filter=|data-cal-event|data-error-tab=|data-feed-filter=|data-feed-mark-read|data-feed-inspect|data-feed-actor-pick=|data-qty-dec|data-qty-inc|data-rating-star=|data-tree-toggle=|data-approval-action=|data-chat-quick=|data-pos-add=|data-pos-clear|data-sign-stamp=|data-kit-filter=|id="(?:records-bulk-clear|records-bulk-export|records-reset-filters|activities-reset-filters)")/;
+    const wiredButtonAttrRe = /\b(?:type="submit"|popovertarget=|data-dialog-open=|data-dialog-close|data-sidebar-collapse|data-subtoggle|data-mobile-menu|data-open-cmdk|data-theme-toggle|data-lang-toggle|data-fullscreen-toggle|data-flyout-preview=|data-flow-node|data-donut-key=|data-velo-tab=|data-unsaved-toggle=|data-unsaved-discard=|data-unsaved-save=|data-layout-width-pick=|data-nav-pos-pick=|data-footer-pick=|data-mod-tab|data-acc-filter=|data-acc-currency=|data-acc-jump=|data-acc-inspect-jnl|data-acc-jnl-add-line|data-acc-jnl-remove-line|data-acc-jnl-post|data-acc-jnl-reverse|data-acc-tree-all=|data-acc-inv-filter=|data-acc-inspect-inv|data-acc-inv-pay|data-acc-po-filter=|data-acc-po-bill|data-acc-bill-pay|data-acc-bank-pick=|data-acc-reconcile-create|data-acc-coa-filter=|data-reconcile-match|data-tax-filter=|data-tax-approve|data-exp-filter=|data-exp-approve|data-card-freeze|data-hr-clock|data-hr-filter=|data-hr-leave-approve|data-crm-thread|data-crm-quick=|data-crm-stage=|data-crm-advance|data-pos-cat=|data-pos-checkout|data-sku-restock|data-sign-filter=|data-sign-complete|data-meterai-stamp|data-room-slot=|data-wf-toggle|data-wf-add-step|data-form-add-field=|data-line-add|data-line-remove|data-po-approve|data-report-switch=|data-run-depreciation|data-tax-entity=|data-efaktur-dir=|data-efaktur-upload|data-bpe-open|data-exp-inspect|data-advance-settle|data-travel-approve|data-merchant-lock|data-pay-method=|data-payout-disburse|data-cap-tenure=|data-cap-pay-inst|data-payroll-step=|data-emp-inspect|data-payslip-open|data-okr-bump|data-flex-redeem|data-lms-cat=|data-quiz-pick|data-quiz-submit|data-cert-open|data-crm-note-mode|data-kanban-move|data-wa-broadcast-send|data-pos-pay=|data-floor-table|data-kds-bump|data-shift-close|data-omni-sync|data-omni-push|data-awb-open|data-sig-clear|data-sig-mode=|data-sig-apply|data-place-marker=|data-wf-node|data-coll-view=|data-coll-add-col|data-erp-entity=|data-wo-advance|data-erp-transfer|w-column-toggle|data-card-menu-btn|data-filter-tint=|data-card-action=|data-cmd-action=|data-href=|data-status-filter=|data-sort-col=|data-inspect-row|data-settings-tab|data-copy-target=|data-demo-toast=|data-snippet-tab=|data-auth-switch=|data-password-toggle=|data-velocity-range=|data-activity-filter=|data-notif-clear|data-detail-complete|data-ws-select=|data-user-theme|data-surface-pick=|data-theme-pick=|data-density-pick=|data-lang-pick=|data-theme-reset|data-segmented-btn|data-demo-loading=|data-accordion-trigger|data-step-prev|data-step-next|data-combobox-option=|data-combobox-remove=|data-date-preset=|data-page-nav=|data-page-num=|data-invite-member|data-revoke-session=|data-billing-cycle=|data-download-invoice=|data-generate-key|data-revoke-key=|data-resend-webhook=|data-audit-filter=|data-inspect-audit|data-export-workspace|data-dirty-discard|data-dirty-save|data-cal-view=|data-cal-filter=|data-cal-event|data-error-tab=|data-feed-filter=|data-feed-mark-read|data-feed-inspect|data-feed-actor-pick=|data-qty-dec|data-qty-inc|data-rating-star=|data-tree-toggle=|data-approval-action=|data-chat-quick=|data-pos-add=|data-pos-clear|data-sign-stamp=|data-kit-filter=|id="(?:records-bulk-clear|records-bulk-export|records-reset-filters|activities-reset-filters)")/;
     for (const bm of htmlOutsideCode.matchAll(/<button\b([^>]*)>/gi)) {
       if (!wiredButtonAttrRe.test(bm[1])) {
         failures.push(`${page} has unwired <button${bm[1]}>`);
@@ -334,11 +334,15 @@ function runStaticChecks() {
         }
         // Extract all <a href="..."> inside <nav class="w-nav-scroll">
         const navScrollMatch = sidebar.match(/<nav\s+class="w-nav-scroll"[\s\S]*?<\/nav>/);
-        const navHrefs = navScrollMatch
-          ? Array.from(navScrollMatch[0].matchAll(/<a\s+[^>]*href="([^"]+)"/g)).map((m) => m[1])
+        const navHtml = navScrollMatch ? navScrollMatch[0] : '';
+        const navHrefs = navHtml
+          ? Array.from(navHtml.matchAll(/<a\s+[^>]*href="([^"]+)"/g)).map((m) => m[1])
           : [];
         if (JSON.stringify(navHrefs) !== JSON.stringify(canonicalNavHrefs)) {
           failures.push(`${page} sidebar nav hrefs mismatch canonical contract: got ${JSON.stringify(navHrefs)}`);
+        }
+        if (/class="w-drawer-quickbar"/.test(sidebar)) {
+          failures.push(`${page} sidebar must not include redundant .w-drawer-quickbar`);
         }
       }
 
@@ -347,8 +351,8 @@ function runStaticChecks() {
         failures.push(`${page} missing <header class="w-topbar">`);
       } else {
         const topbar = topbarMatch[0];
-        if (!/\sdata-density-toggle\b/.test(topbar)) failures.push(`${page} topbar missing [data-density-toggle]`);
         if (!/\sdata-theme-toggle\b/.test(topbar)) failures.push(`${page} topbar missing [data-theme-toggle]`);
+        if (!/data-dialog-open="dialog-theme-customizer"/.test(topbar)) failures.push(`${page} topbar missing [data-dialog-open="dialog-theme-customizer"]`);
         if (!/aria-label="Open UI Kit documentation"/.test(topbar)) {
           failures.push(`${page} topbar missing "Open UI Kit documentation" action`);
         }
@@ -775,12 +779,12 @@ async function runBrowserAudit() {
     assert.equal((await p.textContent('[data-column="todo"] .w-column-count')).trim(), '2');
 
     // Theme Settings Edge Tab + Offcanvas Drawer + Surface & Fuse Layout1 Controls + Reset
-    await p.click('[data-lang-toggle]');
+    await p.click('.w-topbar-actions [data-lang-toggle]');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('lang')), 'id');
-    assert.equal((await p.textContent('[data-lang-code]')).trim(), 'ID');
-    await p.click('[data-lang-toggle]');
+    assert.equal((await p.textContent('.w-topbar-actions [data-lang-code]')).trim(), 'ID');
+    await p.click('.w-topbar-actions [data-lang-toggle]');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('lang')), 'en');
-    assert.equal((await p.textContent('[data-lang-code]')).trim(), 'EN');
+    assert.equal((await p.textContent('.w-topbar-actions [data-lang-code]')).trim(), 'EN');
 
     await p.click('[data-dialog-open="dialog-theme-customizer"]');
     assert.equal(await p.evaluate(() => document.getElementById('dialog-theme-customizer').open), true);
@@ -1060,17 +1064,18 @@ async function runBrowserAudit() {
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-theme')), 'dark');
     await p.click('[data-theme-toggle]');
 
-    // Computed Density Geometry Gate (index.html & records.html)
+    // Computed Density Geometry Gate (index.html & records.html via Theme Settings)
     await p.goto(`${baseUrl}/index.html`, { waitUntil: 'load' });
     const densityBefore = await p.evaluate(() => ({
       cardPad: parseFloat(getComputedStyle(document.querySelector('.w-task-card')).paddingTop),
       colPad: parseFloat(getComputedStyle(document.querySelector('.w-column')).paddingTop),
     }));
-    await p.click('[data-density-toggle]');
+    await p.click('.w-topbar-actions [data-dialog-open="dialog-theme-customizer"]');
+    await p.click('#dialog-theme-customizer [data-density-pick="compact"]');
     const densityAfter = await p.evaluate(() => ({
       attr: document.documentElement.getAttribute('data-density'),
       token: getComputedStyle(document.documentElement).getPropertyValue('--density').trim(),
-      pressed: document.querySelector('[data-density-toggle]').getAttribute('aria-pressed'),
+      pressed: document.querySelector('#dialog-theme-customizer [data-density-pick="compact"]').getAttribute('aria-pressed'),
       cardPad: parseFloat(getComputedStyle(document.querySelector('.w-task-card')).paddingTop),
       colPad: parseFloat(getComputedStyle(document.querySelector('.w-column')).paddingTop),
     }));
@@ -1079,15 +1084,18 @@ async function runBrowserAudit() {
     assert.equal(densityAfter.pressed, 'true');
     assert.ok(densityAfter.cardPad < densityBefore.cardPad, `compact cardPad (${densityAfter.cardPad}) must be < comfortable (${densityBefore.cardPad})`);
     assert.ok(densityAfter.colPad < densityBefore.colPad, `compact colPad (${densityAfter.colPad}) must be < comfortable (${densityBefore.colPad})`);
-    await p.click('[data-density-toggle]');
+    await p.click('#dialog-theme-customizer [data-density-pick="comfortable"]');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-density')), 'comfortable');
+    await p.keyboard.press('Escape');
 
     await p.goto(`${baseUrl}/records.html`, { waitUntil: 'load' });
     const rowPadBefore = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.w-table td')).paddingTop));
-    await p.click('[data-density-toggle]');
+    await p.click('.w-topbar-actions [data-dialog-open="dialog-theme-customizer"]');
+    await p.click('#dialog-theme-customizer [data-density-pick="compact"]');
     const rowPadAfter = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.w-table td')).paddingTop));
     assert.ok(rowPadAfter < rowPadBefore, `compact table row padding (${rowPadAfter}) must be < comfortable (${rowPadBefore})`);
-    await p.click('[data-density-toggle]');
+    await p.click('#dialog-theme-customizer [data-density-pick="comfortable"]');
+    await p.keyboard.press('Escape');
 
     // overview.html#activity hash sync (zero scroll jump), velocity range switch, and activity filter chips
     await p.goto(`${baseUrl}/overview.html#activity`, { waitUntil: 'load' });
@@ -1136,6 +1144,119 @@ async function runBrowserAudit() {
     await p.click('#dialog-playground-demo [data-demo-toast]');
     assert.equal(await p.evaluate(() => document.getElementById('dialog-playground-demo').open), false);
 
+    // Regression & new aset-code parity checks on components.html
+    // 1. Multi-select option spacing & full-width alignment (Image 1)
+    const multiBox = await p.evaluate(() => {
+      const sel = document.getElementById('kit-multi-scope');
+      const opts = Array.from(sel.querySelectorAll('option')).map((o) => o.getBoundingClientRect());
+      return {
+        gap: opts.length >= 2 ? opts[1].top - opts[0].bottom : 0,
+        optWidth: opts[0] ? opts[0].width : 0,
+        selWidth: sel.clientWidth,
+      };
+    });
+    assert.ok(multiBox.gap >= 2, `multi-select options must have vertical gap, got ${multiBox.gap}px`);
+    assert.ok(multiBox.optWidth >= multiBox.selWidth - 24, `multi-select option width (${multiBox.optWidth}) must stretch to listbox width (${multiBox.selWidth})`);
+
+    // 2. Chat internal note non-centered alignment (Image 2)
+    assert.equal(
+      await p.evaluate(() => getComputedStyle(document.querySelector('#demo-chat-thread [data-dir="note"]')).alignSelf),
+      'stretch',
+      'chat internal note must span full thread width instead of centering'
+    );
+
+    // 3. Dialog flex-direction preservation on close & Apple surface shell stability (Bug #3)
+    const closedDialogDir = await p.evaluate(() => getComputedStyle(document.getElementById('dialog-modal-md')).flexDirection);
+    assert.equal(closedDialogDir, 'column', 'dialog.w-dialog must keep flex-direction: column even when closed');
+
+    // 4. Active/selected chip hover contrast (Image 4)
+    const multiNavTab = p.locator('[data-snippet-tab="snip-multinav"]');
+    await multiNavTab.click();
+    await multiNavTab.hover();
+    await p.waitForTimeout(220);
+    const chipContrast = await multiNavTab.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      const parseRgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number);
+      const lum = ([r, g, b]) => [r, g, b].map((v) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const l1 = lum(parseRgb(cs.backgroundColor));
+      const l2 = lum(parseRgb(cs.color));
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    });
+    assert.ok(chipContrast >= 4.5, `hovered active .w-chip contrast must be >= 4.5, got ${chipContrast.toFixed(2)}`);
+
+    // 5. Collapsed sidebar rail alignment, zero scrollbar & Rail Flyout (Image 3 + aset-code parity)
+    await p.click('[data-sidebar-collapse]');
+    await p.waitForTimeout(400);
+    const railCheck = await p.evaluate(() => {
+      const nav = document.querySelector('.w-nav-scroll');
+      const brand = document.querySelector('.w-brand-mark').getBoundingClientRect();
+      const ws = document.querySelector('.w-ws-btn').getBoundingClientRect();
+      const link = document.querySelector('.w-nav-scroll .w-nav-link').getBoundingClientRect();
+      return {
+        scrollbarW: nav.offsetWidth - nav.clientWidth,
+        brandCx: brand.left + brand.width / 2,
+        wsCx: ws.left + ws.width / 2,
+        linkCx: link.left + link.width / 2,
+      };
+    });
+    assert.equal(railCheck.scrollbarW, 0, 'collapsed sidebar .w-nav-scroll must hide native scrollbar');
+    assert.ok(Math.abs(railCheck.brandCx - railCheck.wsCx) <= 1.5 && Math.abs(railCheck.brandCx - railCheck.linkCx) <= 1.5, 'collapsed sidebar icons must stay centered on the same vertical axis');
+
+    await p.click('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]');
+    assert.equal(await p.isVisible('.w-rail-flyout'), true, 'clicking subtoggle in collapsed sidebar must open .w-rail-flyout');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.isVisible('.w-rail-flyout'), false, 'Escape must close .w-rail-flyout');
+    await p.click('[data-sidebar-collapse]');
+    await p.waitForTimeout(380);
+
+    // 6. Interactive DataViz (scrubbable sparkline, interactive donut, clickable flow nodes)
+    await p.locator('[data-spark-scrub]').focus();
+    await p.keyboard.press('ArrowLeft');
+    assert.ok((await p.textContent('[data-spark-readout]')).startsWith('Point '), 'ArrowLeft on sparkline must update readout');
+    await p.click('[data-donut-key="good"]');
+    assert.equal((await p.textContent('[data-donut-center-val]')).trim(), '62%');
+    assert.equal((await p.textContent('[data-donut-center-label]')).trim(), 'Good');
+    await p.click('[data-donut-key="good"]');
+    assert.equal((await p.textContent('[data-donut-center-val]')).trim(), '1,240');
+    await p.locator('[data-flow-node]').nth(1).click();
+    assert.equal(await p.locator('[data-flow-node]').nth(1).getAttribute('aria-current'), 'step');
+
+    // 7. Kit Category Filter tabs & hash sync (All Sections / Forms / Data / Patterns)
+    await p.click('[data-kit-filter="data"]');
+    assert.equal(await p.getAttribute('[data-kit-filter="data"]', 'aria-pressed'), 'true');
+    assert.equal(await p.isVisible('#sec-data'), true, '#sec-data must be visible on Data & Charts tab');
+    assert.equal(await p.isVisible('#sec-forms'), false, '#sec-forms must be hidden on Data & Charts tab');
+    assert.equal(await p.locator('[data-kit-cat="overview"]:visible').count(), 0, 'overview sections must hide when filtered to Data & Charts');
+    await p.evaluate(() => { window.location.hash = '#sec-patterns'; });
+    await p.waitForTimeout(80);
+    assert.equal(await p.getAttribute('[data-kit-filter="patterns"]', 'aria-pressed'), 'true', 'navigating to #sec-patterns must activate App Patterns tab');
+    assert.equal(await p.isVisible('#sec-patterns'), true, '#sec-patterns must be visible after hash change');
+    await p.click('[data-kit-filter="all"]');
+    assert.equal(await p.isVisible('#sec-forms'), true, 'All Sections tab must restore all sections');
+    assert.equal(await p.locator('[data-kit-cat="overview"]:visible').count(), 6, 'All Sections tab must show all 6 overview sections');
+
+    // 8. Button size scale XS -> XXL strictly ascending heights
+    const sizeHeights = await p.evaluate(() =>
+      Array.from(document.querySelectorAll('[aria-label="Button size scale"] .w-btn')).map((b) => Math.round(b.getBoundingClientRect().height))
+    );
+    assert.equal(sizeHeights.length, 7, 'Button size scale must include XS through XXL (7 buttons)');
+    for (let i = 1; i < sizeHeights.length; i++) {
+      assert.ok(sizeHeights[i] > sizeHeights[i - 1], `Button size heights must strictly increase: ${JSON.stringify(sizeHeights)}`);
+    }
+
+    // 9. Reusable VeloTabs + Policy Flag + Floating Unsaved Changes Bar
+    await p.locator('#kit-tab-summary').focus();
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.getAttribute('#kit-tab-policy', 'aria-selected'), 'true');
+    assert.equal(await p.isVisible('[data-velo-tab-panel="policy"] .w-policy-flag'), true);
+    await p.click('[data-unsaved-toggle="kit-unsaved-bar"]');
+    assert.equal(await p.getAttribute('#kit-unsaved-bar', 'data-visible'), 'true');
+    await p.click('[data-unsaved-save="kit-unsaved-bar"]');
+    assert.equal(await p.getAttribute('#kit-unsaved-bar', 'data-visible'), 'false');
+
     // index.html notification clear (stable popover width) + rapid toast stack cap + detail drawer Mark 100% Done
     await p.goto(`${baseUrl}/index.html`, { waitUntil: 'load' });
     await p.click('[popovertarget="notif-popover"]');
@@ -1177,12 +1298,12 @@ async function runBrowserAudit() {
     assert.equal((await p.textContent('[data-column="todo"] .w-column-count')).trim(), '2');
 
     // Theme Settings Edge Tab + Offcanvas Drawer + Surface & Fuse Layout1 Controls + Reset
-    await p.click('[data-lang-toggle]');
+    await p.click('.w-topbar-actions [data-lang-toggle]');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('lang')), 'id');
-    assert.equal((await p.textContent('[data-lang-code]')).trim(), 'ID');
-    await p.click('[data-lang-toggle]');
+    assert.equal((await p.textContent('.w-topbar-actions [data-lang-code]')).trim(), 'ID');
+    await p.click('.w-topbar-actions [data-lang-toggle]');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('lang')), 'en');
-    assert.equal((await p.textContent('[data-lang-code]')).trim(), 'EN');
+    assert.equal((await p.textContent('.w-topbar-actions [data-lang-code]')).trim(), 'EN');
 
     await p.click('[data-dialog-open="dialog-theme-customizer"]');
     assert.equal(await p.evaluate(() => document.getElementById('dialog-theme-customizer').open), true);
@@ -1608,7 +1729,26 @@ async function runBrowserAudit() {
     });
     assert.equal(mTopbarTheme.darkDisplay, 'none', 'mobile navbar [data-theme-toggle] must be hidden in favor of unified Theme button');
     assert.notEqual(mTopbarTheme.themeDisplay, 'none', 'mobile navbar Theme settings button must be visible');
+    const quickbarStats = await mNavPage.evaluate(() => ({
+      hasQuickbar: Boolean(document.querySelector('.w-drawer-quickbar')),
+      kbd: document.querySelector('[data-open-cmdk] .w-kbd')?.textContent?.trim(),
+    }));
+    assert.equal(quickbarStats.hasQuickbar, false, 'mobile drawer must not render redundant .w-drawer-quickbar');
+    assert.ok(quickbarStats.kbd === 'Ctrl K' || quickbarStats.kbd === '⌘ K', `unexpected shortcut badge: ${quickbarStats.kbd}`);
     await mNavCtx.close();
+
+    // Verify Standard Dark segmented tab contrast + OS-aware shortcut badge on components.html
+    await p.goto(`${baseUrl}/components.html`, { waitUntil: 'load' });
+    await p.evaluate(() => {
+      document.documentElement.setAttribute('data-surface', 'default');
+      window.velo.setTheme('dark');
+    });
+    await p.waitForTimeout(250);
+    const darkSegBg = await p.evaluate(() => {
+      const seg = document.querySelector('.w-segmented-btn[aria-pressed="true"], .w-segmented-btn[aria-selected="true"]');
+      return seg ? getComputedStyle(seg).backgroundColor : null;
+    });
+    assert.equal(darkSegBg, 'rgb(43, 51, 74)', 'Standard Dark active segmented tab must use #2b334a');
 
     p.off('pageerror', onFileErr);
     p.off('console', onFileConsole);

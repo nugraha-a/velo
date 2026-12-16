@@ -109,6 +109,7 @@
     --bg-canvas: #f4f5f9;
     --bg-surface: #ffffff;
     --bg-surface-subtle: #eef1f7;
+    --bg-seg-active: #ffffff;
     --bg-table-head: #f8f9fc;
     --bg-table-foot: #fbfcfe;
     --bg-table-row-hover: #f7f8fc;
@@ -318,6 +319,7 @@
     --bg-canvas: #0f1118;
     --bg-surface: #1a1f2d;
     --bg-surface-subtle: #212738;
+    --bg-seg-active: #2b334a;
     --bg-table-head: #151926;
     --bg-table-foot: #161a27;
     --bg-table-row-hover: #202638;
@@ -555,8 +557,8 @@
 
     --bg-canvas: #f2f2f7;
     --bg-surface: #ffffff;
-    --bg-surface-subtle: #e5e5ea;
-    --bg-column: #e9e9ef;
+    --bg-surface-subtle: #f0f1f5;
+    --bg-column: #f5f5f7;
     --bg-board-bar: #ffffff;
     --bg-input: #ffffff;
     --bg-input-focus: #ffffff;

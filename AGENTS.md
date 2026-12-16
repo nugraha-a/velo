@@ -30,4 +30,12 @@ Run `node scripts/verify.mjs` after any CSS, HTML, or JS change:
 - Headless Chromium multi-viewport geometry (`1440×900`, `1280×720`, `390×844` — `0px` horizontal overflow, `>= 44×44px` mobile touch targets, `0` console errors).
 - End-to-end interactive flow verification (`⌘K` palette, sidebar collapse & mobile drawer, `popover` filters, `<dialog>` create task & detail drawer, table sorting/selection, theme & density switches, `Esc` focus return).
 - Screenshot generation in `.verify-artifacts/` for side-by-side visual inspection.
-- For component-by-component visual & state audits ("review satu-satu"), load `.agents/skills/component-by-component-review/SKILL.md` before signing off UI changes.
+
+## 4. Workspace Skills & Rules
+
+- **Skills (`.agents/skills/`):**
+  - [`velo-css-and-surfaces`](.agents/skills/velo-css-and-surfaces/SKILL.md) — `@layer`, 4-surface × Light/Dark guards, top-layer transitions, collapsed rail, and touch targets.
+  - [`velo-reusable-components`](.agents/skills/velo-reusable-components/SKILL.md) — reusable `.w-*` primitives, progressive `velo.js` hooks, `components.html` catalog, and `sync-shell.mjs` 21-page parity.
+  - [`velo-ui-verification`](.agents/skills/velo-ui-verification/SKILL.md) — expanding & running `node scripts/verify.mjs` + visual inspection.
+  - [`component-by-component-review`](.agents/skills/component-by-component-review/SKILL.md) — interactive component-by-component visual & state audit ("review satu-satu").
+- **Rules (`.agents/rules/`):** [`human-first-ui-and-copy.md`](.agents/rules/human-first-ui-and-copy.md) and [`proportional-confirmation-and-git.md`](.agents/rules/proportional-confirmation-and-git.md).

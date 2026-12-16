@@ -40,6 +40,31 @@
     <main class="w-auth-main">
       <div class="w-auth-shell">
         <div class="w-auth-panel">
+          <svg class="w-auth-panel-art" aria-hidden="true" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <pattern id="w-panel-dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.2" fill="var(--text-faint)" opacity="0.24"/>
+              </pattern>
+              <radialGradient id="w-panel-fade-tr" cx="90%" cy="10%" r="58%">
+                <stop offset="0%" stop-color="white" stop-opacity="1"/>
+                <stop offset="60%" stop-color="white" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="w-panel-fade-bl" cx="12%" cy="92%" r="52%">
+                <stop offset="0%" stop-color="white" stop-opacity="1"/>
+                <stop offset="60%" stop-color="white" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <mask id="w-panel-mask-tr">
+                <rect width="420" height="520" fill="url(#w-panel-fade-tr)"/>
+              </mask>
+              <mask id="w-panel-mask-bl">
+                <rect width="420" height="520" fill="url(#w-panel-fade-bl)"/>
+              </mask>
+            </defs>
+            <rect width="420" height="520" fill="url(#w-panel-dot-grid)" mask="url(#w-panel-mask-tr)"/>
+            <rect width="420" height="520" fill="url(#w-panel-dot-grid)" mask="url(#w-panel-mask-bl)"/>
+          </svg>
           <!-- Sign In Card -->
           <section class="w-auth-card" data-auth-view="login" aria-labelledby="auth-login-title">
             <div>
@@ -123,73 +148,108 @@
             <p class="w-auth-hero-title">One quiet board for daily sprints, reviews, and team velocity.</p>
           </div>
 
-          <div class="w-auth-bento">
-            <article class="w-task-card w-card-static" data-tint="lilac">
-              <div class="w-task-card-top">
-                <div class="w-tag-row">
-                  <span class="w-tag">#mobile app</span>
-                  <span class="w-tag">#sprint-05</span>
-                </div>
-              </div>
-              <p class="w-task-title">Ginko mobile app design</p>
-              <div class="w-auth-milestones" aria-hidden="true">
-                <div class="w-auth-milestone">
-                  <span class="w-auth-check-badge" aria-hidden="true"><svg class="w-icon w-icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
-                  <span>User flow &amp; onboarding architecture approved</span>
-                </div>
-                <div class="w-auth-milestone">
-                  <span class="w-auth-check-badge" aria-hidden="true"><svg class="w-icon w-icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
-                  <span>Interactive prototype ready for client review</span>
-                </div>
-              </div>
-              <div class="w-progress-block">
-                <div class="w-progress-meta"><span>Sprint Readiness</span><span class="w-progress-pct">68%</span></div>
-                <div class="w-progress-capsule" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Sprint readiness">
-                  <div class="w-progress-capsule-fill" style="inline-size: 68%;"></div>
-                </div>
-              </div>
-              <footer class="w-task-footer">
-                <div class="w-avatar-stack">
-                  <img class="w-avatar w-avatar-sm" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="24" height="24">
-                  <img class="w-avatar w-avatar-sm" src="assets/img/avatar-2.svg" alt="Arjun Mehta" width="24" height="24">
-                  <img class="w-avatar w-avatar-sm" src="assets/img/avatar-3.svg" alt="Sora Takahashi" width="24" height="24">
-                </div>
-                <div class="w-task-stats">
-                  <span class="w-stat-pill"><svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 7</span>
-                  <span class="w-stat-pill"><svg class="w-icon w-icon-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> 2</span>
-                </div>
-              </footer>
-            </article>
+          <div class="w-auth-bento" aria-hidden="true">
+            <svg class="w-auth-art-wrap" aria-hidden="true" viewBox="0 0 500 260" fill="none">
+              <defs>
+                <pattern id="w-auth-dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.25" fill="var(--text-faint)" opacity="0.28"/>
+                </pattern>
+                <radialGradient id="w-auth-grid-fade" cx="52%" cy="50%" r="52%">
+                  <stop offset="0%" stop-color="white" stop-opacity="1"/>
+                  <stop offset="68%" stop-color="white" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                </radialGradient>
+                <mask id="w-auth-grid-mask">
+                  <rect width="500" height="260" fill="url(#w-auth-grid-fade)"/>
+                </mask>
+                <linearGradient id="w-ledger-fade-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="white" stop-opacity="0"/>
+                  <stop offset="11%" stop-color="white" stop-opacity="1"/>
+                  <stop offset="89%" stop-color="white" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                </linearGradient>
+                <mask id="w-ledger-fade-mask">
+                  <rect x="214" y="11" width="268" height="108" rx="8" fill="url(#w-ledger-fade-grad)"/>
+                </mask>
+              </defs>
 
-            <div class="w-auth-bento-row">
-              <article class="w-metric-tile w-card-static" data-tint="mint">
-                <div class="w-metric-tile-top">
-                  <span class="w-metric-tile-label">On-Time Rate</span>
-                  <span class="w-tag">#delivery</span>
-                </div>
-                <strong class="w-metric-tile-value">94%</strong>
-                <div class="w-progress-block">
-                  <div class="w-progress-meta"><span>SLA Target</span><span class="w-progress-pct">94%</span></div>
-                  <div class="w-progress-capsule" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" aria-label="On-time rate">
-                    <div class="w-progress-capsule-fill" style="inline-size: 94%;"></div>
-                  </div>
-                </div>
-              </article>
+              <rect width="500" height="260" fill="url(#w-auth-dot-grid)" mask="url(#w-auth-grid-mask)"/>
 
-              <article class="w-metric-tile w-card-static" data-tint="amber">
-                <div class="w-metric-tile-top">
-                  <span class="w-metric-tile-label">Avg Review Cycle</span>
-                  <span class="w-tag">#reviews</span>
-                </div>
-                <strong class="w-metric-tile-value">14.2h</strong>
-                <div class="w-progress-block">
-                  <div class="w-progress-meta"><span>Turnaround</span><span class="w-progress-pct">72%</span></div>
-                  <div class="w-progress-capsule" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Review turnaround">
-                    <div class="w-progress-capsule-fill" style="inline-size: 72%;"></div>
-                  </div>
-                </div>
-              </article>
-            </div>
+              <path d="M98 52 C 154 52, 168 134, 248 138 C 322 142, 338 194, 386 194" stroke="var(--border-strong)" stroke-width="1.5" opacity="0.3"/>
+              <path class="w-auth-art-dash" d="M98 52 C 154 52, 168 134, 248 138 C 322 142, 338 194, 386 194" stroke="var(--brand)" stroke-width="1.75" stroke-linecap="round" opacity="0.68"/>
+
+              <g class="w-art-float-cube">
+                <rect class="w-art-brutal-shadow" x="18" y="22" width="84" height="68"/>
+                <rect class="w-art-tile-blue" x="14" y="18" width="84" height="68"/>
+                <g stroke="var(--tint-blue-accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M56 36 69 43.5v15L56 66l-13-7.5v-15L56 36Z"/>
+                  <path d="M43 43.5 56 51l13-7.5M56 51v15"/>
+                </g>
+              </g>
+
+              <rect class="w-art-brutal-shadow" x="216" y="12" width="272" height="114"/>
+              <rect class="w-art-surface" x="212" y="8" width="272" height="114"/>
+
+              <g mask="url(#w-ledger-fade-mask)">
+                <rect class="w-ledger-insert-highlight" x="220" y="15" width="256" height="29" rx="7"/>
+                <g class="w-ledger-track">
+                  <rect class="w-art-chip" x="228" y="-83" width="15" height="15" fill="var(--tint-blue-bg)"/>
+                  <rect x="252" y="-79" width="110" height="7" rx="3.5" fill="var(--text-muted)" opacity="0.34"/>
+                  <rect class="w-art-chip" x="422" y="-81" width="46" height="11" fill="var(--tint-mint-bg)"/>
+                  <line x1="228" y1="-58" x2="468" y2="-58" stroke="var(--border-subtle)" stroke-width="1" opacity="0.65"/>
+
+                  <rect class="w-art-chip" x="228" y="-48" width="15" height="15" fill="var(--tint-amber-bg)"/>
+                  <rect x="252" y="-44" width="86" height="7" rx="3.5" fill="var(--text-muted)" opacity="0.34"/>
+                  <rect class="w-art-chip" x="422" y="-46" width="46" height="11" fill="var(--tint-lilac-bg)"/>
+                  <line x1="228" y1="-23" x2="468" y2="-23" stroke="var(--border-subtle)" stroke-width="1" opacity="0.65"/>
+
+                  <rect class="w-art-chip" x="228" y="-13" width="15" height="15" fill="var(--tint-mint-bg)"/>
+                  <rect x="252" y="-9" width="126" height="7" rx="3.5" fill="var(--text-muted)" opacity="0.34"/>
+                  <rect class="w-art-chip" x="422" y="-11" width="46" height="11" fill="var(--tint-blue-bg)"/>
+                  <line x1="228" y1="12" x2="468" y2="12" stroke="var(--border-subtle)" stroke-width="1" opacity="0.65"/>
+
+                  <rect class="w-art-chip" x="228" y="22" width="15" height="15" fill="var(--tint-blue-bg)"/>
+                  <rect x="252" y="26" width="110" height="7" rx="3.5" fill="var(--text-muted)" opacity="0.34"/>
+                  <rect class="w-art-chip" x="422" y="24" width="46" height="11" fill="var(--tint-mint-bg)"/>
+                  <line x1="228" y1="47" x2="468" y2="47" stroke="var(--border-subtle)" stroke-width="1" opacity="0.65"/>
+
+                  <rect class="w-art-chip" x="228" y="57" width="15" height="15" fill="var(--tint-amber-bg)"/>
+                  <rect x="252" y="61" width="86" height="7" rx="3.5" fill="var(--text-muted)" opacity="0.34"/>
+                  <rect class="w-art-chip" x="422" y="59" width="46" height="11" fill="var(--tint-lilac-bg)"/>
+                  <line x1="228" y1="82" x2="468" y2="82" stroke="var(--border-subtle)" stroke-width="1" opacity="0.65"/>
+
+                  <rect class="w-art-chip" x="228" y="92" width="15" height="15" fill="var(--tint-mint-bg)"/>
+                  <rect x="252" y="96" width="126" height="7" rx="3.5" fill="var(--text-muted)" opacity="0.34"/>
+                  <rect class="w-art-chip" x="422" y="94" width="46" height="11" fill="var(--tint-blue-bg)"/>
+                  <line x1="228" y1="117" x2="468" y2="117" stroke="var(--border-subtle)" stroke-width="1" opacity="0.65"/>
+                </g>
+              </g>
+
+              <g class="w-art-float-donut">
+                <rect class="w-art-brutal-shadow" x="26" y="142" width="174" height="108"/>
+                <rect class="w-art-tile-lilac" x="22" y="138" width="174" height="108"/>
+                <circle cx="74" cy="192" r="27" stroke="var(--bg-surface)" stroke-width="9" opacity="0.88"/>
+                <circle class="w-donut-arc-sync" cx="74" cy="192" r="27" stroke="var(--tint-lilac-accent)" stroke-width="9" stroke-dasharray="98 170" stroke-linecap="round" transform="rotate(-90 74 192)"/>
+                <circle cx="74" cy="192" r="9" fill="var(--tint-lilac-accent)" opacity="0.22"/>
+                <rect class="w-donut-bar w-donut-bar-1" x="116" y="173" width="58" height="8" rx="4" fill="var(--tint-lilac-accent)" opacity="0.48"/>
+                <rect class="w-donut-bar w-donut-bar-2" x="116" y="189" width="52" height="7" rx="3.5" fill="var(--tint-lilac-accent)" opacity="0.32"/>
+                <rect class="w-donut-bar w-donut-bar-3" x="116" y="205" width="54" height="7" rx="3.5" fill="var(--tint-lilac-accent)" opacity="0.24"/>
+              </g>
+
+              <g class="w-art-float-shield">
+                <rect class="w-art-brutal-shadow" x="390" y="152" width="96" height="88"/>
+                <rect class="w-art-tile-mint" x="386" y="148" width="96" height="88"/>
+                <g stroke="var(--tint-mint-accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M434 170c4.5 3.2 9 4.4 12 4.4v9c0 7.5-5.2 13.5-12 15.8-6.8-2.3-12-8.3-12-15.8v-9c3 0 7.5-1.2 12-4.4Z"/>
+                  <path d="m429.5 184 3.2 3.2 6.3-6.5"/>
+                </g>
+                <rect x="412" y="210" width="44" height="6" rx="3" fill="var(--tint-mint-accent)" opacity="0.38"/>
+              </g>
+
+              <circle class="w-auth-art-dot" r="4" fill="var(--brand)">
+                <animateMotion dur="2.9s" repeatCount="indefinite" path="M98 52 C 154 52, 168 134, 248 138 C 322 142, 338 194, 386 194"/>
+              </circle>
+            </svg>
           </div>
 
           <div class="w-auth-trust">

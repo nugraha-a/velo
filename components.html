@@ -336,13 +336,10 @@
           <button type="button" class="w-cmd-trigger" data-open-cmdk aria-label="Search or run command">
             <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
             <span class="w-cmd-trigger-text" data-i18n="topbar.search">Search&hellip;</span>
-            <kbd class="w-kbd">&#8984; K</kbd>
+            <kbd class="w-kbd">Ctrl K</kbd>
           </button>
           <button type="button" class="w-icon-btn w-lang-btn" data-lang-toggle aria-label="Language: English (click for Indonesia)" title="Switch Language (EN / ID)">
             <span data-lang-code>EN</span>
-          </button>
-          <button type="button" class="w-icon-btn" data-density-toggle aria-label="Toggle compact density" aria-pressed="false" title="Toggle density">
-            <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
           </button>
           <button type="button" class="w-icon-btn" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false" title="Toggle Light/Dark theme">
             <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -365,7 +362,8 @@
 
       <main class="w-main">
         <header class="w-page-header">
-          <div>
+          <div class="w-page-header-copy">
+            <p class="w-page-eyebrow">Design System &amp; Primitives</p>
             <h1 class="w-page-title" id="main-content" tabindex="-1">Component &amp; Token Catalog</h1>
             <p class="w-page-desc">Copy-paste HTML primitives and calibrated pastel tokens for any stack.</p>
           </div>
@@ -378,7 +376,7 @@
           <button type="button" class="w-kit-nav-btn" data-kit-filter="patterns" aria-pressed="false" data-i18n="kit.tab.patterns">App Patterns</button>
         </nav>
         <!-- 7 Calibrated Silk-Gradient Cards -->
-        <section class="w-card">
+        <section class="w-card w-kit-section" data-kit-cat="overview">
           <header class="w-card-header">
             <div>
               <h2 class="w-card-title">1. Calibrated Silk-Gradient Cards (<code>data-tint</code>)</h2>
@@ -397,7 +395,7 @@
         </section>
 
         <!-- Buttons & Pills -->
-        <section class="w-card">
+        <section class="w-card w-kit-section" data-kit-cat="overview">
           <header class="w-card-header">
             <div>
               <h2 class="w-card-title">2. Buttons, Status Pills &amp; Copy-Ready Card Snippet</h2>
@@ -405,14 +403,56 @@
             </div>
             <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-copy-target="snippet-card">Copy Card HTML</button>
           </header>
-<div class="w-inline-row">
+          <div class="w-inline-row">
             <button type="button" class="w-btn w-btn-primary" data-demo-toast="Primary CTA triggered">Primary CTA</button>
             <button type="button" class="w-btn w-btn-brand" data-demo-toast="Brand Accent triggered">Brand Accent</button>
             <button type="button" class="w-btn w-btn-secondary" data-demo-toast="Secondary action triggered">Secondary</button>
             <button type="button" class="w-btn w-btn-ghost" data-demo-toast="Ghost action triggered">Ghost</button>
+            <button type="button" class="w-btn w-btn-success" data-demo-toast="Success variant triggered">Success</button>
+            <button type="button" class="w-btn w-btn-warning" data-demo-toast="Warning variant triggered">Warning</button>
+            <button type="button" class="w-btn w-btn-info" data-demo-toast="Info variant triggered">Info</button>
             <button type="button" class="w-btn w-btn-danger" data-demo-toast="Danger action previewed">Danger</button>
+            <button type="button" class="w-btn w-btn-secondary" disabled aria-busy="true" data-demo-toast="Loading preview"><span class="w-spinner" aria-hidden="true"></span><span>Loading</span></button>
+          </div>
+          <div class="w-inline-row" aria-label="Pastel tint buttons">
+            <button type="button" class="w-btn w-btn-tint w-btn-sm" data-tint="blue" data-demo-toast="Blue tint button triggered">BLUE</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-sm" data-tint="lilac" data-demo-toast="Lilac tint button triggered">LILAC</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-sm" data-tint="rose" data-demo-toast="Rose tint button triggered">ROSE</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-sm" data-tint="amber" data-demo-toast="Amber tint button triggered">AMBER</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-sm" data-tint="mint" data-demo-toast="Mint tint button triggered">MINT</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-sm" data-tint="pink" data-demo-toast="Pink tint button triggered">PINK</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-sm" data-tint="sky" data-demo-toast="Sky tint button triggered">SKY</button>
+          </div>
+          <div class="w-inline-row" aria-label="Outline buttons">
+            <button type="button" class="w-btn w-btn-outline w-btn-sm" data-demo-toast="Outline Primary triggered">Outline Primary</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-outline w-btn-sm" data-tint="blue" data-demo-toast="Outline Blue triggered">Outline Blue</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-outline w-btn-sm" data-tint="mint" data-demo-toast="Outline Mint triggered">Outline Mint</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-outline w-btn-sm" data-tint="rose" data-demo-toast="Outline Rose triggered">Outline Rose</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-outline w-btn-sm" data-tint="amber" data-demo-toast="Outline Amber triggered">Outline Amber</button>
+            <button type="button" class="w-btn w-btn-tint w-btn-outline w-btn-sm" data-tint="lilac" data-demo-toast="Outline Lilac triggered">Outline Lilac</button>
+          </div>
+          <div class="w-inline-row" aria-label="Button size scale">
+            <button type="button" class="w-btn w-btn-primary w-btn-xs" data-demo-toast="XS button triggered">XS</button>
+            <button type="button" class="w-btn w-btn-primary w-btn-sm" data-demo-toast="Small button triggered">Small</button>
+            <button type="button" class="w-btn w-btn-primary" data-demo-toast="Default button triggered">Default</button>
+            <button type="button" class="w-btn w-btn-primary w-btn-md" data-demo-toast="Medium button triggered">Medium</button>
+            <button type="button" class="w-btn w-btn-primary w-btn-lg" data-demo-toast="Large button triggered">Large</button>
+            <button type="button" class="w-btn w-btn-primary w-btn-xl" data-demo-toast="XL button triggered">XL</button>
+            <button type="button" class="w-btn w-btn-primary w-btn-xxl" data-demo-toast="XXL button triggered">XXL</button>
+          </div>
+          <div class="w-inline-row" aria-label="Status pills and avatar stack">
             <span class="w-status-pill" data-tint="mint"><span class="w-status-dot" aria-hidden="true"></span><span>Approved</span></span>
             <span class="w-status-pill" data-tint="amber"><span class="w-status-dot" aria-hidden="true"></span><span>Pending</span></span>
+            <span class="w-avatar-presence">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-1.svg" alt="Small operator avatar" width="24" height="24">
+              <span class="w-presence-dot" aria-hidden="true"></span>
+            </span>
+            <img class="w-avatar w-avatar-lg" src="assets/img/avatar-2.svg" alt="Large operator avatar" width="40" height="40">
+            <div class="w-avatar-stack" aria-label="Team members">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-1.svg" alt="Brooklyn Simmons" width="24" height="24">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-2.svg" alt="Arjun Mehta" width="24" height="24">
+              <img class="w-avatar w-avatar-sm" src="assets/img/avatar-3.svg" alt="Nadia Putri" width="24" height="24">
+            </div>
           </div>
           <p id="btn-demo-status" class="w-card-sub" role="status" aria-live="polite">Click any button above to test live feedback.</p>
           <pre class="w-code-block"><code id="snippet-card">&lt;article class="w-task-card" data-tint="blue"&gt;
@@ -429,7 +469,7 @@
 &lt;/article&gt;</code></pre>
         </section>
         <!-- 3. Card Progress Patterns Explorer -->
-        <section class="w-card">
+        <section class="w-card w-kit-section" data-kit-cat="overview">
           <header class="w-card-header">
             <div>
               <h2 class="w-card-title">3. Card Progress Patterns (Interactive &amp; Soft Surfaces)</h2>
@@ -483,7 +523,7 @@
         </section>
 
         <!-- 4. Interactive Primitives Playground -->
-        <section class="w-card">
+        <section class="w-card w-kit-section" data-kit-cat="overview">
           <header class="w-card-header">
             <div>
               <h2 class="w-card-title">4. Interactive Primitives Playground</h2>
@@ -546,8 +586,8 @@
               </thead>
               <tbody>
                 <tr>
-                  <td data-label="Component">Native Modal</td>
-                  <td data-label="Status"><span class="w-status-pill" data-tint="mint">Ready</span></td>
+                  <td data-label="Component" data-cell="primary">Native Modal</td>
+                  <td data-label="Status" data-cell="status"><span class="w-status-pill" data-tint="mint">Ready</span></td>
                   <td data-label="Progress">
                     <div class="w-progress-inline" data-tint="mint">
                       <div class="w-progress-capsule" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Native Modal readiness">
@@ -559,8 +599,8 @@
                   <td data-label="Tokens" class="w-tabular">14</td>
                 </tr>
                 <tr>
-                  <td data-label="Component">Top-Layer Popover</td>
-                  <td data-label="Status"><span class="w-status-pill" data-tint="blue">Active</span></td>
+                  <td data-label="Component" data-cell="primary">Top-Layer Popover</td>
+                  <td data-label="Status" data-cell="status"><span class="w-status-pill" data-tint="blue">Active</span></td>
                   <td data-label="Progress">
                     <div class="w-progress-inline" data-tint="blue">
                       <div class="w-progress-capsule" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Popover readiness">
@@ -572,8 +612,8 @@
                   <td data-label="Tokens" class="w-tabular">9</td>
                 </tr>
                 <tr>
-                  <td data-label="Component">Form Validation</td>
-                  <td data-label="Status"><span class="w-status-pill" data-tint="amber">Verified</span></td>
+                  <td data-label="Component" data-cell="primary">Form Validation</td>
+                  <td data-label="Status" data-cell="status"><span class="w-status-pill" data-tint="amber">Verified</span></td>
                   <td data-label="Progress">
                     <div class="w-progress-inline" data-tint="amber">
                       <div class="w-progress-capsule" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Validation readiness">
@@ -590,7 +630,7 @@
         </section>
 
         <!-- 5. Copy-Paste Kit Snippets -->
-        <section class="w-card">
+        <section class="w-card w-kit-section" data-kit-cat="overview">
           <header class="w-card-header">
             <div>
               <h2 class="w-card-title">5. Copy-Paste Kit Snippets</h2>
@@ -717,7 +757,7 @@
         </section>
 
         <!-- 6. Enterprise UI Primitives (Tooltip, Accordion, Stepper, Combobox, Dropzone, Timeline & Diff) -->
-        <section class="w-card">
+        <section class="w-card w-kit-section" data-kit-cat="overview">
           <header class="w-card-header">
             <div>
               <h2 class="w-card-title">6. Enterprise UI Primitives</h2>
@@ -747,6 +787,7 @@
             </div>
             <button type="button" class="w-btn w-btn-primary" data-demo-loading="Sync complete">Run Async Sync</button>
             <button type="button" class="w-btn w-btn-secondary" data-tooltip="Keyboard shortcut: Cmd/Ctrl + K" data-demo-toast="Tooltip button clicked">Hover Tooltip</button>
+            <button type="button" class="w-btn w-btn-secondary" data-flyout-preview="Workspace &amp; Team" aria-controls="nav-team-sub" aria-expanded="false">Preview Rail Flyout</button>
             <button type="button" class="w-btn w-btn-danger" data-dialog-open="dialog-confirm-delete">Destructive Confirm</button>
           </div>
 
@@ -788,6 +829,10 @@
                     </div>
                   </div>
                 </div>
+              </div>
+              <div class="w-stack" aria-label="Skeleton loading placeholder">
+                <div class="w-skeleton w-skeleton-sm" aria-hidden="true"></div>
+                <div class="w-skeleton w-skeleton-line" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -929,8 +974,14 @@
                 </div>
               </div>
               <div class="w-diff-grid">
-                <div class="w-diff-box w-diff-before">- role: "editor"</div>
-                <div class="w-diff-box w-diff-after">+ role: "admin"</div>
+                <div class="w-diff-box w-diff-before">
+                  <span class="w-diff-head"><span aria-hidden="true">&minus;</span> Before</span>
+                  <code class="w-diff-code">- role: "editor"</code>
+                </div>
+                <div class="w-diff-box w-diff-after">
+                  <span class="w-diff-head"><span aria-hidden="true">+</span> After</span>
+                  <code class="w-diff-code">+ role: "admin"</code>
+                </div>
               </div>
             </div>
 
@@ -943,6 +994,76 @@
                 <div class="w-dl-row"><dt class="w-dl-term">Data Region</dt><dd class="w-dl-val">ap-southeast-1 (Jakarta)</dd></div>
                 <div class="w-dl-row"><dt class="w-dl-term">2FA Enforcement</dt><dd class="w-dl-val"><span class="w-status-pill" data-tint="mint">Enabled</span></dd></div>
               </dl>
+            </div>
+          </div>
+
+          <div class="w-playground-grid">
+            <!-- Flow Nodes -->
+            <div class="w-soft-panel">
+              <span class="w-label">Interactive Flow Nodes</span>
+              <div class="w-flow-grid">
+                <button type="button" class="w-flow-node" data-flow-node aria-current="step">
+                  <span class="w-label">Step 1</span>
+                  <strong>Validate</strong>
+                  <span class="w-card-sub">Schema check</span>
+                </button>
+                <button type="button" class="w-flow-node" data-flow-node>
+                  <span class="w-label">Step 2</span>
+                  <strong>Approve</strong>
+                  <span class="w-card-sub">Manager sign-off</span>
+                </button>
+                <button type="button" class="w-flow-node" data-flow-node>
+                  <span class="w-label">Step 3</span>
+                  <strong>Dispatch</strong>
+                  <span class="w-card-sub">Live webhook</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Accessible Error Summary & Sticky Mobile Actions -->
+            <div class="w-soft-panel">
+              <span class="w-label">Validation Error Summary &amp; Action Bar</span>
+              <div class="w-error-focus-ring" tabindex="-1">
+                <div class="w-alert" data-variant="danger" role="alert">
+                  <svg class="w-icon w-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <div>
+                    <strong>Attention Needed</strong>
+                    <ul class="w-error-summary-list">
+                      <li><strong>Asset Code:</strong> Must follow AST-YYYY-NNNN format.</li>
+                      <li><strong>Assignee:</strong> Select an active workspace member.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="w-sticky-mobile-actions">
+                <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-demo-toast="Draft discarded">Discard</button>
+                <button type="button" class="w-btn w-btn-primary w-btn-sm" data-demo-toast="Form validated">Save Changes</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs, Policy Flag & Unsaved Changes Bar -->
+          <div class="w-soft-panel">
+            <span class="w-label">Tabs, Policy Flag &amp; Unsaved Changes Bar</span>
+            <div class="w-stack" data-velo-tabs>
+              <div class="w-segmented" role="tablist" aria-label="Sample tab panel">
+                <button id="kit-tab-summary" type="button" role="tab" class="w-segmented-btn" data-velo-tab="summary" aria-selected="true" tabindex="0">Summary</button>
+                <button id="kit-tab-policy" type="button" role="tab" class="w-segmented-btn" data-velo-tab="policy" aria-selected="false" tabindex="-1">Policy</button>
+                <button id="kit-tab-history" type="button" role="tab" class="w-segmented-btn" data-velo-tab="history" aria-selected="false" tabindex="-1">History</button>
+              </div>
+              <div role="tabpanel" aria-labelledby="kit-tab-summary" data-velo-tab-panel="summary">
+                <p class="w-card-sub">Interactive tab panel with Left/Right arrow keyboard navigation.</p>
+              </div>
+              <div role="tabpanel" aria-labelledby="kit-tab-policy" data-velo-tab-panel="policy" hidden>
+                <div class="w-policy-flag" data-policy="ok">Verified Access &middot; Active policy verified by server on every request.</div>
+              </div>
+              <div role="tabpanel" aria-labelledby="kit-tab-history" data-velo-tab-panel="history" hidden>
+                <p class="w-card-sub">All configuration updates are recorded in the workspace audit log.</p>
+              </div>
+            </div>
+            <div class="w-inline-row">
+              <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-unsaved-toggle="kit-unsaved-bar" aria-pressed="false">Show Unsaved Bar</button>
+              <a href="records.html" class="w-btn w-btn-ghost w-btn-sm">View DataTable Example</a>
             </div>
           </div>
         </section>
@@ -987,6 +1108,15 @@
                   <button type="button" class="w-stepper-btn" data-qty-inc aria-label="Increase quantity">+</button>
                 </div>
               </div>
+              <div class="w-field">
+                <label for="kit-multi-scope" class="w-label">Allowed Scopes (Multi-Select)</label>
+                <select id="kit-multi-scope" class="w-select" multiple>
+                  <option value="assets:read" selected>Assets Read</option>
+                  <option value="assets:write" selected>Assets Write</option>
+                  <option value="audit:export">Audit Export</option>
+                  <option value="settings:admin">Settings Admin</option>
+                </select>
+              </div>
             </div>
 
             <div class="w-soft-panel">
@@ -1017,28 +1147,55 @@
                   <span class="w-card-sub" data-strength-label>Good</span>
                 </div>
               </div>
+              <div class="w-form-grid">
+                <div class="w-field">
+                  <label for="kit-valid-code" class="w-label">Asset Code (Valid)</label>
+                  <input id="kit-valid-code" class="w-input" type="text" value="AST-2026-0042" data-valid="true">
+                  <span class="w-field-success">Asset code format verified.</span>
+                </div>
+                <div class="w-field">
+                  <label for="kit-invalid-code" class="w-label">Asset Code (Invalid)</label>
+                  <input id="kit-invalid-code" class="w-input" type="text" value="INVALID" aria-invalid="true">
+                  <span class="w-field-error" role="alert">Expected AST-YYYY-NNNN format.</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Section 8-9: Financial & Data Primitives + Zero-JS SVG Charts -->
+        <!-- Section 8-9: Financial & Data Primitives + Interactive SVG Charts -->
         <section id="sec-data" class="w-card w-kit-section" data-kit-cat="data">
           <header class="w-card-header">
             <div>
-              <h2 class="w-card-title">8. Financial Data, Tree-Table &amp; Zero-JS SVG Charts</h2>
-              <p class="w-card-sub">KPI sparklines, double-entry balance bar, expandable P&amp;L tree-table, and pure SVG charts.</p>
+              <h2 class="w-card-title">8. Financial Data, Tree-Table &amp; Interactive SVG Charts</h2>
+              <p class="w-card-sub">Scrubbable KPI sparklines, radial/linear/discrete gauges, Y-axis bar chart, interactive donut, heatmap, metric bars, balance bar, and P&amp;L tree-table.</p>
             </div>
           </header>
-          <div class="w-chart-grid">
+
+          <!-- Row 1: Scrubbable KPI Sparkline, Funnel & Radial Gauge -->
+          <div class="w-chart-grid-3">
             <div class="w-kpi-spark">
               <div class="w-kpi-spark-head">
                 <span class="w-card-sub">Monthly Revenue</span>
-                <span class="w-sla-chip">SLA 02:14:00</span>
+                <span class="w-sla-chip w-tabular" data-spark-readout data-spark-default="SLA 02:14:00">SLA 02:14:00</span>
               </div>
-              <div class="w-kpi-spark-val">$84,920</div>
-              <svg class="w-svg-chart" viewBox="0 0 240 48" aria-label="Revenue trend sparkline">
-                <polyline fill="none" stroke="var(--brand)" stroke-width="2.5" points="4,40 44,32 84,36 124,20 164,24 204,10 236,6" />
-              </svg>
+              <div class="w-inline-row">
+                <div class="w-kpi-spark-val w-tabular">$84,920</div>
+                <span class="w-status-pill" data-tint="mint">+14.2%</span>
+              </div>
+              <div class="w-spark-scrub" data-spark-scrub data-spark-points="72,78,75,84,81,90,94" tabindex="0" role="img" aria-label="Monthly revenue sparkline. Use left or right arrows to inspect data points.">
+                <svg class="w-svg-chart" viewBox="0 0 240 48" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="kit-spark-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--brand)" stop-opacity="0.24"/>
+                      <stop offset="100%" stop-color="var(--brand)" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon class="w-spark-area" fill="url(#kit-spark-grad)" points="0,48 0,42 40,32.7 80,37.4 120,23.5 160,28.1 200,14.2 240,8 240,48"/>
+                  <polyline class="w-spark-line" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,42 40,32.7 80,37.4 120,23.5 160,28.1 200,14.2 240,8"/>
+                  <circle class="w-spark-dot" cx="240" cy="8" r="2.5" fill="var(--brand)"/>
+                </svg>
+              </div>
             </div>
 
             <div class="w-kpi-spark">
@@ -1047,6 +1204,155 @@
                 <div class="w-funnel-row"><span>Leads</span><div class="w-funnel-track"><div class="w-funnel-bar" style="inline-size: 100%;"></div></div><strong>1,240</strong></div>
                 <div class="w-funnel-row"><span>Qualified</span><div class="w-funnel-track"><div class="w-funnel-bar" style="inline-size: 68%;"></div></div><strong>842</strong></div>
                 <div class="w-funnel-row"><span>Closed Won</span><div class="w-funnel-track"><div class="w-funnel-bar" style="inline-size: 34%;"></div></div><strong>418</strong></div>
+              </div>
+            </div>
+
+            <div class="w-kpi-spark">
+              <div class="w-kpi-spark-head">
+                <span class="w-card-sub">Audit Readiness</span>
+                <span class="w-status-pill" data-tint="mint">Optimal</span>
+              </div>
+              <div class="w-gauge-radial" role="meter" aria-label="Audit Readiness" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                <svg viewBox="0 0 96 96" aria-hidden="true">
+                  <circle cx="48" cy="48" r="36" fill="none" stroke="var(--bg-surface-subtle)" stroke-width="8"/>
+                  <circle class="w-gauge-radial-arc" cx="48" cy="48" r="36" fill="none" stroke="var(--brand)" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.19" stroke-dashoffset="18.1" transform="rotate(-90 48 48)"/>
+                </svg>
+                <div class="w-gauge-radial-center">
+                  <strong class="w-tabular">92%</strong>
+                  <span class="w-hint">Target 95%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Y-Axis Bar Chart & Interactive Donut -->
+          <div class="w-kit-grid">
+            <div class="w-soft-panel">
+              <div class="w-totals-row">
+                <span class="w-label">Daily Audits (Mon&ndash;Sun)</span>
+                <span class="w-status-pill" data-tint="blue"><span class="w-status-dot" aria-hidden="true"></span><span>Peak: Fri (42)</span></span>
+              </div>
+              <div class="w-bar-chart-frame">
+                <div class="w-bar-chart-plot">
+                  <div class="w-bar-gridlines" aria-hidden="true">
+                    <span class="w-bar-gridline"></span>
+                    <span class="w-bar-gridline"></span>
+                    <span class="w-bar-gridline"></span>
+                  </div>
+                  <div class="w-bar-chart" role="img" aria-label="Daily audits bar chart" style="grid-template-columns: repeat(7, minmax(0, 1fr));">
+                    <div tabindex="0" class="w-bar-col" aria-label="Mon: 24"><span class="w-bar-val w-tabular">24</span><div class="w-bar-track"><div class="w-bar-fill" style="block-size: 57%;"></div></div><span class="w-bar-label">Mon</span></div>
+                    <div tabindex="0" class="w-bar-col" aria-label="Tue: 31"><span class="w-bar-val w-tabular">31</span><div class="w-bar-track"><div class="w-bar-fill" style="block-size: 74%;"></div></div><span class="w-bar-label">Tue</span></div>
+                    <div tabindex="0" class="w-bar-col" aria-label="Wed: 28"><span class="w-bar-val w-tabular">28</span><div class="w-bar-track"><div class="w-bar-fill" style="block-size: 67%;"></div></div><span class="w-bar-label">Wed</span></div>
+                    <div tabindex="0" class="w-bar-col" aria-label="Thu: 35"><span class="w-bar-val w-tabular">35</span><div class="w-bar-track"><div class="w-bar-fill" style="block-size: 83%;"></div></div><span class="w-bar-label">Thu</span></div>
+                    <div tabindex="0" class="w-bar-col" data-peak="true" aria-label="Fri: 42"><span class="w-bar-val w-tabular">42</span><div class="w-bar-track"><div class="w-bar-fill" style="block-size: 100%;"></div></div><span class="w-bar-label">Fri</span></div>
+                    <div tabindex="0" class="w-bar-col" aria-label="Sat: 19"><span class="w-bar-val w-tabular">19</span><div class="w-bar-track"><div class="w-bar-fill" style="block-size: 45%;"></div></div><span class="w-bar-label">Sat</span></div>
+                    <div tabindex="0" class="w-bar-col" aria-label="Sun: 14"><span class="w-bar-val w-tabular">14</span><div class="w-bar-track"><div class="w-bar-fill" style="block-size: 33%;"></div></div><span class="w-bar-label">Sun</span></div>
+                  </div>
+                </div>
+                <div class="w-bar-yaxis" aria-hidden="true">
+                  <span class="w-tabular">42</span>
+                  <span class="w-tabular">21</span>
+                  <span class="w-tabular">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-soft-panel">
+              <div class="w-totals-row">
+                <span class="w-label">Asset Condition Mix</span>
+                <span class="w-hint">Hover or click segment</span>
+              </div>
+              <div class="w-donut-wrap" data-donut-interactive>
+                <div class="w-donut-svg-wrap">
+                  <svg class="w-donut-svg" viewBox="0 0 42 42" aria-hidden="true">
+                    <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--bg-surface-subtle)" stroke-width="5"/>
+                    <circle class="w-donut-seg" data-donut-seg="good" cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--tint-mint-accent)" stroke-width="5" stroke-dasharray="60.6 39.4" stroke-dashoffset="25"/>
+                    <circle class="w-donut-seg" data-donut-seg="maint" cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--tint-amber-accent)" stroke-width="5" stroke-dasharray="23.6 76.4" stroke-dashoffset="-37"/>
+                    <circle class="w-donut-seg" data-donut-seg="retired" cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--tint-blue-accent)" stroke-width="5" stroke-dasharray="11.6 88.4" stroke-dashoffset="-62"/>
+                  </svg>
+                  <div class="w-donut-center">
+                    <strong class="w-tabular" data-donut-center-val data-default-val="1,240">1,240</strong>
+                    <span class="w-card-sub" data-donut-center-label data-default-label="Total Assets">Total Assets</span>
+                  </div>
+                </div>
+                <div class="w-donut-legend">
+                  <button type="button" class="w-donut-row w-donut-row-btn" data-donut-key="good" data-donut-pct="62%" data-donut-label="Good" aria-pressed="false">
+                    <span class="w-donut-key"><span class="w-status-pill" data-tint="mint">Good</span></span>
+                    <strong class="w-tabular">62%</strong>
+                  </button>
+                  <button type="button" class="w-donut-row w-donut-row-btn" data-donut-key="maint" data-donut-pct="25%" data-donut-label="Maintenance" aria-pressed="false">
+                    <span class="w-donut-key"><span class="w-status-pill" data-tint="amber">Maintenance</span></span>
+                    <strong class="w-tabular">25%</strong>
+                  </button>
+                  <button type="button" class="w-donut-row w-donut-row-btn" data-donut-key="retired" data-donut-pct="13%" data-donut-label="Retired" aria-pressed="false">
+                    <span class="w-donut-key"><span class="w-status-pill" data-tint="blue">Retired</span></span>
+                    <strong class="w-tabular">13%</strong>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Stacked Bar + Metric Bars & Linear/Discrete Gauges + Heatmap -->
+          <div class="w-kit-grid">
+            <div class="w-soft-panel">
+              <span class="w-label">Category Distribution</span>
+              <div class="w-stacked-bar" role="img" aria-label="Asset distribution across categories">
+                <div class="w-stacked-seg" data-tint="blue" style="inline-size: 48%;"></div>
+                <div class="w-stacked-seg" data-tint="mint" style="inline-size: 32%;"></div>
+                <div class="w-stacked-seg" data-tint="lilac" style="inline-size: 20%;"></div>
+              </div>
+              <div class="w-chart-legend">
+                <span class="w-legend-item"><span class="w-legend-dot" data-tint="blue"></span><span>IT Hardware (48%)</span></span>
+                <span class="w-legend-item"><span class="w-legend-dot" data-tint="mint"></span><span>Furniture (32%)</span></span>
+                <span class="w-legend-item"><span class="w-legend-dot" data-tint="lilac"></span><span>Vehicles (20%)</span></span>
+              </div>
+              <div class="w-metric-bars">
+                <div class="w-metric-bar-row" data-tint="blue">
+                  <div class="w-progress-meta"><span>IT Hardware <span class="w-hint">&middot; 420 units</span></span><strong class="w-tabular">48%</strong></div>
+                  <div class="w-progress-capsule" role="progressbar" aria-valuenow="48" aria-valuemin="0" aria-valuemax="100"><div class="w-progress-capsule-fill" style="inline-size: 48%;"></div></div>
+                </div>
+                <div class="w-metric-bar-row" data-tint="mint">
+                  <div class="w-progress-meta"><span>Furniture <span class="w-hint">&middot; 280 units</span></span><strong class="w-tabular">32%</strong></div>
+                  <div class="w-progress-capsule" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100"><div class="w-progress-capsule-fill" style="inline-size: 32%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-soft-panel">
+              <div class="w-credit-gauge">
+                <div class="w-totals-row">
+                  <span class="w-card-sub">Operational Readiness</span>
+                  <div class="w-inline-row"><strong class="w-tabular">92%</strong><span class="w-status-pill" data-tint="mint">Ready</span></div>
+                </div>
+                <div class="w-gauge-track" role="meter" aria-label="Operational Readiness" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                  <div class="w-gauge-fill" style="inline-size: 92%;"></div>
+                </div>
+                <div class="w-totals-row"><span class="w-hint w-tabular">0%</span><span class="w-hint">Threshold 85%</span><span class="w-hint w-tabular">100%</span></div>
+              </div>
+              <div class="w-credit-gauge">
+                <div class="w-totals-row">
+                  <span class="w-card-sub">Discrete 10-Segment Meter</span>
+                  <strong class="w-tabular">80%</strong>
+                </div>
+                <div class="w-gauge-discrete" role="meter" aria-label="Discrete meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  <span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="true"></span><span class="w-gauge-seg" data-filled="false"></span><span class="w-gauge-seg" data-filled="false"></span>
+                </div>
+              </div>
+              <div class="w-heatmap-box">
+                <div class="w-totals-row"><span class="w-label">Weekly Activity</span><span class="w-status-pill" data-tint="lilac">4 Weeks</span></div>
+                <div class="w-heatmap-days" style="grid-template-columns: repeat(7, minmax(0, 1fr));" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                <div class="w-heatmap" role="img" aria-label="4-week activity heatmap" style="grid-template-columns: repeat(7, minmax(0, 1fr));">
+                  <span class="w-heat-cell" data-level="1"></span><span class="w-heat-cell" data-level="2"></span><span class="w-heat-cell" data-level="3"></span><span class="w-heat-cell" data-level="2"></span><span class="w-heat-cell" data-level="4"></span><span class="w-heat-cell" data-level="1"></span><span class="w-heat-cell" data-level="0"></span>
+                  <span class="w-heat-cell" data-level="2"></span><span class="w-heat-cell" data-level="3"></span><span class="w-heat-cell" data-level="4"></span><span class="w-heat-cell" data-level="3"></span><span class="w-heat-cell" data-level="2"></span><span class="w-heat-cell" data-level="1"></span><span class="w-heat-cell" data-level="0"></span>
+                  <span class="w-heat-cell" data-level="1"></span><span class="w-heat-cell" data-level="4"></span><span class="w-heat-cell" data-level="3"></span><span class="w-heat-cell" data-level="2"></span><span class="w-heat-cell" data-level="4"></span><span class="w-heat-cell" data-level="2"></span><span class="w-heat-cell" data-level="1"></span>
+                  <span class="w-heat-cell" data-level="0"></span><span class="w-heat-cell" data-level="2"></span><span class="w-heat-cell" data-level="3"></span><span class="w-heat-cell" data-level="4"></span><span class="w-heat-cell" data-level="3"></span><span class="w-heat-cell" data-level="1"></span><span class="w-heat-cell" data-level="0"></span>
+                </div>
+                <div class="w-heatmap-legend" aria-hidden="true">
+                  <span class="w-hint">Less</span>
+                  <span class="w-heat-cell w-heat-cell-legend" data-level="0"></span><span class="w-heat-cell w-heat-cell-legend" data-level="1"></span><span class="w-heat-cell w-heat-cell-legend" data-level="2"></span><span class="w-heat-cell w-heat-cell-legend" data-level="3"></span><span class="w-heat-cell w-heat-cell-legend" data-level="4"></span>
+                  <span class="w-hint">More</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1117,14 +1423,20 @@
             <div class="w-soft-panel">
               <p class="w-label">Omnichannel Chat &amp; Quick Reply</p>
               <div id="demo-chat-thread" class="w-chat-thread">
-                <div class="w-chat-bubble" data-dir="in">Hi, can we get an e-Faktur PDF for INV-2026-084?</div>
-                <div class="w-chat-bubble" data-dir="note">Internal Note: Tax NPWP verified in Tax & e-Faktur.</div>
+                <div class="w-chat-bubble" data-dir="in">
+                  <p>Hi, can we get an e-Faktur PDF for INV-2026-084?</p>
+                  <span class="w-hint">09:41 &middot; Customer</span>
+                </div>
+                <div class="w-chat-bubble" data-dir="note">
+                  <p>Internal Note: Tax NPWP verified in Tax &amp; e-Faktur.</p>
+                  <span class="w-hint">09:42 &middot; Finance Ops</span>
+                </div>
               </div>
               <div class="w-chat-quick-row">
                 <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-chat-quick="Sending e-Faktur PDF now.">Send e-Faktur</button>
                 <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-chat-quick="Your ticket is resolved.">Mark Resolved</button>
               </div>
-              <form id="demo-chat-form" class="w-inline-row">
+              <form id="demo-chat-form" class="w-chat-composer">
                 <label for="demo-chat-input" class="w-sr-only">Reply message</label>
                 <input id="demo-chat-input" class="w-input" type="text" placeholder="Type a reply…">
                 <button type="submit" class="w-btn w-btn-primary w-btn-sm">Send</button>
@@ -1360,6 +1672,15 @@
     </div>
   </div>
 
+  <!-- Floating Unsaved Changes Bar -->
+  <div id="kit-unsaved-bar" class="w-unsaved-bar" data-visible="false" role="status" aria-live="polite">
+    <span>Sample UI Kit changes are unsaved.</span>
+    <div class="w-inline-row">
+      <button type="button" class="w-btn w-btn-ghost w-btn-sm" data-unsaved-discard="kit-unsaved-bar">Discard</button>
+      <button type="button" class="w-btn w-btn-brand w-btn-sm" data-unsaved-save="kit-unsaved-bar">Save</button>
+    </div>
+  </div>
+
   <div id="popover-playground-demo" popover="auto" class="w-popover w-popover-anchored">
     <div focusgroup="menu nomemory" class="w-menu-list" aria-label="Sample popover actions">
       <button type="button" class="w-menu-item" data-demo-toast="Filtered by active sprint">Filter by active sprint</button>
@@ -1467,9 +1788,9 @@
               <tr><th scope="col">Module</th><th scope="col">Owner</th><th scope="col">Status</th></tr>
             </thead>
             <tbody>
-              <tr><td data-label="Module">Design Tokens v2</td><td data-label="Owner">Hana Kim</td><td data-label="Status"><span class="w-status-pill" data-tint="mint">Approved</span></td></tr>
-              <tr><td data-label="Module">Activities Feed</td><td data-label="Owner">Arjun Mehta</td><td data-label="Status"><span class="w-status-pill" data-tint="blue">Verified</span></td></tr>
-              <tr><td data-label="Module">Multi-Level Sidebar</td><td data-label="Owner">Brooklyn Simmons</td><td data-label="Status"><span class="w-status-pill" data-tint="lilac">In Review</span></td></tr>
+              <tr><td data-label="Module" data-cell="primary">Design Tokens v2</td><td data-label="Owner">Hana Kim</td><td data-label="Status" data-cell="status"><span class="w-status-pill" data-tint="mint">Approved</span></td></tr>
+              <tr><td data-label="Module" data-cell="primary">Activities Feed</td><td data-label="Owner">Arjun Mehta</td><td data-label="Status" data-cell="status"><span class="w-status-pill" data-tint="blue">Verified</span></td></tr>
+              <tr><td data-label="Module" data-cell="primary">Multi-Level Sidebar</td><td data-label="Owner">Brooklyn Simmons</td><td data-label="Status" data-cell="status"><span class="w-status-pill" data-tint="lilac">In Review</span></td></tr>
             </tbody>
           </table>
         </div>
