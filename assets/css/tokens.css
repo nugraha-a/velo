@@ -1137,6 +1137,7 @@
     --sb-badge-active-bg: #9c86ff;
     --sb-badge-active-fg: #121024;
     --sb-focus: #b7a6ff;
+    --sb-presence-dot: #34d399;
     --sb-scrollbar-thumb: #39405a;
   }
 
@@ -1239,6 +1240,7 @@
     --sb-ws-hover-bg: rgba(255, 255, 255, 0.86);
     --sb-badge-bg: rgba(255, 255, 255, 0.72);
     --sb-badge-fg: #3c18b8;
+    --sb-presence-ring: #ebe6fd;
   }
 
   :root[data-theme="dark"][data-surface="glass"][data-sidebar-color="iris"] {
@@ -1267,6 +1269,7 @@
     --sb-badge-active-bg: #b2a1ff;
     --sb-badge-active-fg: #121024;
     --sb-focus: #c6b8ff;
+    --sb-presence-ring: #1e183a;
   }
 
   /* Apple HIG Surface — Defaults & Presets (vibrant | sheet | liquid | graphite) */
@@ -1299,7 +1302,7 @@
     --sb-ws-badge-bg: var(--apple-seg-thumb);
     --sb-ws-badge-fg: var(--text-primary);
     --sb-ws-badge-border: transparent;
-    --sb-presence-ring: var(--apple-sidebar-bg);
+    --sb-presence-ring: var(--sb-bg);
   }
 
   :root[data-surface="apple"][data-sidebar-color="sheet"] {
@@ -1373,6 +1376,7 @@
     --sb-ws-badge-fg: #ffffff;
     --sb-badge-fg: #c7c7cc;
     --sb-focus: #64b5ff;
+    --sb-presence-dot: #30d158;
     --sb-scrollbar-thumb: rgba(255, 255, 255, 0.22);
   }
 
@@ -1405,7 +1409,7 @@
     --sb-ws-border: var(--border-strong);
     --sb-ws-hover-border: var(--border-strong);
     --sb-ws-badge-border: var(--border-strong);
-    --sb-presence-ring: var(--brutal-sidebar-bg);
+    --sb-presence-ring: var(--sb-bg);
   }
 
   :root[data-surface="brutal"][data-sidebar-color="paper"] {
@@ -1540,6 +1544,7 @@
     --sb-badge-active-fg: #ffde00;
     --sb-badge-active-border: #111111;
     --sb-focus: #ffde00;
+    --sb-presence-dot: #34d399;
     --sb-scrollbar-thumb: #52505c;
   }
 

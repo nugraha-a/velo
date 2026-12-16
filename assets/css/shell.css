@@ -193,6 +193,16 @@
     border-color: var(--border-subtle);
   }
 
+  .w-sidebar .w-sidebar-toggle {
+    color: var(--sb-text-muted);
+  }
+
+  .w-sidebar .w-sidebar-toggle:hover {
+    background-color: var(--sb-hover-bg);
+    color: var(--sb-text);
+    border-color: var(--sb-border);
+  }
+
   .w-nav-scroll {
     display: flex;
     flex-direction: column;
@@ -500,7 +510,7 @@
     inline-size: 0.5rem;
     block-size: 0.5rem;
     border-radius: var(--radius-pill);
-    background-color: var(--status-success-fg);
+    background-color: var(--sb-presence-dot, var(--status-success-fg));
     box-shadow: 0 0 0 2px var(--sb-presence-ring);
   }
 
@@ -1561,6 +1571,11 @@
     border-color: transparent;
   }
 
+  :root[data-surface="apple"] .w-sidebar .w-sidebar-toggle:hover {
+    background-color: var(--sb-hover-bg);
+    border-color: transparent;
+  }
+
   :root[data-surface="apple"] .w-nav-scroll {
     gap: 0.75rem;
     padding: 0.375rem 0.625rem 0.625rem;
@@ -1649,7 +1664,7 @@
     color: var(--text-faint);
   }
 
-  :root[data-surface="apple"] .w-sidebar .w-nav-link .w-nav-chevron {
+  :root[data-surface="apple"] .w-sidebar :is(.w-nav-link, .w-nav-sublink) .w-nav-chevron {
     color: var(--sb-text-faint);
   }
 
