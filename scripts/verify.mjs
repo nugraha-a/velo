@@ -302,7 +302,7 @@ function runStaticChecks() {
     }
 
     // Zero-Dead-Button static audit
-    const wiredButtonAttrRe = /\b(?:type="submit"|popovertarget=|data-dialog-open=|data-dialog-close|data-sidebar-collapse|data-subtoggle|data-mobile-menu|data-open-cmdk|data-theme-toggle|data-lang-toggle|data-fullscreen-toggle|data-flyout-preview=|data-flow-node|data-donut-key=|data-velo-tab=|data-unsaved-toggle=|data-unsaved-discard=|data-unsaved-save=|data-layout-width-pick=|data-nav-pos-pick=|data-footer-pick=|data-mod-tab|data-acc-filter=|data-acc-currency=|data-acc-jump=|data-acc-inspect-jnl|data-acc-jnl-add-line|data-acc-jnl-remove-line|data-acc-jnl-post|data-acc-jnl-reverse|data-acc-tree-all=|data-acc-inv-filter=|data-acc-inspect-inv|data-acc-inv-pay|data-acc-po-filter=|data-acc-po-bill|data-acc-bill-pay|data-acc-bank-pick=|data-acc-reconcile-create|data-acc-coa-filter=|data-reconcile-match|data-tax-filter=|data-tax-approve|data-exp-filter=|data-exp-approve|data-card-freeze|data-hr-clock|data-hr-filter=|data-hr-leave-approve|data-crm-thread|data-crm-quick=|data-crm-stage=|data-crm-advance|data-pos-cat=|data-pos-checkout|data-sku-restock|data-sign-filter=|data-sign-complete|data-meterai-stamp|data-room-slot=|data-wf-toggle|data-wf-add-step|data-form-add-field=|data-line-add|data-line-remove|data-po-approve|data-report-switch=|data-run-depreciation|data-tax-entity=|data-efaktur-dir=|data-efaktur-upload|data-bpe-open|data-exp-inspect|data-advance-settle|data-travel-approve|data-merchant-lock|data-pay-method=|data-payout-disburse|data-cap-tenure=|data-cap-pay-inst|data-payroll-step=|data-emp-inspect|data-payslip-open|data-okr-bump|data-flex-redeem|data-lms-cat=|data-quiz-pick|data-quiz-submit|data-cert-open|data-crm-note-mode|data-kanban-move|data-wa-broadcast-send|data-pos-pay=|data-floor-table|data-kds-bump|data-shift-close|data-omni-sync|data-omni-push|data-awb-open|data-sig-clear|data-sig-mode=|data-sig-apply|data-place-marker=|data-wf-node|data-coll-view=|data-coll-add-col|data-erp-entity=|data-wo-advance|data-erp-transfer|w-column-toggle|data-card-menu-btn|data-filter-tint=|data-card-action=|data-cmd-action=|data-href=|data-status-filter=|data-sort-col=|data-inspect-row|data-settings-tab|data-copy-target=|data-demo-toast=|data-snippet-tab=|data-auth-switch=|data-password-toggle=|data-velocity-range=|data-activity-filter=|data-notif-clear|data-detail-complete|data-ws-select=|data-user-theme|data-surface-pick=|data-theme-pick=|data-density-pick=|data-lang-pick=|data-theme-reset|data-segmented-btn|data-demo-loading=|data-accordion-trigger|data-step-prev|data-step-next|data-combobox-option=|data-combobox-remove=|data-date-preset=|data-page-nav=|data-page-num=|data-invite-member|data-revoke-session=|data-billing-cycle=|data-download-invoice=|data-generate-key|data-revoke-key=|data-resend-webhook=|data-audit-filter=|data-inspect-audit|data-export-workspace|data-dirty-discard|data-dirty-save|data-cal-view=|data-cal-filter=|data-cal-event|data-error-tab=|data-feed-filter=|data-feed-mark-read|data-feed-inspect|data-feed-actor-pick=|data-qty-dec|data-qty-inc|data-rating-star=|data-tree-toggle=|data-approval-action=|data-chat-quick=|data-pos-add=|data-pos-clear|data-sign-stamp=|data-kit-filter=|id="(?:records-bulk-clear|records-bulk-export|records-reset-filters|activities-reset-filters)")/;
+    const wiredButtonAttrRe = /\b(?:type="submit"|popovertarget=|data-dialog-open=|data-dialog-close|data-sidebar-collapse|data-subtoggle|data-mobile-menu|data-open-cmdk|data-theme-toggle|data-lang-toggle|data-fullscreen-toggle|data-flyout-preview=|data-flow-node|data-donut-key=|data-velo-tab=|data-unsaved-toggle=|data-unsaved-discard=|data-unsaved-save=|data-layout-width-pick=|data-nav-pos-pick=|data-footer-pick=|data-mod-tab|data-acc-filter=|data-acc-currency=|data-acc-jump=|data-acc-inspect-jnl|data-acc-jnl-add-line|data-acc-jnl-remove-line|data-acc-jnl-post|data-acc-jnl-reverse|data-acc-tree-all=|data-acc-inv-filter=|data-acc-inspect-inv|data-acc-inv-pay|data-acc-po-filter=|data-acc-po-bill|data-acc-bill-pay|data-acc-bank-pick=|data-acc-reconcile-create|data-acc-coa-filter=|data-reconcile-match|data-tax-filter=|data-tax-approve|data-exp-filter=|data-exp-approve|data-card-freeze|data-hr-clock|data-hr-filter=|data-hr-leave-approve|data-crm-thread|data-crm-quick=|data-crm-stage=|data-crm-advance|data-pos-cat=|data-pos-checkout|data-sku-restock|data-sign-filter=|data-sign-complete|data-meterai-stamp|data-room-slot=|data-wf-toggle|data-wf-add-step|data-form-add-field=|data-line-add|data-line-remove|data-po-approve|data-report-switch=|data-run-depreciation|data-tax-entity=|data-efaktur-dir=|data-efaktur-upload|data-bpe-open|data-exp-inspect|data-advance-settle|data-travel-approve|data-merchant-lock|data-pay-method=|data-payout-disburse|data-cap-tenure=|data-cap-pay-inst|data-payroll-step=|data-emp-inspect|data-payslip-open|data-okr-bump|data-flex-redeem|data-lms-cat=|data-quiz-pick|data-quiz-submit|data-cert-open|data-crm-note-mode|data-kanban-move|data-wa-broadcast-send|data-pos-pay=|data-floor-table|data-kds-bump|data-shift-close|data-omni-sync|data-omni-push|data-awb-open|data-sig-clear|data-sig-mode=|data-sig-apply|data-place-marker=|data-wf-node|data-coll-view=|data-coll-add-col|data-erp-entity=|data-wo-advance|data-erp-transfer|w-column-toggle|data-card-menu-btn|data-filter-tint=|data-card-action=|data-cmd-action=|data-href=|data-status-filter=|data-sort-col=|data-inspect-row|data-settings-tab|data-copy-target=|data-demo-toast=|data-snippet-tab=|data-auth-switch=|data-password-toggle=|data-velocity-range=|data-activity-filter=|data-notif-clear|data-detail-complete|data-ws-select=|data-user-theme|data-surface-pick=|data-sidebar-color-pick=|data-theme-pick=|data-density-pick=|data-lang-pick=|data-theme-reset|data-segmented-btn|data-demo-loading=|data-accordion-trigger|data-step-prev|data-step-next|data-combobox-option=|data-combobox-remove=|data-date-preset=|data-page-nav=|data-page-num=|data-invite-member|data-revoke-session=|data-billing-cycle=|data-download-invoice=|data-generate-key|data-revoke-key=|data-resend-webhook=|data-audit-filter=|data-inspect-audit|data-export-workspace|data-dirty-discard|data-dirty-save|data-cal-view=|data-cal-filter=|data-cal-event|data-error-tab=|data-feed-filter=|data-feed-mark-read|data-feed-inspect|data-feed-actor-pick=|data-qty-dec|data-qty-inc|data-rating-star=|data-tree-toggle=|data-approval-action=|data-chat-quick=|data-pos-add=|data-pos-clear|data-sign-stamp=|data-kit-filter=|id="(?:records-bulk-clear|records-bulk-export|records-reset-filters|activities-reset-filters)")/;
     for (const bm of htmlOutsideCode.matchAll(/<button\b([^>]*)>/gi)) {
       if (!wiredButtonAttrRe.test(bm[1])) {
         failures.push(`${page} has unwired <button${bm[1]}>`);
@@ -810,6 +810,7 @@ async function runBrowserAudit() {
     assert.equal(await p.isVisible('.w-app-footer'), false);
     await p.click('[data-theme-reset]');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-surface')), 'default');
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'canvas');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-layout-width')), 'fullwidth');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-nav-pos')), 'left');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-layout-footer')), 'visible');
@@ -1204,6 +1205,8 @@ async function runBrowserAudit() {
     });
     assert.equal(railCheck.scrollbarW, 0, 'collapsed sidebar .w-nav-scroll must hide native scrollbar');
     assert.ok(Math.abs(railCheck.brandCx - railCheck.wsCx) <= 1.5 && Math.abs(railCheck.brandCx - railCheck.linkCx) <= 1.5, 'collapsed sidebar icons must stay centered on the same vertical axis');
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-kit-sub"]', 'data-active'), 'true', 'collapsed sidebar parent toggle must mark data-active="true" on components.html');
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]', 'data-active'), null);
 
     await p.click('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]');
     assert.equal(await p.isVisible('.w-rail-flyout'), true, 'clicking subtoggle in collapsed sidebar must open .w-rail-flyout');
@@ -1329,10 +1332,170 @@ async function runBrowserAudit() {
     assert.equal(await p.isVisible('.w-app-footer'), false);
     await p.click('[data-theme-reset]');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-surface')), 'default');
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'canvas');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-layout-width')), 'fullwidth');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-nav-pos')), 'left');
     assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-layout-footer')), 'visible');
     await p.keyboard.press('Escape');
+
+    // Per-Theme Sidebar Color Picker, Per-Surface Persistence, Multilevel & WCAG AA Contrast Audit (32 combos)
+    await p.click('[data-dialog-open="dialog-theme-customizer"]');
+    assert.equal(await p.isVisible('.w-sb-color-grid[data-sb-surface="default"]'), true);
+    assert.equal(await p.isVisible('.w-sb-color-grid[data-sb-surface="apple"]'), false);
+    await p.click('[data-sb-for="default"][data-sidebar-color-pick="ink"]');
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'ink');
+    await p.screenshot({ path: path.join(ARTIFACTS, 'sidebar-color-customizer.png') });
+
+    await p.click('[data-surface-pick="apple"]');
+    assert.equal(await p.isVisible('.w-sb-color-grid[data-sb-surface="apple"]'), true);
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'vibrant');
+    await p.click('[data-sb-for="apple"][data-sidebar-color-pick="graphite"]');
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'graphite');
+
+    await p.click('[data-surface-pick="brutal"]');
+    assert.equal(await p.isVisible('.w-sb-color-grid[data-sb-surface="brutal"]'), true);
+    await p.click('[data-sb-for="brutal"][data-sidebar-color-pick="yellow"]');
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'yellow');
+
+    // Switching back restores each surface's saved sidebar color
+    await p.click('[data-surface-pick="default"]');
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'ink');
+    await p.click('[data-surface-pick="apple"]');
+    assert.equal(await p.evaluate(() => document.documentElement.getAttribute('data-sidebar-color')), 'graphite');
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(240);
+    await p.screenshot({ path: path.join(ARTIFACTS, 'sidebar-color-apple-graphite.png') });
+
+    // Contrast sweep across all 4 surfaces × 4 sidebar colors × Light/Dark (expanded + 3-level submenus + collapsed rail + active sublink)
+    await p.evaluate(() => {
+      document.querySelectorAll('.w-sidebar .w-nav-sublist').forEach((sub) => { sub.hidden = false; });
+      const teamToggle = document.querySelector('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]');
+      if (teamToggle) teamToggle.setAttribute('data-active', 'true');
+      const subLink = document.querySelector('.w-sidebar .w-nav-sublink[href="records.html"]');
+      if (subLink) subLink.setAttribute('aria-current', 'page');
+    });
+    const sidebarContrastFailures = await p.evaluate(() => {
+      const matrix = {
+        default: ['canvas', 'surface', 'indigo', 'ink'],
+        glass: ['frost', 'crystal', 'iris'],
+        apple: ['vibrant', 'sheet', 'tinted', 'graphite'],
+        brutal: ['cream', 'paper', 'yellow', 'ink'],
+      };
+      const parseRgba = (str) => {
+        const m = str.match(/rgba?\(([^)]+)\)/);
+        if (!m) return [0, 0, 0, 0];
+        const parts = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+        return [parts[0], parts[1], parts[2], parts[3] === undefined ? 1 : parts[3]];
+      };
+      const compositeOver = (fg, bg) => {
+        const a = fg[3];
+        return [fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1];
+      };
+      const getBg = (el, isDark) => {
+        const layers = [];
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+          const rgba = parseRgba(getComputedStyle(cur).backgroundColor);
+          if (rgba[3] > 0) layers.push(rgba);
+          cur = cur.parentElement;
+        }
+        let acc = isDark ? [15, 17, 24, 1] : [244, 245, 249, 1];
+        for (let i = layers.length - 1; i >= 0; i--) acc = compositeOver(layers[i], acc);
+        return acc;
+      };
+      const srgbToLin = (v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+      const lum = (rgb) => 0.2126 * srgbToLin(rgb[0]) + 0.7152 * srgbToLin(rgb[1]) + 0.0722 * srgbToLin(rgb[2]);
+      const ratio = (c1, c2) => { const l1 = lum(c1), l2 = lum(c2); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+
+      const selList = [
+        '.w-sidebar .w-brand-name', '.w-sidebar .w-brand-sub',
+        '.w-sidebar .w-ws-btn-name', '.w-sidebar .w-ws-btn-plan',
+        '.w-sidebar .w-nav-heading', '.w-sidebar .w-nav-link',
+        '.w-sidebar .w-nav-link[aria-current="page"]',
+        '.w-sidebar .w-nav-badge', '.w-sidebar .w-nav-link[aria-current="page"] .w-nav-badge',
+        '.w-sidebar .w-nav-sublink', '.w-sidebar .w-nav-sublink[aria-current="page"]',
+        '.w-sidebar .w-profile-name', '.w-sidebar .w-profile-email',
+      ];
+      const bad = [];
+      const appEl = document.querySelector('.w-app');
+      for (const [surface, colors] of Object.entries(matrix)) {
+        for (const color of colors) {
+          for (const theme of ['light', 'dark']) {
+            document.documentElement.classList.add('w-theme-switching');
+            document.documentElement.setAttribute('data-surface', surface);
+            document.documentElement.setAttribute('data-sidebar-color', color);
+            document.documentElement.setAttribute('data-theme', theme);
+            appEl.setAttribute('data-sidebar-collapsed', 'false');
+            void document.documentElement.offsetHeight;
+            document.documentElement.classList.remove('w-theme-switching');
+            const isDark = theme === 'dark';
+            for (const sel of selList) {
+              const els = document.querySelectorAll(sel);
+              for (const el of Array.from(els).slice(0, 4)) {
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) continue;
+                const text = el.textContent.trim();
+                if (!text) continue;
+                const bg = getBg(el, isDark);
+                const fg = compositeOver(parseRgba(getComputedStyle(el).color), bg);
+                const cr = ratio(fg, bg);
+                if (cr < 4.5) {
+                  bad.push(`${surface}/${color}/${theme} ${sel} ("${text.slice(0, 20)}") = ${cr.toFixed(2)}:1 < 4.5:1`);
+                }
+              }
+            }
+            // Collapsed rail active & parent-active icon contrast (>= 3.0:1 UI indicator)
+            document.documentElement.classList.add('w-theme-switching');
+            appEl.setAttribute('data-sidebar-collapsed', 'true');
+            void document.documentElement.offsetHeight;
+            document.documentElement.classList.remove('w-theme-switching');
+            for (const railSel of ['.w-sidebar .w-nav-link[aria-current="page"] .w-icon', '.w-sidebar [data-subtoggle][data-active="true"] .w-icon']) {
+              const iconEl = document.querySelector(railSel);
+              if (iconEl) {
+                const bg = getBg(iconEl, isDark);
+                const fg = compositeOver(parseRgba(getComputedStyle(iconEl).color), bg);
+                const cr = ratio(fg, bg);
+                if (cr < 3.0) {
+                  bad.push(`${surface}/${color}/${theme} collapsed ${railSel} = ${cr.toFixed(2)}:1 < 3.0:1`);
+                }
+              }
+            }
+          }
+        }
+      }
+      appEl.setAttribute('data-sidebar-collapsed', 'false');
+      return bad;
+    });
+    assert.equal(sidebarContrastFailures.length, 0, `Sidebar color contrast failures:\n${sidebarContrastFailures.join('\n')}`);
+
+    // Capture Dark Mode Brutal Yellow + Seamless Aura Glass Iris screenshots + reset
+    await p.evaluate(() => {
+      document.documentElement.setAttribute('data-surface', 'glass');
+      document.documentElement.setAttribute('data-sidebar-color', 'iris');
+      document.documentElement.setAttribute('data-theme', 'light');
+    });
+    await p.waitForTimeout(160);
+    await p.screenshot({ path: path.join(ARTIFACTS, 'sidebar-color-glass-iris.png') });
+
+    await p.evaluate(() => {
+      document.documentElement.setAttribute('data-surface', 'brutal');
+      document.documentElement.setAttribute('data-sidebar-color', 'yellow');
+      document.documentElement.setAttribute('data-theme', 'dark');
+    });
+    await p.waitForTimeout(160);
+    await p.screenshot({ path: path.join(ARTIFACTS, 'sidebar-color-brutal-yellow-dark.png') });
+
+    await p.click('[data-dialog-open="dialog-theme-customizer"]');
+    await p.click('[data-theme-reset]');
+    assert.equal(await p.evaluate(() => localStorage.getItem('velo-sidebar-colors')), null);
+    await p.keyboard.press('Escape');
+    await p.evaluate(() => {
+      document.querySelectorAll('.w-sidebar .w-nav-sublist').forEach((sub) => { sub.hidden = true; });
+      const teamToggle = document.querySelector('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]');
+      if (teamToggle) teamToggle.removeAttribute('data-active');
+      const subLink = document.querySelector('.w-sidebar .w-nav-sublink[href="records.html"]');
+      if (subLink) subLink.removeAttribute('aria-current');
+    });
 
     // records.html + Add Record modal + Pagination + Indeterminate + Columns + #clients hash view
     await p.goto(`${baseUrl}/records.html`, { waitUntil: 'load' });
@@ -1420,6 +1583,16 @@ async function runBrowserAudit() {
     assert.equal(await p.isVisible('#nav-team-sub'), true);
     assert.equal(await p.isVisible('#nav-roles-sub'), true);
     assert.equal(await p.getAttribute('a[href="settings.html#panel-audit"]', 'aria-current'), 'page');
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]', 'data-active'), 'true');
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-roles-sub"]', 'data-active'), 'true');
+    await p.goto(`${baseUrl}/records.html#roles`, { waitUntil: 'load' });
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]', 'data-active'), 'true');
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-roles-sub"]', 'data-active'), 'true');
+    await p.evaluate(() => { window.location.hash = '#clients'; });
+    await p.waitForTimeout(50);
+    assert.equal(await p.getAttribute('a[href="records.html#clients"]', 'aria-current'), 'page');
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-team-sub"]', 'data-active'), null);
+    assert.equal(await p.getAttribute('.w-sidebar [data-subtoggle][aria-controls="nav-roles-sub"]', 'data-active'), null);
 
     // activities.html filter, search empty state + reset, mark all read, detail drawer
     await p.goto(`${baseUrl}/activities.html`, { waitUntil: 'load' });

@@ -8,6 +8,7 @@
 
 const STORAGE_THEME = 'velo-theme';
 const STORAGE_SURFACE = 'velo-surface';
+const STORAGE_SIDEBAR_COLORS = 'velo-sidebar-colors';
 const STORAGE_DENSITY = 'velo-density';
 const STORAGE_SIDEBAR = 'velo-sidebar-collapsed';
 const STORAGE_LAYOUT_WIDTH = 'velo-layout-width';
@@ -427,6 +428,76 @@ function applyTheme(theme, { persist = true } = {}) {
   });
 }
 
+const SIDEBAR_COLOR_OPTIONS = {
+  default: ['canvas', 'surface', 'indigo', 'ink'],
+  glass: ['frost', 'crystal', 'iris'],
+  apple: ['vibrant', 'sheet', 'tinted', 'graphite'],
+  brutal: ['cream', 'paper', 'yellow', 'ink'],
+};
+
+const SIDEBAR_COLOR_LABELS = {
+  canvas: 'Neutral',
+  surface: 'Crisp Sheet',
+  indigo: 'Indigo Tint',
+  ink: 'Midnight Slate',
+  frost: 'Frosted Pearl',
+  crystal: 'Clear Crystal',
+  iris: 'Iris Veil',
+  vibrant: 'Grouped Gray',
+  sheet: 'Pure Sheet',
+  tinted: 'Blue Tint',
+  graphite: 'Pro Graphite',
+  cream: 'Warm Sand',
+  paper: 'Crisp Paper',
+  yellow: 'Pop Yellow',
+};
+
+function getSidebarColorMap() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SIDEBAR_COLORS);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function applySidebarColor(color, { surface, persist = true } = {}) {
+  const root = document.documentElement;
+  const activeSurface = surface && Object.hasOwn(SIDEBAR_COLOR_OPTIONS, surface)
+    ? surface
+    : (root.getAttribute('data-surface') || 'default');
+  const validList = SIDEBAR_COLOR_OPTIONS[activeSurface] || SIDEBAR_COLOR_OPTIONS.default;
+  const resolved = validList.includes(color) ? color : validList[0];
+
+  root.classList.add('w-theme-switching');
+  root.setAttribute('data-sidebar-color', resolved);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => root.classList.remove('w-theme-switching'));
+  });
+
+  if (persist) {
+    try {
+      const map = getSidebarColorMap();
+      map[activeSurface] = resolved;
+      localStorage.setItem(STORAGE_SIDEBAR_COLORS, JSON.stringify(map));
+    } catch { /* ignore */ }
+  }
+
+  qsa('.w-sb-color-grid[data-sb-surface]').forEach((grid) => {
+    grid.hidden = grid.getAttribute('data-sb-surface') !== activeSurface;
+  });
+
+  qsa('[data-sidebar-color-pick]').forEach((btn) => {
+    const matchesSurface = (btn.getAttribute('data-sb-for') || activeSurface) === activeSurface;
+    const matchesColor = btn.getAttribute('data-sidebar-color-pick') === resolved;
+    btn.setAttribute('aria-pressed', String(matchesSurface && matchesColor));
+  });
+
+  return resolved;
+}
+
 function applySurface(surface) {
   const root = document.documentElement;
   const validSurfaces = new Set(['default', 'glass', 'apple', 'brutal']);
@@ -444,6 +515,9 @@ function applySurface(surface) {
   qsa('[data-surface-pick]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.getAttribute('data-surface-pick') === resolved));
   });
+
+  const savedColors = getSidebarColorMap();
+  applySidebarColor(savedColors[resolved], { surface: resolved, persist: false });
 }
 
 function applyDensity(density) {
@@ -601,6 +675,18 @@ function initPreferences() {
       return;
     }
 
+    const sidebarColorPick = target.closest('[data-sidebar-color-pick]');
+    if (sidebarColorPick) {
+      const next = sidebarColorPick.getAttribute('data-sidebar-color-pick') || '';
+      const targetSurface = sidebarColorPick.getAttribute('data-sb-for') || document.documentElement.getAttribute('data-surface') || 'default';
+      const resolved = applySidebarColor(next, { surface: targetSurface, persist: true });
+      const label = (targetSurface === 'brutal' && resolved === 'ink')
+        ? 'Matte Ink'
+        : (SIDEBAR_COLOR_LABELS[resolved] || resolved);
+      showToast(`Sidebar color: ${label}`);
+      return;
+    }
+
     const themePick = target.closest('[data-theme-pick]');
     if (themePick) {
       const next = themePick.getAttribute('data-theme-pick') || 'system';
@@ -669,6 +755,9 @@ function initPreferences() {
 
     const themeReset = target.closest('[data-theme-reset]');
     if (themeReset) {
+      try {
+        localStorage.removeItem(STORAGE_SIDEBAR_COLORS);
+      } catch { /* ignore */ }
       applySurface('default');
       applyTheme('system');
       applyDensity('comfortable');
@@ -954,13 +1043,15 @@ function initSidebar() {
     if (!sidebar) return;
     const page = window.location.pathname.split('/').pop() || 'index.html';
     const hash = window.location.hash;
-    if (hash) {
-      const exactMatch = qsa('a[href]', sidebar).find((a) => a.getAttribute('href') === `${page}${hash}`);
-      if (exactMatch) {
-        qsa('a[aria-current="page"]', sidebar).forEach((a) => a.removeAttribute('aria-current'));
-        exactMatch.setAttribute('aria-current', 'page');
-      }
+    const exactMatch = hash
+      ? qsa('a[href]', sidebar).find((a) => a.getAttribute('href') === `${page}${hash}`)
+      : null;
+    const targetLink = exactMatch || (smooth && !hash ? qsa('a[href]', sidebar).find((a) => a.getAttribute('href') === page) : null);
+    if (targetLink) {
+      qsa('a[aria-current="page"]', sidebar).forEach((a) => a.removeAttribute('aria-current'));
+      targetLink.setAttribute('aria-current', 'page');
     }
+    qsa('[data-subtoggle][data-active]', sidebar).forEach((btn) => btn.removeAttribute('data-active'));
     const activeLink = qs('a[aria-current="page"]', sidebar);
     if (!activeLink) return;
     let list = activeLink.closest('.w-nav-sublist');
@@ -968,7 +1059,10 @@ function initSidebar() {
       list.hidden = false;
       if (list.id) {
         const toggle = qs(`[data-subtoggle][aria-controls="${list.id}"]`, sidebar);
-        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', 'true');
+          toggle.setAttribute('data-active', 'true');
+        }
       }
       list = list.parentElement ? list.parentElement.closest('.w-nav-sublist') : null;
     }
@@ -4420,6 +4514,8 @@ window.velo = {
   closeDialogSafely,
   openDialog,
   setTheme: applyTheme,
+  setSurface: applySurface,
+  setSidebarColor: applySidebarColor,
   setDensity: applyDensity,
   copyText,
   i18n: window.veloI18n,
