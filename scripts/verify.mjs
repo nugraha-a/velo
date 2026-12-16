@@ -1378,7 +1378,7 @@ async function runBrowserAudit() {
       const matrix = {
         default: ['canvas', 'surface', 'indigo', 'ink'],
         glass: ['frost', 'crystal', 'iris'],
-        apple: ['vibrant', 'sheet', 'tinted', 'graphite'],
+        apple: ['vibrant', 'sheet', 'liquid', 'graphite'],
         brutal: ['cream', 'paper', 'yellow', 'ink'],
       };
       const parseRgba = (str) => {

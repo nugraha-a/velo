@@ -431,7 +431,7 @@ function applyTheme(theme, { persist = true } = {}) {
 const SIDEBAR_COLOR_OPTIONS = {
   default: ['canvas', 'surface', 'indigo', 'ink'],
   glass: ['frost', 'crystal', 'iris'],
-  apple: ['vibrant', 'sheet', 'tinted', 'graphite'],
+  apple: ['vibrant', 'sheet', 'liquid', 'graphite'],
   brutal: ['cream', 'paper', 'yellow', 'ink'],
 };
 
@@ -445,7 +445,7 @@ const SIDEBAR_COLOR_LABELS = {
   iris: 'Iris Veil',
   vibrant: 'Grouped Gray',
   sheet: 'Pure Sheet',
-  tinted: 'Blue Tint',
+  liquid: 'Liquid Glass',
   graphite: 'Pro Graphite',
   cream: 'Warm Sand',
   paper: 'Crisp Paper',

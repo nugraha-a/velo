@@ -1529,8 +1529,22 @@
   /* ── Apple HIG Surface Variant (UIKit UISplitViewController + UICollectionLayoutListConfiguration.Appearance.sidebar) ── */
   :root[data-surface="apple"] .w-sidebar {
     background-color: var(--sb-bg);
+    background-image: var(--sb-bg-image);
     border-inline-end: 1px solid var(--sb-border);
     padding: 0;
+  }
+
+  :root[data-surface="apple"][data-sidebar-color="liquid"] .w-sidebar {
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+    box-shadow: var(--sb-edge-shadow, none);
+  }
+
+  @media (max-width: 63.99rem) {
+    :root[data-surface="apple"][data-sidebar-color="liquid"] .w-sidebar {
+      background-color: var(--sb-drawer-bg);
+      box-shadow: var(--sb-edge-shadow, none), var(--apple-shadow-sheet);
+    }
   }
 
   :root[data-surface="apple"] .w-brand-row {
